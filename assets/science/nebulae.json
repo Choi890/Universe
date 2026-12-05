@@ -1,0 +1,3825 @@
+{
+  "skymap": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json",
+  "hubble_count": 66,
+  "gallery": "https://science.nasa.gov/gallery/hubbles-nebulae/",
+  "gallery_count": 40,
+  "failed": [],
+  "objects": [
+    {
+      "id": "C002",
+      "name": "Bowtie Nebula",
+      "aliases": [
+        "Bowtie Nebula",
+        "C2",
+        "Caldwell 2",
+        "NGC    40",
+        "NGC 40"
+      ],
+      "radec_deg": [
+        3.25423754052,
+        72.5219537052
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1723.0,
+        1775.0,
+        1830.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c002-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c2_ngc40_final3-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0134861766689143,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-2/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C004",
+      "name": "Iris Nebula",
+      "aliases": [
+        "C4",
+        "Caldwell 4",
+        "Iris Nebula",
+        "NGC  7023",
+        "NGC 7023"
+      ],
+      "radec_deg": [
+        315.4037,
+        68.1633
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        429.2419513218061,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-4/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c004-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c4-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.032258064516129,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-4/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C006",
+      "name": "Cat's Eye Nebula",
+      "aliases": [
+        "C6",
+        "Caldwell 6",
+        "Cat's Eye Nebula",
+        "NGC  6543",
+        "NGC 6543"
+      ],
+      "radec_deg": [
+        269.63918316137,
+        66.632986315
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1312.0,
+        1363.0,
+        1417.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c006-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c6-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-6/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c006-hubble-core-2026.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/cats_eye_2026/Hubble_CatsEye_2026_FullsizeOriginal_potm2602b.tif",
+          "mission": "Hubble",
+          "aspect": 0.9614427860696517,
+          "url": "https://science.nasa.gov/missions/hubble/two-observatories-one-cosmic-eye-hubble-and-euclid-view-cats-eye-nebula/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c006-hubble-euclid-2026.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/cats_eye_2026/Hubble_Euclid_CatsEye_2026_PubTiff_4K_potm2602c.tif",
+          "mission": "Hubble / Euclid",
+          "aspect": 1.8223234624145785,
+          "url": "https://science.nasa.gov/missions/hubble/two-observatories-one-cosmic-eye-hubble-and-euclid-view-cats-eye-nebula/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)",
+      "ionizing_star": {
+        "name": "Gaia EDR3 1633325248915154176",
+        "radec_deg": [
+          269.6391783021,
+          66.63295728242
+        ],
+        "apparent_mag": 11.237219,
+        "passband": "G",
+        "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1"
+      }
+    },
+    {
+      "id": "C009",
+      "name": "Cave Nebula",
+      "aliases": [
+        "C9",
+        "Caldwell 9",
+        "Cave Nebula",
+        "NGC 188"
+      ],
+      "radec_deg": [
+        344.27461131140274,
+        62.635915911278474
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        919.8041814038702,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-9/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c009-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/sh2_155_wfpc2_final-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0073677160080374,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-9/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "C011",
+      "name": "Bubble Nebula",
+      "aliases": [
+        "Bubble Nebula",
+        "C11",
+        "Caldwell 11",
+        "NGC  7635",
+        "NGC 7635"
+      ],
+      "radec_deg": [
+        350.2012,
+        61.2017
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        2729.84082,
+        2829.4939,
+        2962.96045
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-5?-source=I%2F352%2Fgedr3dis&Source=2014149897293278848",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c011-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c11-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0526315789473684,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-11/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · BD +60°2522",
+      "ionizing_star": {
+        "name": "BD +60°2522",
+        "radec_deg": [
+          350.18547289405996,
+          61.194591824439996
+        ],
+        "apparent_mag": 8.65,
+        "passband": "V",
+        "source_url": "https://simbad.harvard.edu/simbad/sim-id?Ident=BD%2B60+2522"
+      }
+    },
+    {
+      "id": "C015",
+      "name": "Blinking Planetary Nebula",
+      "aliases": [
+        "Blinking Planetary Nebula",
+        "C15",
+        "Caldwell 15",
+        "NGC  6826",
+        "NGC 6826"
+      ],
+      "radec_deg": [
+        296.20062509412,
+        50.52506917637
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1245.0,
+        1303.0,
+        1367.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c015-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c15-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-15/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C022",
+      "name": "Blue Snowball Nebula",
+      "aliases": [
+        "Blue Snowball Nebula",
+        "C22",
+        "Caldwell 22",
+        "NGC  7662",
+        "NGC 7662"
+      ],
+      "radec_deg": [
+        351.4742994970105,
+        42.5349543967722
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1648.0,
+        1740.0,
+        1842.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c022-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c22-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-22/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C027",
+      "name": "Crescent Nebula",
+      "aliases": [
+        "C27",
+        "Caldwell 27",
+        "Crescent Nebula",
+        "HD 192163",
+        "NGC 6888"
+      ],
+      "radec_deg": [
+        303.0272578656099,
+        38.35494005028
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1441.0265508660632,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-27/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c027-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c27-crop-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9188888888888889,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-27/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C033",
+      "name": "Eastern Veil Nebula",
+      "aliases": [
+        "C33",
+        "Caldwell 33",
+        "Eastern Veil Nebula",
+        "NGC  6992",
+        "NGC 6992",
+        "NGC 6995"
+      ],
+      "radec_deg": [
+        314.079,
+        31.743
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        710.0,
+        725.0,
+        740.0
+      ],
+      "distance_url": "https://doi.org/10.1093/mnras/stab2066",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c033-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c33-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.9844961240310077,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-33/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Fesen et al. (2021)",
+      "distance_reference_target": "백조자리 고리 중심",
+      "parent_nebula": "B0424"
+    },
+    {
+      "id": "C034",
+      "name": "Western Veil Nebula",
+      "aliases": [
+        "C34",
+        "Caldwell 34",
+        "NGC  6960",
+        "NGC 6960",
+        "Western Veil Nebula"
+      ],
+      "radec_deg": [
+        311.4083,
+        30.7083
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        710.0,
+        725.0,
+        740.0
+      ],
+      "distance_url": "https://doi.org/10.1093/mnras/stab2066",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c034-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c34-1_0-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.5005861664712778,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-34/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Fesen et al. (2021)",
+      "distance_reference_target": "백조자리 고리 중심",
+      "parent_nebula": "B0424"
+    },
+    {
+      "id": "C039",
+      "name": "Nebula C39",
+      "aliases": [
+        "C39",
+        "Caldwell 39",
+        "NGC  2392",
+        "NGC 2392",
+        "Nebula C39"
+      ],
+      "radec_deg": [
+        112.29486308254,
+        20.91179858002
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1666.0,
+        1795.0,
+        1942.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c039-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c39-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-39/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C046",
+      "name": "Hubble's Variable Nebula",
+      "aliases": [
+        "C46",
+        "Caldwell 46",
+        "Hubble's Variable Nebula",
+        "NGC 2261"
+      ],
+      "radec_deg": [
+        99.78963552965,
+        8.74432794941
+      ],
+      "position_source": "MAST · NED",
+      "distance_pc": [
+        null,
+        766.5034845032251,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-46/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c046-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c46-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9778456837280367,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-46/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C055",
+      "name": "Saturn Nebula",
+      "aliases": [
+        "C55",
+        "Caldwell 55",
+        "NGC  7009",
+        "NGC 7009",
+        "Saturn Nebula"
+      ],
+      "radec_deg": [
+        316.04506466152,
+        -11.36349448821
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1162.0,
+        1242.0,
+        1334.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c055-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c55-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-55/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C056",
+      "name": "Skull Nebula",
+      "aliases": [
+        "C56",
+        "Caldwell 56",
+        "NGC   246",
+        "NGC 246",
+        "Skull Nebula"
+      ],
+      "radec_deg": [
+        11.76392514234,
+        -11.87193642391
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        490.5622300820641,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-56/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c056-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/ngc246_wfpc2_2crop_cfinal-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9913391072618255,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-56/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C059",
+      "name": "Ghost of Jupiter Nebula",
+      "aliases": [
+        "C59",
+        "Caldwell 59",
+        "Ghost of Jupiter Nebula",
+        "NGC  3242",
+        "NGC 3242"
+      ],
+      "radec_deg": [
+        156.19222313408,
+        -18.64230468272
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1246.0,
+        1324.0,
+        1412.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c059-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c59-1c-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.1483253588516746,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-59/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C063",
+      "name": "Helix Nebula",
+      "aliases": [
+        "C63",
+        "Caldwell 63",
+        "Helix Nebula",
+        "NGC  7293",
+        "NGC 7293"
+      ],
+      "radec_deg": [
+        337.41060585298,
+        -20.83715201178
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        197.0,
+        199.0,
+        200.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c063-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c63-2-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.5216666666666667,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-63/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)",
+      "ionizing_star": {
+        "name": "Gaia EDR3 6628874205642084224",
+        "radec_deg": [
+          337.41079031598,
+          -20.83716688551
+        ],
+        "apparent_mag": 13.458613,
+        "passband": "G",
+        "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1"
+      }
+    },
+    {
+      "id": "C068",
+      "name": "Nebula C68",
+      "aliases": [
+        "C68",
+        "Caldwell 68",
+        "NGC  6729",
+        "NGC 6726",
+        "NGC 6729",
+        "Nebula C68"
+      ],
+      "radec_deg": [
+        285.4433,
+        -36.9611
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        122.64055752051603,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-68/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c068-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/ngc6729_wfpc2_field1_1color_cropfinal-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.9410994764397906,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-68/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C069",
+      "name": "Bug Nebula",
+      "aliases": [
+        "Bug Nebula",
+        "C69",
+        "Caldwell 69",
+        "NGC  6302",
+        "NGC 6302"
+      ],
+      "radec_deg": [
+        258.4354,
+        -37.1031
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1226.4055752051602,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-69/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c069-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c69-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.8584842387659289,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-69/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C074",
+      "name": "Southern Ring Nebula",
+      "aliases": [
+        "C74",
+        "Caldwell 74",
+        "NGC  3132",
+        "NGC 188",
+        "NGC 3132",
+        "Southern Ring Nebula"
+      ],
+      "radec_deg": [
+        151.75735684271,
+        -40.43642515362
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        613.2027876025801,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-74/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c074-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c74-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.336116910229645,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-74/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c074-southern-ring-nebula-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2022/07/STScI-01G8GZQ3ZFJRD8YF8YZWMAXCE3.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 1.0738255033557047,
+          "url": "https://science.nasa.gov/asset/webb/southern-ring-nebula-nircam-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C090",
+      "name": "Nebula C90",
+      "aliases": [
+        "C90",
+        "Caldwell 90",
+        "NGC  2867",
+        "NGC 2867",
+        "Nebula C90"
+      ],
+      "radec_deg": [
+        140.3557635284,
+        -58.31128518989
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        2441.0,
+        2747.0,
+        3105.1
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c090-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c90-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9984399375975039,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-90/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "C092",
+      "name": "Carina Nebula",
+      "aliases": [
+        "C92",
+        "Caldwell 92",
+        "Carina Nebula",
+        "NGC  3372",
+        "NGC 3372"
+      ],
+      "radec_deg": [
+        161.25929,
+        -59.69994
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        2299.5104535096752,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-92/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c092-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c92-1-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 2.064516129032258,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-92/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c092-hubble_carinanebula_mosaic_4_crop_cont_flatcrop3_cont_v25.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_carinanebula_mosaic_4_crop_cont_flatcrop3_cont_v25-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.6775396085740912,
+          "url": "https://science.nasa.gov/image-detail/hubble_carinanebula_mosaic_4_crop_cont_flatcrop3_cont_v25/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C099",
+      "name": "Coalsack Nebula",
+      "aliases": [
+        "C99",
+        "Caldwell 99",
+        "Coalsack Nebula",
+        "NGC 188"
+      ],
+      "radec_deg": [
+        187.8289939118179,
+        -63.74300069912427
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        183.96083628077403,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-99/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c099-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/coalsack_acs1_hpfinal-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9944444444444445,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-99/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "C103",
+      "name": "30 Doradus Nebula",
+      "aliases": [
+        "30 Doradus Nebula",
+        "C103",
+        "Caldwell 103",
+        "NAME 30 Dor Nebula",
+        "NGC 2070"
+      ],
+      "radec_deg": [
+        84.65,
+        -69.0864
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        52122.23694621931,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-103/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c103-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Hubble_LMC_TarantulaNebula_potw2506a.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.909375,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-103/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c103-tarantula-nebula-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2022/09/STScI-01GA76Q01D09HFEV174SVMQDMV.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 1.7297297297297298,
+          "url": "https://science.nasa.gov/asset/webb/tarantula-nebula-nircam-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/c103-amf-f639c526-d414-4db0-a5f6-601ae5584b99.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Tarantula%20Nebula.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0086682427107958,
+          "url": "https://science.nasa.gov/image-detail/amf-f639c526-d414-4db0-a5f6-601ae5584b99/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C109",
+      "name": "Nebula C109",
+      "aliases": [
+        "C109",
+        "Caldwell 109",
+        "NGC  3195",
+        "NGC 3195",
+        "Nebula C109"
+      ],
+      "radec_deg": [
+        152.337125,
+        -80.858536
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        2205.0,
+        2542.0,
+        2939.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c109-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/c109-1b-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9852216748768473,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-109/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "M001",
+      "name": "Crab Nebula",
+      "aliases": [
+        "Crab Nebula",
+        "M   1",
+        "M1",
+        "Messier 1",
+        "NGC 1952"
+      ],
+      "radec_deg": [
+        83.6324,
+        22.0174
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1992.9090597083853,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m001-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/crab-nebula-mosaic-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m001-crab-nebula-nircam-and-miri-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2023/10/STScI-01HBBMF6GFYQG7ECGX1WD3W92B.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 1.1490125673249552,
+          "url": "https://science.nasa.gov/asset/webb/crab-nebula-nircam-and-miri-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m001-crab-nebula-1999.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2026/03/STScI-01KJR33K9RKGM84B2RK8AGPT8W.jpg",
+          "mission": "Hubble WFPC2 (1999)",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/asset/hubble/crab-nebula-1999/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m001-crab-nebula-2024.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2026/03/STScI-01KJQWS2TX2REXHGQ32X7EJ7V1.jpg",
+          "mission": "Hubble WFC3 (2024)",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/asset/hubble/crab-nebula-2024/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/m001-runtime.glb",
+        "url": "https://science.nasa.gov/3d-resources/crab-nebula/",
+        "textured": false,
+        "color": [
+          0.07000000029802322,
+          0.07000000029802322,
+          0.550000011920929
+        ]
+      },
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M008",
+      "name": "Lagoon Nebula",
+      "aliases": [
+        "Lagoon Nebula",
+        "M   8",
+        "M8",
+        "Messier 8",
+        "NGC 6523"
+      ],
+      "radec_deg": [
+        270.904,
+        -24.387
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1594.3272477667083,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m008-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Hubble_M8_ACS_1_flat_FINAL.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.871345029239766,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-8/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m008-cosmic-smokescreen.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ngc6530_potw2250a-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0089686098654709,
+          "url": "https://science.nasa.gov/image-detail/cosmic-smokescreen/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M016",
+      "name": "Eagle Nebula",
+      "aliases": [
+        "Eagle Nebula",
+        "M  16",
+        "M16",
+        "Messier 16",
+        "NGC 6611"
+      ],
+      "radec_deg": [
+        274.688,
+        -13.792
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        2146.20975660903,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m016-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_birthofstars_0-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9585964912280702,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m016-pillars-of-creation-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2022/10/STScI-01GGF8H15VZ09MET9HFBRQX4S3.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 0.57734375,
+          "url": "https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M017",
+      "name": "Swan Nebula",
+      "aliases": [
+        "M17",
+        "Messier 17",
+        "NGC  6618",
+        "NGC 6618",
+        "Swan Nebula"
+      ],
+      "radec_deg": [
+        275.196,
+        -16.172
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1686.3076659070953,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m017-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2017/10/m17-field2-f110wf160w-a1-final-vers1.jpg",
+          "mission": "Hubble",
+          "aspect": 1.7751479289940828,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-17/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M020",
+      "name": "Trifid Nebula",
+      "aliases": [
+        "M  20",
+        "M20",
+        "Messier 20",
+        "NGC 6514",
+        "Trifid Nebula"
+      ],
+      "radec_deg": [
+        270.675,
+        -22.972
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1533.0069690064502,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m020-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/hubble_2026_trifid.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0431947840260798,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-20/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M027",
+      "name": "Dumbbell Nebula",
+      "aliases": [
+        "Dumbbell Nebula",
+        "M  27",
+        "M27",
+        "Messier 27",
+        "NGC 6853"
+      ],
+      "radec_deg": [
+        299.90151327087,
+        22.72119779432
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        382.0,
+        388.0,
+        394.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m027-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/opo0306a-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.6826666666666668,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-27/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)",
+      "ionizing_star": {
+        "name": "Gaia EDR3 1827256624493300096",
+        "radec_deg": [
+          299.90156395898,
+          22.72121423511
+        ],
+        "apparent_mag": 14.037333,
+        "passband": "G",
+        "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1"
+      }
+    },
+    {
+      "id": "M042",
+      "name": "Orion Nebula",
+      "aliases": [
+        "M  42",
+        "M42",
+        "Messier 42",
+        "NGC 1976",
+        "Orion Nebula"
+      ],
+      "radec_deg": [
+        83.8201,
+        -5.3876
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        459.9020907019351,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m042-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/orion-nebula-xlarge_web-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m042-amf-ca89c9d8-59cf-4ae8-bba0-77388a348d34.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/V%20372%20Orionis.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0054988216810683,
+          "url": "https://science.nasa.gov/image-detail/amf-ca89c9d8-59cf-4ae8-bba0-77388a348d34/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m042-amf-0b54a872-f693-49dd-98f1-ce38ab632701.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/HH%20505.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0158730158730158,
+          "url": "https://science.nasa.gov/image-detail/amf-0b54a872-f693-49dd-98f1-ce38ab632701/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M043",
+      "name": "Nebula M43",
+      "aliases": [
+        "M  43",
+        "M43",
+        "Messier 43",
+        "NGC 1982",
+        "Nebula M43"
+      ],
+      "radec_deg": [
+        83.879,
+        -5.27
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        490.5622300820641,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m043-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0601c-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.3333333333333333,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-43/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M057",
+      "name": "Ring Nebula",
+      "aliases": [
+        "M  57",
+        "M57",
+        "Messier 57",
+        "NGC 6720",
+        "Ring Nebula"
+      ],
+      "radec_deg": [
+        283.39623652463,
+        33.02913424654
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        764.0,
+        790.0,
+        818.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m057-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/ring-nebula-full_jpg-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m057-ring-nebula-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/outreach/migrated/2023/STScI-01H82GA3NGYKC2E6PN815BF8B4.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 0.98515625,
+          "url": "https://science.nasa.gov/asset/webb/ring-nebula-nircam-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/m057-ring-nebula-miri-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/outreach/migrated/2023/STScI-01H82PR4XP26ES26E7DZERSRC4.png",
+          "mission": "Webb",
+          "aspect": 1.238423645320197,
+          "url": "https://science.nasa.gov/asset/webb/ring-nebula-miri-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)",
+      "ionizing_star": {
+        "name": "Gaia EDR3 2090486618786534784",
+        "radec_deg": [
+          283.39624524513,
+          33.02914523473
+        ],
+        "apparent_mag": 15.64948,
+        "passband": "G",
+        "source_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1"
+      }
+    },
+    {
+      "id": "M076",
+      "name": "Little Dumbbell Nebula",
+      "aliases": [
+        "Little Dumbbell Nebula",
+        "M  76",
+        "M76",
+        "Messier 76",
+        "NGC 650",
+        "NGC 651"
+      ],
+      "radec_deg": [
+        25.58189905342,
+        51.57542638057
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1042.4447389243862,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-76/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m076-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2024/04/hubble-34th-littledumbell-sm-stsci-01htddrc7nr68q120setwhmsaq.png",
+          "mission": "Hubble",
+          "aspect": 1.5845070422535212,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-76/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "M078",
+      "name": "Nebula M78",
+      "aliases": [
+        "M  78",
+        "M78",
+        "Messier 78",
+        "NGC 2068",
+        "Nebula M78"
+      ],
+      "radec_deg": [
+        86.6908,
+        0.0792
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        490.5622300820641,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-78/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/m078-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/m78_0-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.8201634877384196,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-78/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0121",
+      "name": "Nebula NGC 1999",
+      "aliases": [
+        "NGC 1999",
+        "Nebula NGC 1999"
+      ],
+      "radec_deg": [
+        84.1056409488,
+        -6.71587034331
+      ],
+      "position_source": "MAST · NED",
+      "distance_pc": [
+        null,
+        413.91188163174155,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/cosmic-keyhole-2/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0121-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2000/03/STScI-01EVVP7FD5MFBDV0VJDGVTSHG9.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.9829619921363041,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-takes-a-close-up-view-of-a-reflection-nebula-in-orion/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b0121-cosmic-keyhole-2.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/07/ngc-1999.jpg",
+          "mission": "Hubble",
+          "aspect": 0.9353932584269663,
+          "url": "https://science.nasa.gov/image-detail/cosmic-keyhole-2/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0206",
+      "name": "Nebula NGC 2440",
+      "aliases": [
+        "NGC  2440",
+        "NGC 2440",
+        "Nebula NGC 2440"
+      ],
+      "radec_deg": [
+        115.48060846,
+        -18.20844769
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1226.4055752051602,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-views-a-colorful-demise-of-a-sun-like-star/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0206-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0703a-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0281124497991967,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-views-a-colorful-demise-of-a-sun-like-star/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0209",
+      "name": "Monkey Head Nebula",
+      "aliases": [
+        "Monkey Head Nebula",
+        "NGC  2174",
+        "NGC 2174"
+      ],
+      "radec_deg": [
+        92.43,
+        20.5
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1962.2489203282564,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-celebrates-its-24th-anniversary-with-an-infrared-look-at-a-nearby-star-factory/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0209-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2014/03/STScI-01EVVKY747A7NDXYPB5BE5Z4KH.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-celebrates-its-24th-anniversary-with-an-infrared-look-at-a-nearby-star-factory/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0213",
+      "name": "Nebula Sharpless 2-106",
+      "aliases": [
+        "Nebula Sharpless 2-106"
+      ],
+      "radec_deg": [
+        306.86287500000003,
+        37.3775
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        613.2027876025801,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/hubblesubaru-composite-image-of-star-forming-region-s106/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0213-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2011/12/STScI-01EVVHK7TQPH736424XJMEK5K0.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.3617021276595744,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-serves-up-a-holiday-snow-angel/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/asset/hubble/hubblesubaru-composite-image-of-star-forming-region-s106/"
+    },
+    {
+      "id": "B0227",
+      "name": "Little Ghost Nebula",
+      "aliases": [
+        "Little Ghost Nebula",
+        "NGC  6369",
+        "NGC 6369"
+      ],
+      "radec_deg": [
+        262.33523604621,
+        -23.75965883868
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        613.2027876025801,
+        1073.104878304515,
+        1533.0069690064502
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/an-old-star-gives-up-the-ghost/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0227-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2002/11/STScI-01EVT978X18A6XYBR2E9RADB7F.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/asset/hubble/an-old-star-gives-up-the-ghost/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0311",
+      "name": "Southern Crab Nebula",
+      "aliases": [
+        "Southern Crab Nebula"
+      ],
+      "radec_deg": [
+        212.96704166666666,
+        -51.44010833333333
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        3280.6349136738036,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/southern-crab-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0311-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2019/04/STScI-01EVSWMSYP0T7V7ZBPZYH17VDA.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.853125,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-celebrates-29th-anniversary-with-a-colorful-look-at-the-southern-crab-nebula/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/asset/hubble/southern-crab-nebula/"
+    },
+    {
+      "id": "B0317",
+      "name": "Red Rectangle Nebula",
+      "aliases": [
+        "Red Rectangle Nebula"
+      ],
+      "radec_deg": [
+        94.992875,
+        -10.637458333333333
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        705.1832057429671,
+        null
+      ],
+      "distance_url": "https://esahubble.org/images/potw1007a/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0317-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2004/05/STScI-01EVVF62F3TRNGD9DXAC7QPD3Q.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.311787072243346,
+          "url": "https://science.nasa.gov/missions/hubble/dying-star-sculpts-rungs-of-gas-and-dust/"
+        }
+      ],
+      "position_url": "https://esahubble.org/images/potw1007a/"
+    },
+    {
+      "id": "B0325",
+      "name": "Interstellar Bubble N44F",
+      "aliases": [
+        "Interstellar Bubble N44F"
+      ],
+      "radec_deg": [
+        80.39363645956357,
+        -67.8811079357066
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/hubble-peers-inside-interstellar-bubble-n44f/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0325-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2004/08/STScI-01EVVEWQ0R3D0CWJNJ06XV99MC.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.7686781609195403,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-peers-inside-a-celestial-geode/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0328",
+      "name": "Ghost Head Nebula",
+      "aliases": [
+        "Ghost Head Nebula",
+        "NGC  2080",
+        "NGC 2080"
+      ],
+      "radec_deg": [
+        84.9275,
+        -69.6472
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        51509.03415861673,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/the-ghost-head-nebula-ngc-2080/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0328-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2001/12/STScI-01EVVFG0NWJFD0E04ZQV4TCM4N.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-sends-seasons-greetings-from-the-cosmos-to-earth/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0424",
+      "name": "Cygnus Loop Supernova Remnant",
+      "aliases": [
+        "Cygnus Loop",
+        "Cygnus Loop Supernova Remnant",
+        "SNR G074.0-08.5"
+      ],
+      "radec_deg": [
+        312.7966666666667,
+        31.052777777777777
+      ],
+      "position_source": "Fesen et al. (2021) · main emission centre",
+      "distance_pc": [
+        710.0,
+        725.0,
+        740.0
+      ],
+      "distance_url": "https://doi.org/10.1093/mnras/stab2066",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0424-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/1993/01/STScI-01EVVMZZ886G6VY2JGEY5MNFQF.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.038118410381184,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-new-details-in-a-supernovas-blast-wave/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b0424-cygnus-loop-nebula.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia15/pia15415/PIA15415.jpg",
+          "mission": "GALEX ultraviolet",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/photojournal/cygnus-loop-nebula/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b0424-beyond-the-veil.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13885/PIA13885.jpg",
+          "mission": "WISE infrared",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/photojournal/beyond-the-veil/"
+        }
+      ],
+      "position_url": "https://doi.org/10.1093/mnras/stab2066",
+      "distance_source": "Gaia EDR3 · Fesen et al. (2021)",
+      "angular_diameter_deg": 2.88
+    },
+    {
+      "id": "B0427",
+      "name": "Supernova Remnant N 49",
+      "aliases": [
+        "Supernova Remnant N 49"
+      ],
+      "radec_deg": [
+        81.48874590532867,
+        -66.08888699302948
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://chandra.harvard.edu/photo/2010/n49/index.html",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0427-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2003/07/STScI-01EVVJJXN6S2W148W8PY4VA0N7.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.93515625,
+          "url": "https://science.nasa.gov/missions/hubble/celestial-fireworks/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b0427-revisiting-a-celestial-fireworks-display-2.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/07/dem-l-190.jpg",
+          "mission": "Hubble",
+          "aspect": 1.0362694300518134,
+          "url": "https://science.nasa.gov/image-detail/revisiting-a-celestial-fireworks-display-2/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0429",
+      "name": "Nebula N 180B",
+      "aliases": [
+        "Nebula N 180B"
+      ],
+      "radec_deg": [
+        87.22916358608862,
+        -70.06833131177149
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0429-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2006/08/STScI-01EVVEAZWEYTX9TMYDT259GH21.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0110584518167456,
+          "url": "https://science.nasa.gov/missions/hubble/wispy-dust-and-gas-paint-portrait-of-starbirth/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0511",
+      "name": "Cone Nebula",
+      "aliases": [
+        "Cone Nebula",
+        "NAME Cone Nebula",
+        "NGC 2264"
+      ],
+      "radec_deg": [
+        100.28,
+        9.88
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        766.5034845032251,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/cone-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0511-target.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/161708main_image_feature_686_ys_full-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9866666666666667,
+          "url": "https://science.nasa.gov/missions/hubble/cone-nebula/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0512",
+      "name": "Star-forming Region N11B",
+      "aliases": [
+        "Star-forming Region N11B"
+      ],
+      "radec_deg": [
+        74.21459782066505,
+        -66.4068976144815
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-studies-generations-of-star-formation-in-neighboring-galaxy/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0512-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2004/07/STScI-01EVVEYBSPN9H7TDFW35KVBPMC.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.951219512195122,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-studies-generations-of-star-formation-in-neighboring-galaxy/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0521",
+      "name": "Nebula NGC 1748",
+      "aliases": [
+        "NGC  1748",
+        "NGC 1748",
+        "Nebula NGC 1748"
+      ],
+      "radec_deg": [
+        73.6025,
+        -69.1836
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0521-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2001/03/STScI-01EVT9NETY0ZFBGFAHT7358S9B.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.9844961240310077,
+          "url": "https://science.nasa.gov/missions/hubble/massive-infant-stars-rock-their-cradle/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0630",
+      "name": "Ant Nebula",
+      "aliases": [
+        "Ant Nebula",
+        "PN Mz    3"
+      ],
+      "radec_deg": [
+        244.30579807604,
+        -51.9863088593
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        2452.8111504103204,
+        null
+      ],
+      "distance_url": "https://esahubble.org/images/heic0101a/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0630-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2001/02/STScI-01EVT9QPDPD9E4Z6FA6EPBBD2K.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.5141242937853108,
+          "url": "https://science.nasa.gov/missions/hubble/astro-entomology-ant-like-space-structure-previews-death-of-our-sun/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0702",
+      "name": "Necklace Nebula",
+      "aliases": [
+        "IRAS 19417+1701",
+        "NGC 4394",
+        "Necklace Nebula"
+      ],
+      "radec_deg": [
+        295.99796442425,
+        17.15026771618
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        4599.0209070193505,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-offers-a-dazzling-necklace/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0702-hubble.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/578860main_necklace-670-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.8981233243967829,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-offers-a-dazzling-necklace/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0706",
+      "name": "Nebula NGC 5189",
+      "aliases": [
+        "NGC  5189",
+        "NGC 5189",
+        "Nebula NGC 5189"
+      ],
+      "radec_deg": [
+        203.38699183926,
+        -65.97417817452
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1412.0,
+        1449.0,
+        1487.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0706-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2012/12/STScI-01EVVCW5DG59PNFE13DM8S5SY6.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.93828125,
+          "url": "https://science.nasa.gov/missions/hubble/a-cosmic-holiday-ornament-hubble-style/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "B0730",
+      "name": "Hourglass Nebula",
+      "aliases": [
+        "Hourglass Nebula"
+      ],
+      "radec_deg": [
+        204.89606223895413,
+        -67.38104559172753
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        2452.8111504103204,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-finds-an-hourglass-nebula-around-a-dying-star/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0730-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/1996/01/STScI-01EVTAS57C47H3258SZY8J8SB5.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.80546875,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-finds-an-hourglass-nebula-around-a-dying-star/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0810",
+      "name": "Nebula NGC 2074",
+      "aliases": [
+        "NGC  2074",
+        "NGC 2074",
+        "Nebula NGC 2074"
+      ],
+      "radec_deg": [
+        84.763,
+        -69.498
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        52122.23694621931,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-unveils-colorful-and-turbulent-star-birth-region-on-100000th-orbit-milestone/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0810-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2008/08/STScI-01EVT69BMJE3V2VMHTKX2SZ78B.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0142630744849446,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-unveils-colorful-and-turbulent-star-birth-region-on-100000th-orbit-milestone/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0904",
+      "name": "Nebula N 81",
+      "aliases": [
+        "Nebula N 81"
+      ],
+      "radec_deg": [
+        17.304445977596664,
+        -73.19414257696414
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        61320.278760258014,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-peeks-into-a-stellar-nursery-in-a-nearby-galaxy/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0904-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2000/10/STScI-01EVT9TWYVYYBS4HNKSRRN4Z1K.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.9223300970873787,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-peeks-into-a-stellar-nursery-in-a-nearby-galaxy/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B0919",
+      "name": "Nebula IC 349",
+      "aliases": [
+        "IC  349",
+        "IC 349",
+        "Nebula IC 349"
+      ],
+      "radec_deg": [
+        56.5888,
+        23.9411
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        116.50852964449022,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/37597023665-4b92781d06-o/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0919-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2000/12/STScI-01EVT9S49SBSG3HS70G8GW5PRJ.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.8908839779005525,
+          "url": "https://science.nasa.gov/missions/hubble/ghostly-reflections-in-the-pleiades/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B0927",
+      "name": "Egg Nebula",
+      "aliases": [
+        "Egg Nebula",
+        "V* V1610 Cyg"
+      ],
+      "radec_deg": [
+        315.57612,
+        36.69361
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        306.60139380129004,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/egg-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b0927-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2003/04/STScI-01EVVJYPBZRS6FJV9QZ66QAB1G.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.686429512516469,
+          "url": "https://science.nasa.gov/missions/hubble/rainbow-image-of-a-dusty-star/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b0927-amf-eeb82bd3-22dd-4764-9e4c-b27f645cd083.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2026/02/STScI-01KAEVP71560HQNPJMT2ZC0GA6.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0756302521008403,
+          "url": "https://science.nasa.gov/image-detail/amf-eeb82bd3-22dd-4764-9e4c-b27f645cd083/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B1015",
+      "name": "Supernova Remnant E0102",
+      "aliases": [
+        "Supernova Remnant E0102"
+      ],
+      "radec_deg": [
+        16.00500388012712,
+        -72.03119900404924
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        61320.278760258014,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/photojournal/dusty-death-of-a-massive-star/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1015-target.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia08/pia08516/PIA08516.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Spitzer / Hubble / Chandra",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/photojournal/dusty-death-of-a-massive-star/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b1015-amf-6c5ee0f6-92d2-4ba4-94c8-08a5d657649a.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/supernova-remnant/1E%200102.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.671018276762402,
+          "url": "https://science.nasa.gov/image-detail/amf-6c5ee0f6-92d2-4ba4-94c8-08a5d657649a/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B1018",
+      "name": "Nebula N30B",
+      "aliases": [
+        "Nebula N30B"
+      ],
+      "radec_deg": [
+        78.46112195367881,
+        -67.46205353305183
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-photographs-double-bubble-in-neighboring-galaxy/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1018-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2002/12/STScI-01EVT951AWTHP62B12NKP6H5XM.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.6133004926108374,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-photographs-double-bubble-in-neighboring-galaxy/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B1022",
+      "name": "Horsehead Nebula",
+      "aliases": [
+        "Horsehead Nebula",
+        "NAME Horsehead Nebula"
+      ],
+      "radec_deg": [
+        85.2458,
+        -2.4583
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        459.9020907019351,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-sees-a-horsehead-of-a-different-color/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1022-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2013/04/STScI-01EVVCMQDS6P6418TY12DGX7CM.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.95625,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-sees-a-horsehead-of-a-different-color/"
+        },
+        {
+          "texture": "assets/textures/nebulae/b1022-horsehead-nebula-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2024/04/STScI-01HV4CG0EACM1MC07E10X19KNX.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 0.99296875,
+          "url": "https://science.nasa.gov/asset/webb/horsehead-nebula-nircam-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B1031",
+      "name": "Bok Globules",
+      "aliases": [
+        "Bok Globules",
+        "NGC   281",
+        "NGC 281"
+      ],
+      "radec_deg": [
+        13.1046,
+        56.565
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        2912.7132411122557,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/nearby-dust-clouds-in-the-milky-way/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1031-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2006/04/STScI-01EVT7JY0BHZQFMVK6N09GJKHA.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.7390625,
+          "url": "https://science.nasa.gov/missions/hubble/nearby-dust-clouds-in-the-milky-way/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B1104",
+      "name": "Supernova Remnant 0509-67.5",
+      "aliases": [
+        "Supernova Remnant 0509-67.5"
+      ],
+      "radec_deg": [
+        77.3789967595761,
+        -67.52199816474926
+      ],
+      "position_source": "NASA Hubble Skymap",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-supernova-bubble-resembles-holiday-ornament/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1104-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2010/12/STScI-01EVVD75TZE7BYZH7MS0P6AXTP.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.2864321608040201,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-supernova-bubble-resembles-holiday-ornament/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/specials/apps/hubble-skymap/data/data.json"
+    },
+    {
+      "id": "B1113",
+      "name": "Nebula N44C",
+      "aliases": [
+        "Nebula N44C"
+      ],
+      "radec_deg": [
+        80.55229166666666,
+        -67.9755
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        49056.223008206405,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/gaseous-streamers-from-nebula-n44c-flutter-in-stellar-breeze/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1113-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2002/05/STScI-01EVT9F2K34MMAXRD2AM5JZBKG.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.971875,
+          "url": "https://science.nasa.gov/missions/hubble/gaseous-streamers-flutter-in-stellar-breeze/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/asset/hubble/gaseous-streamers-from-nebula-n44c-flutter-in-stellar-breeze/"
+    },
+    {
+      "id": "B1115",
+      "name": "Nebula NGC 2371",
+      "aliases": [
+        "NGC  2371",
+        "NGC 2371",
+        "Nebula NGC 2371"
+      ],
+      "radec_deg": [
+        111.39453497042,
+        29.49067507002
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1318.3859933455471,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/the-last-confessions-of-a-dying-star/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1115-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2008/03/STScI-01EVT6F0ZVBNTA7VZQJTWDDCDS.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.6875,
+          "url": "https://science.nasa.gov/missions/hubble/the-last-confessions-of-a-dying-star/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "B1127",
+      "name": "Nebula NGC 2818",
+      "aliases": [
+        "NGC  2818",
+        "NGC 2818",
+        "Nebula NGC 2818"
+      ],
+      "radec_deg": [
+        139.00208333333336,
+        -36.62555555555556
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        3188.6544955334166,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/compass-and-scale-image-of-ngc-2818/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/b1127-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2009/01/STScI-01EVT5V1V7EW7ABZW9650F6W0T.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.7704011065006915,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-snaps-a-splendid-planetary-nebula/"
+        }
+      ],
+      "position_url": "https://doi.org/10.1093/mnras/stw646"
+    },
+    {
+      "id": "CAS-A",
+      "name": "Cassiopeia A",
+      "aliases": [
+        "Cassiopeia A",
+        "NAME Cas A"
+      ],
+      "radec_deg": [
+        350.8584,
+        58.8113
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        3400.2094572563065,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/webb/cassiopeia-a-miri-image/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/cas-a-cassiopeia-a-miri-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2023/04/STScI-01GWQC2N0MCSM6PX1Z6A8FBYQM.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 0.99921875,
+          "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-miri-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cas-a-cassiopeia-a-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2023/12/STScI-01HGGZBZ1WK06H9NMB5WZTZPXD.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 0.87265625,
+          "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-nircam-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cas-a-supernova-remnant-cassiopeia-a-december-2004.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2006/08/STScI-01EVVEJMG7S5MZ79T2S0Q7S7Q6.tif",
+          "mission": "Hubble ACS",
+          "aspect": 1.3888888888888888,
+          "url": "https://science.nasa.gov/asset/hubble/supernova-remnant-cassiopeia-a-december-2004/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cas-a-cassiopeia-a-death-becomes-her.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia03/pia03519/PIA03519.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Chandra / Hubble / Spitzer",
+          "aspect": 1.3617021276595744,
+          "url": "https://science.nasa.gov/photojournal/cassiopeia-a-death-becomes-her/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cas-a-webb-dust-2026.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2026/11/STScI-01M6PRXJ9A7S81CH1C9SJP1MB0.jpg",
+          "mission": "Webb MIRI · 2026",
+          "aspect": 1.0956521739130434,
+          "url": "https://science.nasa.gov/asset/webb/dust-in-cassiopeia-a-miri-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cas-a-spitzer-webb-dust-2026.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2026/11/STScI-01M6PT7EF5KH628JM4PR035F5T.jpg",
+          "mission": "Spitzer / Webb · 2026",
+          "aspect": 1.3702013422818793,
+          "url": "https://science.nasa.gov/asset/webb/dust-in-cassiopeia-a-spitzer-and-webb/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/cas-a-webb-runtime.glb",
+        "url": "https://science.nasa.gov/3d-resources/cassiopeia-a-supernova-b-2023/",
+        "asset_url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassiopeia%20A%20Supernova%20%28B%29%20%282023%29/Cassiopeia%20A%20Supernova%20%28B%29%20%282023%29.glb",
+        "textured": false,
+        "color": [
+          1.0,
+          0.23,
+          0.23
+        ],
+        "double_sided": true
+      },
+      "position_url": "https://mast.stsci.edu/api/v0/invoke",
+      "iron_model": {
+        "file": "assets/models/nebulae/cas-a-iron-runtime.glb",
+        "url": "https://science.nasa.gov/3d-resources/cassiopeia-a-supernova-c-2025/",
+        "asset_url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Cassiopeia%20A%20Supernova%20%28C%29%20%282025%29/Cassiopeia%20A%20Supernova%20%28C%29%20%282025%29.glb",
+        "textured": false,
+        "double_sided": true,
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "NGC-3324",
+      "name": "NGC 3324",
+      "aliases": [
+        "NGC  3324",
+        "NGC 3324"
+      ],
+      "radec_deg": [
+        159.3408,
+        -58.615
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        2330.1705928898045,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-and-miri-composite-image/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-3324-cosmic-cliffs-in-the-carina-nebula-nircam-and-miri-composite-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2022/07/STScI-01G8GYD8B1H306SSPR4MY6NGN0.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+          "mission": "Webb",
+          "aspect": 2.889390519187359,
+          "url": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-and-miri-composite-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-6334",
+      "name": "Cat's Paw Nebula",
+      "aliases": [
+        "Cat's Paw Nebula",
+        "NGC  6334",
+        "NGC 6334"
+      ],
+      "radec_deg": [
+        260.219,
+        -36.131
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1686.3076659070953,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/webb/cats-paw-nebula-nircam-image/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-6334-cats-paw-nebula-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2025/07/STScI-01JY2AYZ2PYBDDSMX83K5248DD.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Webb",
+          "aspect": 0.91015625,
+          "url": "https://science.nasa.gov/asset/webb/cats-paw-nebula-nircam-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-2237",
+      "name": "Rosette Nebula",
+      "aliases": [
+        "NAME Rosette Nebula",
+        "Rosette Nebula"
+      ],
+      "radec_deg": [
+        98.1115,
+        4.79364
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1594.3272477667083,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/rosette-nebula-context-image/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-2237-rosette-nebula-context-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2025/04/STScI-01JQCFC0V5YM5N2EC7NPG9CX6D.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble / DSS",
+          "aspect": 0.99765625,
+          "url": "https://science.nasa.gov/asset/hubble/rosette-nebula-context-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-2899",
+      "name": "NGC 2899",
+      "aliases": [
+        "NGC  2899",
+        "NGC 2899"
+      ],
+      "radec_deg": [
+        141.76258,
+        -56.10586
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        1992.9090597083853,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/planetary-nebula-ngc-2899/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-2899-planetary-nebula-ngc-2899-2.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2025/04/STScI-01JQCE78E6DK196HZYF5KCVEYT.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.001564945226917,
+          "url": "https://science.nasa.gov/asset/hubble/planetary-nebula-ngc-2899-2/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-1499",
+      "name": "California Nebula",
+      "aliases": [
+        "California Nebula",
+        "NGC  1499"
+      ],
+      "radec_deg": [
+        60.825,
+        36.422
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        459.9020907019351,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-article/apod-2025-march-5-seven-sisters-versus-california/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-1499-menkhib-and-the-california-nebula.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia13/pia13108/PIA13108.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "WISE",
+          "aspect": 1.0,
+          "url": "https://science.nasa.gov/photojournal/menkhib-and-the-california-nebula/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "C020",
+      "name": "North America Nebula",
+      "aliases": [
+        "C20",
+        "Caldwell 20",
+        "NGC  7000",
+        "North America Nebula"
+      ],
+      "radec_deg": [
+        314.696,
+        44.33
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        551.8825088423221,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-20/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/c020-caldwell-20.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/ngc7000_wfpc2_2flat_final-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9159779614325069,
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-20/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-2024",
+      "name": "Flame Nebula",
+      "aliases": [
+        "Flame Nebula",
+        "NAME Flame Nebula"
+      ],
+      "radec_deg": [
+        85.4279,
+        -1.9122
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        429.2419513218061,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-spots-swirls-of-dust-in-the-flame-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-2024-hubble-spots-swirls-of-dust-in-the-flame-nebula.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ngc2024_flame1_wfc3_ir_display-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9136960600375235,
+          "url": "https://science.nasa.gov/missions/hubble/hubble-spots-swirls-of-dust-in-the-flame-nebula/"
+        },
+        {
+          "texture": "assets/textures/nebulae/ngc-2024-amf-a4840c99-fece-4382-872a-790d0ce781d9.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Flame%20Nebula.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.91328125,
+          "url": "https://science.nasa.gov/image-detail/amf-a4840c99-fece-4382-872a-790d0ce781d9/"
+        },
+        {
+          "texture": "assets/textures/nebulae/ngc-2024-amf-3f49feb8-7a8b-49be-9908-0af3b448fce2.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Flame%20Nebula%202.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.024,
+          "url": "https://science.nasa.gov/image-detail/amf-3f49feb8-7a8b-49be-9908-0af3b448fce2/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "LH-95",
+      "name": "LH 95",
+      "aliases": [
+        "LH 95",
+        "[HS66] 367"
+      ],
+      "radec_deg": [
+        84.265696,
+        -66.367414
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/lh-95-amf-ba9aaa5c-2e28-4c99-a028-ce5c980ab671.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Hubble_LMC_L95_3F_flat_FINAL.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.9734375,
+          "url": "https://science.nasa.gov/image-detail/amf-ba9aaa5c-2e28-4c99-a028-ce5c980ab671/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "CB-130-3",
+      "name": "CB 130-3",
+      "aliases": [
+        "CB 130-3"
+      ],
+      "radec_deg": [
+        274.06775,
+        -2.543527777777778
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/cb-130-3-clouded-vision-2.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2021/12/hubble-cb130-3-potw2246a-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 0.9220549158547388,
+          "url": "https://science.nasa.gov/image-detail/clouded-vision-2/"
+        }
+      ],
+      "position_url": "https://esahubble.org/images/potw2246a/"
+    },
+    {
+      "id": "NGC-1333",
+      "name": "NGC 1333",
+      "aliases": [
+        "NGC  1333",
+        "NGC 1333"
+      ],
+      "radec_deg": [
+        52.2971,
+        31.31
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        294.33733804923844,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/hubble-ngc1333-stsci-01gyag6jy36rtbx7sxbmany6n5/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-1333-hubble-ngc1333-stsci-01gyag6jy36rtbx7sxbmany6n5.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/06/hubble-ngc1333-stsci-01gyag6jy36rtbx7sxbmany6n5.png",
+          "mission": "Hubble",
+          "aspect": 0.6561111111111111,
+          "url": "https://science.nasa.gov/image-detail/hubble-ngc1333-stsci-01gyag6jy36rtbx7sxbmany6n5/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "SH2-284",
+      "name": "Sh2-284",
+      "aliases": [
+        "LBN 211.65-01.51",
+        "Sh2-284"
+      ],
+      "radec_deg": [
+        101.367,
+        0.297
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        4599.0209070193505,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/missions/hubble/hubble-unveils-a-glittering-view-of-sh2-284/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/sh2-284-amf-e024de91-7b12-4b78-b2b9-4be8dfc87d53.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Hubble_Sh2-284_2_flat_FINAL4.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 2.1333333333333333,
+          "url": "https://science.nasa.gov/image-detail/amf-e024de91-7b12-4b78-b2b9-4be8dfc87d53/"
+        },
+        {
+          "texture": "assets/textures/nebulae/sh2-284-stellar-jet-in-sh2-284-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/webb/science/2025/09/STScI-01K47ZQ63EQ919RD23C62RHQPY.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Webb NIRCam",
+          "aspect": 1.0457516339869282,
+          "url": "https://science.nasa.gov/asset/webb/stellar-jet-in-sh2-284-nircam-image/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "G35",
+      "name": "G35.2-0.7N",
+      "aliases": [
+        "G35.2-0.7N"
+      ],
+      "radec_deg": [
+        284.55287916371685,
+        1.6806911339108954
+      ],
+      "position_source": "NASA 공개 은하 좌표",
+      "distance_pc": [
+        null,
+        2207.5300353692883,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/leaving-on-a-jet/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/g35-leaving-on-a-jet.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/10/hubble-colorfulshroudedjet-potw2340a.jpg",
+          "mission": "Hubble",
+          "aspect": 0.902554399243141,
+          "url": "https://science.nasa.gov/image-detail/leaving-on-a-jet/"
+        },
+        {
+          "texture": "assets/textures/nebulae/g35-amf-3f259719-646d-49fc-9bd6-737581fb0b4a.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/G035.20-0.74.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.89609375,
+          "url": "https://science.nasa.gov/image-detail/amf-3f259719-646d-49fc-9bd6-737581fb0b4a/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/image-detail/amf-3f259719-646d-49fc-9bd6-737581fb0b4a/"
+    },
+    {
+      "id": "W5",
+      "name": "Westerhout 5",
+      "aliases": [
+        "Westerhout 5"
+      ],
+      "radec_deg": [
+        44.660833333333336,
+        60.71638888888889
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        2146.20975660903,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/festive-and-free-floating/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/w5-festive-and-free-floating.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/09/hubble-j025838-potw2251a.jpg",
+          "mission": "Hubble",
+          "aspect": 1.0256410256410255,
+          "url": "https://science.nasa.gov/image-detail/festive-and-free-floating/"
+        }
+      ],
+      "position_url": "https://esahubble.org/images/potw2251a/"
+    },
+    {
+      "id": "IRAS-05506",
+      "name": "IRAS 05506+2414",
+      "aliases": [
+        "IRAS 05506+2414"
+      ],
+      "radec_deg": [
+        88.43152488694,
+        24.24573999478
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/iras-05506-amf-f51bdf61-1396-4eb1-87a8-791f35a07a71.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/absorption/IRAS%2005506+2414.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.1115745568300313,
+          "url": "https://science.nasa.gov/image-detail/amf-f51bdf61-1396-4eb1-87a8-791f35a07a71/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "CATS-HEAD",
+      "name": "Cat's Head Nebula",
+      "aliases": [
+        "Cat's Head Nebula"
+      ],
+      "radec_deg": [
+        161.499,
+        -60.1066
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        2299.5104535096752,
+        2452.8111504103204,
+        2606.1118473109655
+      ],
+      "distance_url": "https://science.nasa.gov/asset/hubble/cats-head-nebula-webb-miri-image/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/cats-head-amf-5eb410e3-ab4f-4b27-898d-b444e7386624.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Cat's%20Head%20Nebula.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.67890625,
+          "url": "https://science.nasa.gov/image-detail/amf-5eb410e3-ab4f-4b27-898d-b444e7386624/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cats-head-cats-head-nebula-webb-nircam-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2026/10/STScI-01M4C0TRB0KSNTT73TRKDX7W29.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Webb NIRCam",
+          "aspect": 0.38046875,
+          "url": "https://science.nasa.gov/asset/hubble/cats-head-nebula-webb-nircam-image/"
+        },
+        {
+          "texture": "assets/textures/nebulae/cats-head-cats-head-nebula-webb-miri-image.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2026/10/STScI-01M4C1BGFARJ4S0MQHZHD0TPFT.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Webb MIRI",
+          "aspect": 1.4446952595936795,
+          "url": "https://science.nasa.gov/asset/hubble/cats-head-nebula-webb-miri-image/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/asset/hubble/cats-head-nebula-webb-miri-image/"
+    },
+    {
+      "id": "NGC-1977",
+      "name": "NGC 1977",
+      "aliases": [
+        "NGC  1977",
+        "NGC 1977"
+      ],
+      "radec_deg": [
+        83.815,
+        -4.8189
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        459.9020907019351,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-article/apod-2026-february-2-orion-the-running-man-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-1977-hubble_ngc1977_p2042b_wfc3_acs_display.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ngc1977_p2042b_wfc3_acs_display-jpg.webp",
+          "mission": "Hubble",
+          "aspect": 1.0158013544018059,
+          "url": "https://science.nasa.gov/image-detail/hubble_ngc1977_p2042b_wfc3_acs_display/"
+        },
+        {
+          "texture": "assets/textures/nebulae/ngc-1977-hh-45.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/07/hh-45.jpg",
+          "mission": "Hubble",
+          "aspect": 1.1508951406649617,
+          "url": "https://science.nasa.gov/image-detail/hh-45/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "LMC-N44",
+      "name": "LHA 120-N 44",
+      "aliases": [
+        "LHA 120-N  44",
+        "LHA 120-N 44"
+      ],
+      "radec_deg": [
+        80.5288,
+        -67.9461
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        52122.23694621931,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/51636585444-c2b86a78c6-6k/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/lmc-n44-51636585444-c2b86a78c6-6k.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/07/51636585444-c2b86a78c6-6k.jpg",
+          "mission": "Hubble",
+          "aspect": 0.7272222222222222,
+          "url": "https://science.nasa.gov/image-detail/51636585444-c2b86a78c6-6k/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "J025157",
+      "name": "J025157.5+600606",
+      "aliases": [
+        "J025157.5+600606"
+      ],
+      "radec_deg": [
+        42.98958333333333,
+        60.10166666666667
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/j025157-amf-eb3cfef9-1adc-4dd9-aa9b-977b34be8603.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/molecular-cloud/J025157.5+600606.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0199203187250996,
+          "url": "https://science.nasa.gov/image-detail/amf-eb3cfef9-1adc-4dd9-aa9b-977b34be8603/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/image-detail/amf-eb3cfef9-1adc-4dd9-aa9b-977b34be8603/"
+    },
+    {
+      "id": "ABELL-78",
+      "name": "Abell 78",
+      "aliases": [
+        "ACO    78",
+        "Abell 78"
+      ],
+      "radec_deg": [
+        323.87579166666666,
+        31.69378888888889
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        1639.0,
+        1717.0,
+        1802.0
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA110%2Ftablea1",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/abell-78-amf-83f09f16-367b-4db2-8783-089d18958dd4.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/Abell%2078.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.934375,
+          "url": "https://science.nasa.gov/image-detail/amf-83f09f16-367b-4db2-8783-089d18958dd4/"
+        }
+      ],
+      "position_url": "https://esahubble.org/images/potw2111a/",
+      "distance_source": "Gaia EDR3 · Chornay & Walton (2021)"
+    },
+    {
+      "id": "SH2-302",
+      "name": "Snowman Nebula",
+      "aliases": [
+        "Snowman Nebula"
+      ],
+      "radec_deg": null,
+      "position_source": "",
+      "distance_pc": [
+        null,
+        1839.6083628077404,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/amf-c8df4e3a-809d-4734-819e-7fb7f7dac770/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/sh2-302-amf-c8df4e3a-809d-4734-819e-7fb7f7dac770.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/Snowman%20Nebula.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.8995260663507109,
+          "url": "https://science.nasa.gov/image-detail/amf-c8df4e3a-809d-4734-819e-7fb7f7dac770/"
+        }
+      ]
+    },
+    {
+      "id": "IC-2631",
+      "name": "IC 2631",
+      "aliases": [
+        "Ced 112",
+        "IC 2631"
+      ],
+      "radec_deg": [
+        167.4683,
+        -76.6158
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ic-2631-amf-bb9fb0df-9641-4e68-9c15-bc04026a42fa.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/reflection/IC%202631.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.94375,
+          "url": "https://science.nasa.gov/image-detail/amf-bb9fb0df-9641-4e68-9c15-bc04026a42fa/"
+        },
+        {
+          "texture": "assets/textures/nebulae/ic-2631-amf-abed90b8-737d-4d85-a9bf-593775b033a4.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/reflection/IC%202631_2.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.9571865443425076,
+          "url": "https://science.nasa.gov/image-detail/amf-abed90b8-737d-4d85-a9bf-593775b033a4/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "IC-4628",
+      "name": "Prawn Nebula",
+      "aliases": [
+        "HD 152723",
+        "IC 4628",
+        "Prawn Nebula"
+      ],
+      "radec_deg": [
+        254.22778923822,
+        -40.51234519401
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        1839.6083628077404,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/amf-a027473f-fccd-4695-bce2-b6be27553910/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ic-4628-amf-a027473f-fccd-4695-bce2-b6be27553910.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/astro/programs/physics-of-the-cosmos/images/hubble/Prawn-Nebula-51626164332_0c563fdf0b_z.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.890625,
+          "url": "https://science.nasa.gov/image-detail/amf-a027473f-fccd-4695-bce2-b6be27553910/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-6891",
+      "name": "NGC 6891",
+      "aliases": [
+        "NGC  6891",
+        "NGC 6891"
+      ],
+      "radec_deg": [
+        303.7868480856599,
+        12.70432892965
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        2254,
+        2424,
+        2593
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA51%2Ftablea2",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-6891-amf-3915ff47-0300-4553-89a7-59f81bca71c6.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/NGC%206891.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0485133020344288,
+          "url": "https://science.nasa.gov/image-detail/amf-3915ff47-0300-4553-89a7-59f81bca71c6/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-2438",
+      "name": "NGC 2438",
+      "aliases": [
+        "NGC  2438",
+        "NGC 2438"
+      ],
+      "radec_deg": [
+        115.46049760579,
+        -14.73540837354
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        919.8041814038702,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-article/apod-2011-april-7-planetary-nebula-ngc-2438/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-2438-amf-231cf630-f2a3-4083-96fe-188ff5d810ed.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/NGC%202438.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.984375,
+          "url": "https://science.nasa.gov/image-detail/amf-231cf630-f2a3-4083-96fe-188ff5d810ed/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "LDN-1165",
+      "name": "LDN 1165",
+      "aliases": [
+        "LDN 1165"
+      ],
+      "radec_deg": [
+        331.7113,
+        59.0464
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ldn-1165-amf-6f468931-5e62-4acd-8614-c3815c90d17b.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/absorption/LDN%201165.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.85625,
+          "url": "https://science.nasa.gov/image-detail/amf-6f468931-5e62-4acd-8614-c3815c90d17b/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "J203441",
+      "name": "J203441.7+405216",
+      "aliases": [
+        "J203441.7+405216"
+      ],
+      "radec_deg": [
+        308.67375,
+        40.87111111111111
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/j203441-amf-37dbb069-7f58-45ca-84f4-f4c8266959c4.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/absorption/J203441.7+405216.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.015067406819984,
+          "url": "https://science.nasa.gov/image-detail/amf-37dbb069-7f58-45ca-84f4-f4c8266959c4/"
+        }
+      ],
+      "position_url": "https://science.nasa.gov/image-detail/amf-37dbb069-7f58-45ca-84f4-f4c8266959c4/"
+    },
+    {
+      "id": "DEM-L249",
+      "name": "DEM L 249",
+      "aliases": [
+        "DEM L 249",
+        "PMN J0535-7038"
+      ],
+      "radec_deg": [
+        84.01898583333,
+        -70.64523194444
+      ],
+      "position_source": "MAST · NED",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/dem-l249-amf-9d077508-e326-43d5-9637-ef7ca17e2cb7.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/supernova-remnant/DEM%20L249.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 0.975,
+          "url": "https://science.nasa.gov/image-detail/amf-9d077508-e326-43d5-9637-ef7ca17e2cb7/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-1535",
+      "name": "NGC 1535",
+      "aliases": [
+        "NGC  1535",
+        "NGC 1535",
+        "NGC 2392"
+      ],
+      "radec_deg": [
+        63.56570413057,
+        -12.73942569009
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        1206,
+        1292,
+        1379
+      ],
+      "distance_url": "https://vizier.cfa.harvard.edu/viz-bin/VizieR-3?-source=J%2FA%2BA%2F656%2FA51%2Ftablea2",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-1535-amf-d9e71209-f8dc-45ec-857c-83d8d0ea0cf9.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/Cleopatra's%20Eye.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0396270396270397,
+          "url": "https://science.nasa.gov/image-detail/amf-d9e71209-f8dc-45ec-857c-83d8d0ea0cf9/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "NGC-2313",
+      "name": "NGC 2313",
+      "aliases": [
+        "NGC 2313",
+        "V* V565 Mon"
+      ],
+      "radec_deg": [
+        104.5110598806,
+        -7.9454477662
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ngc-2313-amf-eccc003f-a08f-4750-9399-4173f3828a2b.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/NGC%202313.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0640066500415628,
+          "url": "https://science.nasa.gov/image-detail/amf-eccc003f-a08f-4750-9399-4173f3828a2b/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "AFGL-5180",
+      "name": "AFGL 5180",
+      "aliases": [
+        "AFGL 5180",
+        "RAFGL 5180"
+      ],
+      "radec_deg": [
+        92.2256,
+        21.6402
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/afgl-5180-amf-3b88e2fc-3370-4f86-a593-393108a0ce26.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/emission/AFGL%205180.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.1189956331877728,
+          "url": "https://science.nasa.gov/image-detail/amf-3b88e2fc-3370-4f86-a593-393108a0ce26/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "HH-111",
+      "name": "HH 111",
+      "aliases": [
+        "HH 111"
+      ],
+      "radec_deg": [
+        87.934196,
+        2.809408
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": null,
+      "distance_url": null,
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/hh-111-amf-dc4ee05c-465e-4d1c-82a2-5e4141346ce9.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/stars/herbig-haro-objects/HH111.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.1256599788806758,
+          "url": "https://science.nasa.gov/image-detail/amf-dc4ee05c-465e-4d1c-82a2-5e4141346ce9/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "HBC-672",
+      "name": "HBC 672",
+      "aliases": [
+        "2MASS J18295688+0114463",
+        "HBC 672"
+      ],
+      "radec_deg": [
+        277.48702000211,
+        1.24619576852
+      ],
+      "position_source": "MAST · SIMBADCFA",
+      "distance_pc": [
+        null,
+        398.5818119416771,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/amf-0794a615-06ad-4018-b457-f2161af7eebf/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/hbc-672-amf-0794a615-06ad-4018-b457-f2161af7eebf.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/reflection/Serpens%20Nebula.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.1053540587219344,
+          "url": "https://science.nasa.gov/image-detail/amf-0794a615-06ad-4018-b457-f2161af7eebf/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "AG-CAR",
+      "name": "AG Carinae",
+      "aliases": [
+        "AG Carinae",
+        "V* AG Car"
+      ],
+      "radec_deg": [
+        164.04824225602,
+        -60.45355852035
+      ],
+      "position_source": "MAST · SIMBAD",
+      "distance_pc": [
+        null,
+        6132.027876025801,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-detail/ag-carinae-2/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ag-car-ag-carinae-2.jpg",
+          "image_url": "https://science.nasa.gov/wp-content/uploads/2023/07/ag-carinae.jpg",
+          "mission": "Hubble",
+          "aspect": 1.6201620162016201,
+          "url": "https://science.nasa.gov/image-detail/ag-carinae-2/"
+        }
+      ],
+      "position_url": "https://mast.stsci.edu/api/v0/invoke"
+    },
+    {
+      "id": "ETA-CAR",
+      "name": "Homunculus Nebula",
+      "aliases": [
+        "Homunculus Nebula",
+        "NAME Homunculus Nebula"
+      ],
+      "radec_deg": [
+        161.26458333333332,
+        -59.68444444444444
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        2299.5104535096752,
+        null
+      ],
+      "distance_url": "https://science.nasa.gov/image-article/apod-2014-july-17-3d-homunculus-nebula/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/eta-car-apod-2014-july-17-3d-homunculus-nebula.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2014/july/etacarinae_model_comparison_labels2048.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "NASA SVS",
+          "aspect": 1.7777777777777777,
+          "url": "https://science.nasa.gov/image-article/apod-2014-july-17-3d-homunculus-nebula/"
+        }
+      ],
+      "position_url": "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2007MNRAS.378.1609K&simbo=on"
+    },
+    {
+      "id": "SN-1006",
+      "name": "SN 1006",
+      "aliases": [
+        "NAME Lupus SN",
+        "SN 1006"
+      ],
+      "radec_deg": [
+        225.70833333333334,
+        -41.93333333333333
+      ],
+      "position_source": "Hubble 관측 자료",
+      "distance_pc": [
+        null,
+        2146.20975660903,
+        null
+      ],
+      "distance_url": "https://www.chandra.si.edu/deadstar/sn1006.html",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/sn-1006-sn-1006-supernova-remnant-hubble.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2008/07/STScI-01EVVDWM2DX939NJV7E2ZMXYWH.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 1.0774410774410774,
+          "url": "https://science.nasa.gov/asset/hubble/sn-1006-supernova-remnant-hubble/"
+        }
+      ],
+      "position_url": "https://www.mrao.cam.ac.uk/surveys/snrs/snrs.G327.6%2B14.6.html"
+    },
+    {
+      "id": "TYCHO",
+      "name": "Tycho's Supernova Remnant",
+      "aliases": [
+        "Tycho",
+        "Tycho's Supernova Remnant",
+        "SN 1572",
+        "G120.1+01.4"
+      ],
+      "radec_deg": [
+        6.320833333333334,
+        64.14361111111111
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://www.chandra.harvard.edu/photo/2026/tycho/",
+      "distance_pc": [
+        2538.6595406746815,
+        2820.7328229718682,
+        3102.8061052690555
+      ],
+      "distance_url": "https://www.chandra.harvard.edu/photo/2026/tycho/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/tycho-composite-2026.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2026/tycho/tycho_lg.jpg",
+          "mission": "Chandra / Optical / VLA",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2026/tycho/"
+        },
+        {
+          "texture": "assets/textures/nebulae/tycho-xray-2026.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2026/tycho/tycho_xray.jpg",
+          "mission": "Chandra ACIS",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2026/tycho/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/tycho-chandra-cutaway.glb",
+        "url": "https://science.nasa.gov/3d-resources/tycho-supernova-remnant/",
+        "asset_url": "https://chandra.harvard.edu/graphics/resources/illustrations/3d_files/3d_tycho_print.zip",
+        "textured": false,
+        "vertex_colors": true,
+        "color": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "IC-443",
+      "name": "Jellyfish Nebula",
+      "aliases": [
+        "IC 443",
+        "Sh 2-248",
+        "Jellyfish Nebula"
+      ],
+      "radec_deg": [
+        94.25,
+        22.56999969472222
+      ],
+      "position_source": "SIMBAD (ICRS)",
+      "position_url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC+443",
+      "distance_pc": [
+        null,
+        1533.0069690064502,
+        null
+      ],
+      "distance_url": "https://www.chandra.harvard.edu/photo/2015/ic443/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/ic-443-wide-field.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2015/ic443/ic443_lg.jpg",
+          "mission": "Chandra / Optical",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2015/ic443/"
+        },
+        {
+          "texture": "assets/textures/nebulae/j0617-xray.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2015/ic443/ic443_inset_xray.jpg",
+          "mission": "Chandra ACIS",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2015/ic443/"
+        }
+      ],
+      "model": {
+        "url": "https://chandra.harvard.edu/vr/ic443/",
+        "layers": [
+          {
+            "file": "assets/models/nebulae/ic443-torus.glb",
+            "emission": "assets/textures/nebulae/ic443-torus.png",
+            "asset_url": "https://chandra.harvard.edu/vr/ic443/gltf/ic443_torus.glb",
+            "emission_url": "https://chandra.harvard.edu/vr/ic443/textures/ic443_torus_v1.png",
+            "order": 10,
+            "opacity": 0.35
+          },
+          {
+            "file": "assets/models/nebulae/ic443-blastwave.glb",
+            "emission": "assets/textures/nebulae/ic443-blastwave.png",
+            "asset_url": "https://chandra.harvard.edu/vr/ic443/gltf/ic443_blastwave.glb",
+            "emission_url": "https://chandra.harvard.edu/vr/ic443/textures/ic443_blastwave_v1.png",
+            "order": 11,
+            "opacity": 0.6
+          },
+          {
+            "file": "assets/models/nebulae/ic443-ejecta.glb",
+            "emission": "assets/textures/nebulae/ic443-ejecta.png",
+            "asset_url": "https://chandra.harvard.edu/vr/ic443/gltf/ic443_ejecta.glb",
+            "emission_url": "https://chandra.harvard.edu/vr/ic443/textures/ic443_ejecta_v1.png",
+            "order": 12,
+            "opacity": 0.95
+          },
+          {
+            "file": "assets/models/nebulae/j0617-chandra.glb",
+            "emission": "assets/textures/nebulae/j0617-chandra-emission.png",
+            "asset_url": "https://chandra.harvard.edu/vr/ic443/gltf/ic443_nebula.glb",
+            "emission_url": "https://chandra.harvard.edu/vr/ic443/textures/ic443_nebula_v1.png",
+            "order": 13,
+            "opacity": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "J0617",
+      "name": "IC 443 Pulsar Wind Nebula",
+      "aliases": [
+        "J0617",
+        "CXOU J061705.3+222127",
+        "IC 443 Pulsar Wind Nebula"
+      ],
+      "radec_deg": [
+        94.27208333333334,
+        22.3575
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://www.chandra.harvard.edu/photo/2015/ic443/",
+      "distance_pc": [
+        null,
+        1533.0069690064502,
+        null
+      ],
+      "distance_url": "https://www.chandra.harvard.edu/photo/2015/ic443/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/j0617-xray.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2015/ic443/ic443_inset_xray.jpg",
+          "mission": "Chandra ACIS",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2015/ic443/"
+        },
+        {
+          "texture": "assets/textures/nebulae/ic-443-wide-field.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2015/ic443/ic443_lg.jpg",
+          "mission": "Chandra / Optical",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2015/ic443/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/j0617-chandra.glb",
+        "url": "https://chandra.harvard.edu/vr/ic443/",
+        "asset_url": "https://chandra.harvard.edu/vr/ic443/gltf/ic443_nebula.glb",
+        "emission": "assets/textures/nebulae/j0617-chandra-emission.png",
+        "emission_url": "https://chandra.harvard.edu/vr/ic443/textures/ic443_nebula_v1.png"
+      }
+    },
+    {
+      "id": "SN-1987A",
+      "name": "Supernova 1987A",
+      "aliases": [
+        "SN 1987A",
+        "SN1987A",
+        "Supernova 1987A"
+      ],
+      "radec_deg": [
+        83.86733333333332,
+        -69.27101944444445
+      ],
+      "position_source": "ESA/Webb 관측 영상 중심",
+      "position_url": "https://esawebb.org/images/SN1987a-1/",
+      "distance_pc": [
+        null,
+        51509.03415861673,
+        null
+      ],
+      "distance_url": "https://esawebb.org/images/SN1987a-1/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/sn-1987a-webb-2023.jpg",
+          "image_url": "https://esawebb.org/media/archives/images/original/SN1987a-1.tif",
+          "mission": "Webb NIRCam",
+          "aspect": 1.0257142857142858,
+          "url": "https://esawebb.org/images/SN1987a-1/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/sn-1987a-chandra.glb",
+        "url": "https://chandra.harvard.edu/deadstar/sn1987a.html",
+        "asset_url": "https://chandra.harvard.edu/deadstar/images/SN1987A_COMBINED_pareddown.stl",
+        "textured": false,
+        "color": [
+          0.9,
+          0.56,
+          0.38
+        ]
+      }
+    },
+    {
+      "id": "G292",
+      "name": "G292.0+1.8",
+      "aliases": [
+        "G292",
+        "G292.0+1.8",
+        "SNR G292.0+1.8"
+      ],
+      "radec_deg": [
+        171.15,
+        -59.266666666666666
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://chandra.harvard.edu/photo/2022/g292/",
+      "distance_pc": [
+        null,
+        6132.027876025801,
+        null
+      ],
+      "distance_url": "https://chandra.harvard.edu/photo/2022/g292/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/g292-composite-2022.jpg",
+          "image_url": "https://chandra.harvard.edu/photo/2022/g292/g292_lg.jpg",
+          "mission": "Chandra / DSS2",
+          "aspect": 1.0,
+          "url": "https://chandra.harvard.edu/photo/2022/g292/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/g292-chandra.glb",
+        "url": "https://chandra.harvard.edu/deadstar/g292.html",
+        "asset_url": "https://chandra.harvard.edu/photo/2025/3dmodels/3dmodels_testprint_g292.stl",
+        "textured": false,
+        "color": [
+          0.8,
+          0.84,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "CYGNUS-RIM",
+      "name": "Cygnus Loop Northeast Rim",
+      "aliases": [
+        "Cygnus Loop Northeast Rim",
+        "Cygnus Loop NE Rim"
+      ],
+      "radec_deg": [
+        314.0175,
+        31.940527777777778
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://chandra.harvard.edu/photo/2025/3dmodels/",
+      "distance_pc": [
+        710.0,
+        725.0,
+        740.0
+      ],
+      "distance_url": "https://doi.org/10.1093/mnras/stab2066",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/cygnus-rim-northeast-rim.jpg",
+          "image_url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/releases/2023/09/STScI-01HAQF2RX6XRG99M36ARR0RQKP.tif/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+          "mission": "Hubble",
+          "aspect": 2.565130260521042,
+          "url": "https://science.nasa.gov/asset/hubble/cygnus-loop/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/cygnus-rim-chandra.glb",
+        "url": "https://chandra.harvard.edu/deadstar/cygnus.html",
+        "asset_url": "https://chandra.harvard.edu/photo/2025/3dmodels/3dmodels_testprint_cygnus.stl",
+        "textured": false,
+        "color": [
+          0.78,
+          0.83,
+          0.91
+        ]
+      },
+      "distance_source": "Gaia EDR3 · Fesen et al. (2021)",
+      "distance_reference_target": "백조자리 고리 중심",
+      "parent_nebula": "B0424"
+    },
+    {
+      "id": "DG-TAU",
+      "name": "DG Tauri",
+      "aliases": [
+        "DG Tau",
+        "DG Tauri",
+        "DG Tau jets"
+      ],
+      "radec_deg": [
+        66.76958333333334,
+        26.10452777777778
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://www.chandra.harvard.edu/photo/2008/dgtau/",
+      "distance_pc": [
+        null,
+        139.81023557338827,
+        null
+      ],
+      "distance_url": "https://www.chandra.harvard.edu/photo/2008/dgtau/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/dg-tau-jets-2008.jpg",
+          "image_url": "https://www.chandra.harvard.edu/photo/2008/dgtau/dgtau_xray.jpg",
+          "mission": "Chandra ACIS",
+          "aspect": 1.0,
+          "url": "https://www.chandra.harvard.edu/photo/2008/dgtau/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/dg-tau-chandra.glb",
+        "url": "https://www.chandra.harvard.edu/deadstar/dgtau.html",
+        "asset_url": "https://chandra.harvard.edu/deadstar/images/3d_files/DG_Tau.stl",
+        "textured": false,
+        "color": [
+          0.65,
+          0.78,
+          0.95
+        ]
+      }
+    },
+    {
+      "id": "BP-TAU",
+      "name": "BP Tauri",
+      "aliases": [
+        "BP Tau",
+        "BP Tauri"
+      ],
+      "radec_deg": [
+        64.81666666666666,
+        29.1075
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://www.chandra.si.edu/photo/2025/3dmodels/",
+      "distance_pc": [
+        null,
+        127.23957842753538,
+        null
+      ],
+      "distance_url": "https://www.chandra.si.edu/photo/2025/3dmodels/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/bp-tau-composite-2025.jpg",
+          "image_url": "https://www.chandra.si.edu/photo/2025/3dmodels/3dmodels_bptau_astro.jpg",
+          "mission": "Chandra / Pan-STARRS",
+          "aspect": 1.0,
+          "url": "https://www.chandra.si.edu/photo/2025/3dmodels/more.html#bptaua"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/bp-tauri-runtime.glb",
+        "url": "https://science.nasa.gov/3d-resources/bp-tauri/",
+        "asset_url": "https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/BP%20Tauri/BP%20Tauri.glb",
+        "textured": false,
+        "color": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "double_sided": true
+      }
+    },
+    {
+      "id": "V745-SCO",
+      "name": "V745 Scorpii",
+      "aliases": [
+        "V745 Sco",
+        "V745 Scorpii",
+        "Nova Scorpii 1937",
+        "V745-SCO"
+      ],
+      "radec_deg": [
+        268.8425,
+        -33.249611111111115
+      ],
+      "position_source": "Chandra X-ray Center (J2000)",
+      "position_url": "https://chandra.si.edu/photo/2017/v745/",
+      "distance_pc": [
+        null,
+        7665.034845032252,
+        null
+      ],
+      "distance_url": "https://chandra.si.edu/photo/2017/v745/",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/v745-sco-optical-2014.jpg",
+          "image_url": "https://chandra.si.edu/photo/2017/v745/v745_optical.jpg",
+          "mission": "S. O’Connor · 2014 optical",
+          "aspect": 1.0,
+          "url": "https://chandra.si.edu/photo/2017/v745/"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/v745-sco-chandra.bam",
+        "url": "https://www.chandra.si.edu/deadstar/v745.html",
+        "asset_url": "https://chandra.si.edu/photo/2017/v745/V745_combined.stl",
+        "textured": false,
+        "color": [
+          0.8,
+          0.84,
+          0.9
+        ],
+        "preview_extent": 99.37647247314453
+      }
+    },
+    {
+      "id": "U-SCO",
+      "name": "U Scorpii",
+      "aliases": [
+        "U Sco",
+        "U Scorpii",
+        "U-SCO"
+      ],
+      "radec_deg": [
+        245.62825,
+        -17.878555555555558
+      ],
+      "position_source": "AAVSO Special Notice #197 (J2000)",
+      "position_url": "https://archive.aavso.org/aavso-special-notice-197/",
+      "distance_pc": [
+        null,
+        12264.055752051601,
+        null
+      ],
+      "distance_url": "https://www.chandra.si.edu/deadstar/uscorpii.html",
+      "images": [
+        {
+          "texture": "assets/textures/nebulae/u-sco-simulation.jpg",
+          "image_url": "https://www.chandra.si.edu/photo/2020/3dmodels/3dmodels_nova_outburst.jpg",
+          "mission": "Chandra · 2010 outburst simulation",
+          "aspect": 1.7777777777777777,
+          "url": "https://www.chandra.si.edu/deadstar/uscorpii.html"
+        }
+      ],
+      "model": {
+        "file": "assets/models/nebulae/u-scorpii-chandra.bam",
+        "url": "https://www.chandra.si.edu/deadstar/uscorpii.html",
+        "asset_url": "https://chandra.si.edu/deadstar/images/3d_files/USCORPII_monotone.stl",
+        "preview_extent": 125.625,
+        "textured": false,
+        "color": [
+          0.8,
+          0.84,
+          0.9
+        ]
+      }
+    }
+  ]
+}

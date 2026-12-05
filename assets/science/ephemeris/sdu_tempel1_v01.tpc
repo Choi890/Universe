@@ -1,0 +1,139 @@
+KPL/PCK
+
+\beginlabel
+PDS_VERSION_ID               = PDS3
+RECORD_TYPE                  = STREAM
+RECORD_BYTES                 = "N/A"
+^SPICE_KERNEL                = "sdu_tempel1_v01.tpc"
+MISSION_NAME                 = NEXT
+SPACECRAFT_NAME              = STARDUST
+DATA_SET_ID                  = "SDU-C-SPICE-6-V1.0"
+KERNEL_TYPE_ID               = PCK
+PRODUCT_ID                   = "sdu_tempel1_v01.tpc"
+PRODUCT_CREATION_TIME        = 2011-08-11T17:40:43
+PRODUCER_ID                  = "NAIF/JPL"
+MISSION_PHASE_NAME           = {
+                               APPROACH,
+                               ENCOUNTER,
+                               DEPARTURE
+                               }
+PRODUCT_VERSION_TYPE         = ACTUAL
+PLATFORM_OR_MOUNTING_NAME    = "N/A"
+START_TIME                   = "N/A"
+STOP_TIME                    = "N/A"
+SPACECRAFT_CLOCK_START_COUNT = "N/A"
+SPACECRAFT_CLOCK_STOP_COUNT  = "N/A"
+TARGET_NAME                  = "9P/TEMPEL 1 (1867 G1)"
+INSTRUMENT_NAME              = "N/A"
+NAIF_INSTRUMENT_ID           = "N/A"
+SOURCE_PRODUCT_ID            = "N/A"
+NOTE                         = "See comments in the file for details"
+OBJECT                       = SPICE_KERNEL
+  INTERCHANGE_FORMAT         = ASCII
+  KERNEL_TYPE                = TARGET_CONSTANTS
+  DESCRIPTION                = "SPICE Planetary Constants Kernel (PCK) file
+containing size, shape, and orientation data for comet Tempel 1. "
+END_OBJECT                   = SPICE_KERNEL
+\endlabel
+
+
+P_constants (PcK) SPICE kernel file
+===========================================================================
+
+     By: Boris Semenov, NAIF/JPL  25-JUL-2011
+ 
+ 
+Organization
+--------------------------------------------------------
+ 
+     The sections of this file are as follows.
+ 
+     Introductory Information:
+ 
+         --   Version description
+ 
+         --   Disclaimer
+ 
+         --   Sources
+ 
+     Pck Data:
+ 
+         --   Orientation constants for Comet 9P/Tempel 1
+ 
+         --   Radii for Comet 9P/Tempel 1
+ 
+ 
+Version description
+--------------------------------------------------------
+ 
+     This file was created on July 25, 2011
+     
+     This PCK contains 9P/Tempel 1 rotation constants and radii derived
+     by Peter Thomas, Cornell University as the result of post mission
+     analysis of Stardust/NEXT data.
+     
+ 
+Disclaimer
+--------------------------------------------------------
+ 
+     This constants file may not contain the parameter values that you
+     prefer. Note that this file may be readily modified by you or
+     anyone else. NAIF suggests that you inspect this file visually
+     before proceeding with any critical or extended data processing.
+ 
+     NAIF requests that you update the `by line' and date if you modify
+     the file.
+ 
+ 
+Sources
+--------------------------------------------------------
+ 
+     The sources for the constants listed in this file are:
+ 
+        1) Peter Thomas, Cornell University; e-mail to Brian Carcich,
+           Cornell University from 07/20/11.
+
+
+Orientation constants for Comet 9P/Tempel 1
+--------------------------------------------------------
+ 
+     The inertial reference frame for these constants is J2000; this is
+     the default reference frame for PCK orientation data.
+ 
+     The epoch of the constants is the Julian ephemeris date (JED)
+     2453555.7400486101.
+ 
+     The NAIF integer code for 9P/Tempel 1 is 1000093. See the NAIF_IDs
+     required reading for further information on NAIF integer codes.
+ 
+     The 9P/Tempel 1 rotation constants below were derived by Peter
+     Thomas, Cornell University as the result of post mission analysis
+     of Stardust/NEXT data.
+ 
+     \begindata
+  
+        BODY1000093_POLE_RA   = (   255.0000000000     0.0           0.0 )
+
+        BODY1000093_POLE_DEC  = (    64.5000000000     0.0           0.0 )
+
+        BODY1000093_PM        = (   108.2047662048   212.0901900000  0.0 )
+
+        BODY1000093_CONSTANTS_JED_EPOCH =    2453555.7400486101
+
+     \begintext
+
+
+Radii for Comet 9P/Tempel 1
+--------------------------------------------------------
+     
+     The radii provided in the keyword below are 
+
+          a/b/c = 3.1km/2.1km/2.1km
+ 
+     \begindata
+   
+        BODY1000093_RADII    = (     3.1             2.1           2.1 )
+
+     \begintext
+
+End of PCK file.

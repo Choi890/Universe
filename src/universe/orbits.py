@@ -46,7 +46,9 @@ def solve_kepler_radians(mean_anomaly_degrees: float, eccentricity: float, itera
     # 평균 근점 이각으로부터 케플러 방정식을 풀어 이심 근점 이각을 구한다.
     # 타원 궤도 위치를 계산하려면 이 값이 필요하므로 Newton 반복으로 빠르게 수렴시킨다.
     mean_anomaly = math.radians(wrap_degrees(mean_anomaly_degrees))
-    eccentric_anomaly = mean_anomaly if eccentricity < 0.8 else math.pi
+    if mean_anomaly == 0.0:
+        return 0.0
+    eccentric_anomaly = mean_anomaly if eccentricity < 0.8 else math.copysign(math.pi, mean_anomaly)
 
     for _ in range(iterations):
         numerator = eccentric_anomaly - eccentricity * math.sin(eccentric_anomaly) - mean_anomaly
@@ -54,9 +56,18 @@ def solve_kepler_radians(mean_anomaly_degrees: float, eccentricity: float, itera
         delta = numerator / denominator
         eccentric_anomaly -= delta
         if abs(delta) <= 1e-12:
-            break
+            return eccentric_anomaly
 
-    return eccentric_anomaly
+    # Near perihelion of a very eccentric ellipse, Newton can exhaust the
+    # fast path. Kepler's equation is monotonic on a full elliptic orbit.
+    lower, upper = -math.pi, math.pi
+    for _ in range(52):
+        middle = (lower + upper) * 0.5
+        if middle - eccentricity * math.sin(middle) < mean_anomaly:
+            lower = middle
+        else:
+            upper = middle
+    return (lower + upper) * 0.5
 
 
 def elements_at(elements: OrbitalElements, jd: float) -> dict[str, float]:

@@ -12,7 +12,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from universe.orbits import heliocentric_position_au, julian_day, moon_position_km
+from universe.orbits import heliocentric_position_au, julian_day, moon_position_km, solve_kepler_radians
 from universe.main import (
     DISTANCE_UNITS_PER_AU,
     EYES_ASTEROID_ALBEDO_TEXTURES,
@@ -38,6 +38,13 @@ class DistanceVector:
 
 
 class OrbitTests(unittest.TestCase):
+    def test_kepler_solver_converges_near_periapsis_at_high_eccentricity(self):
+        for degrees in (0.0, .000001, .001, 359.999999):
+            with self.subTest(degrees=degrees):
+                anomaly = solve_kepler_radians(degrees, .99999)
+                self.assertAlmostEqual(anomaly - .99999 * np.sin(anomaly),
+                                       np.radians((degrees + 180) % 360 - 180), places=12)
+
     def test_julian_day_j2000(self) -> None:
         jd = julian_day(datetime(2000, 1, 1, 12, tzinfo=timezone.utc))
         self.assertAlmostEqual(jd, 2_451_545.0, places=6)
@@ -52,7 +59,8 @@ class OrbitTests(unittest.TestCase):
 
     def test_real_asteroid_positions_are_finite(self) -> None:
         jd = julian_day(datetime(2026, 5, 27, tzinfo=timezone.utc))
-        expected_keys = {"vesta", "ida", "mathilde", "eros", "gaspra", "bennu"}
+        expected_keys = {"vesta", "ida", "mathilde", "eros", "gaspra", "bennu", "lutetia", "itokawa", "ryugu", "steins", "kleopatra", "toutatis", "geographos", "bacchus", "castalia", "golevka", "ky26", "ml14",
+                         "rashalom", "mithra", "nereus", "sk92", "wt24", "yorp", "ev5", "psyche", "betulia", "hw1", "da1950", "arrokoth"}
         self.assertEqual({asteroid.key for asteroid in ASTEROID_BODIES}, expected_keys)
         for asteroid in ASTEROID_BODIES:
             with self.subTest(asteroid=asteroid.name):
@@ -68,6 +76,13 @@ class OrbitTests(unittest.TestCase):
         model_manifest = json.loads((model_dir / "eyes_asteroid_models.json").read_text(encoding="utf-8"))
         for asteroid in ASTEROID_BODIES:
             with self.subTest(asteroid=asteroid.name):
+                if asteroid.key == "arrokoth":
+                    self.assertTrue((model_dir / "arrokoth" / "arrokoth.glb").is_file())
+                    continue
+                if asteroid.key in {"lutetia", "itokawa", "ryugu", "steins", "kleopatra", "toutatis", "geographos", "bacchus", "castalia", "golevka", "ky26", "ml14",
+                         "rashalom", "mithra", "nereus", "sk92", "wt24", "yorp", "ev5", "psyche", "betulia", "hw1", "da1950"}:
+                    self.assertTrue((model_dir / asteroid.key / f"{asteroid.key}.obj").is_file())
+                    continue
                 self.assertTrue((texture_dir / f"{asteroid.key}.jpg").exists())
                 self.assertTrue((texture_dir / f"{asteroid.key}_source.jpg").exists())
                 self.assertIn(asteroid.key, model_manifest)
@@ -128,15 +143,21 @@ class OrbitTests(unittest.TestCase):
         self.assertGreater(earth, neptune)
 
     def test_sphere_uvs_preserve_texture_horizontal_orientation(self) -> None:
-        scene = SolarSystemScene.__new__(SolarSystemScene)
-        scene.Vec3 = lambda x, y, z: (x, y, z)
-        scene.Mesh = lambda **kwargs: kwargs
+        from panda3d.core import Geom, GeomVertexReader
 
+        scene = SolarSystemScene.__new__(SolarSystemScene)
+        scene.globe_triangles = {}
         mesh = SolarSystemScene.create_uv_sphere_mesh(scene, segments=4, rings=2)
-        first_row_uvs = mesh["uvs"][:5]
+        second_mesh = SolarSystemScene.create_uv_sphere_mesh(scene, segments=4, rings=2)
+        geom = mesh.node().getGeom(0)
+        uv = GeomVertexReader(geom.getVertexData(), "texcoord")
+        first_row_uvs = [uv.getData2f() for _ in range(5)]
 
         self.assertEqual(first_row_uvs[0][0], 0.0)
         self.assertEqual(first_row_uvs[-1][0], 1.0)
+        self.assertEqual(geom.getPrimitive(0).getNumPrimitives(), 16)
+        self.assertEqual(geom.getPrimitive(0).getIndexType(), Geom.NTUint16)
+        self.assertEqual(geom.getPrimitive(0), second_mesh.node().getGeom(0).getPrimitive(0))
 
     def test_korea_is_daytime_near_kst_noon(self) -> None:
         jd = julian_day(datetime(2026, 5, 27, 3, tzinfo=timezone.utc))

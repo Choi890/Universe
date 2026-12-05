@@ -1,0 +1,157 @@
+KPL/PCK
+
+\beginlabel
+PDS_VERSION_ID               = PDS3
+RECORD_TYPE                  = STREAM
+RECORD_BYTES                 = "N/A"
+^SPICE_KERNEL                = "sdu_wild2_v01.tpc"
+MISSION_NAME                 = STARDUST
+SPACECRAFT_NAME              = STARDUST
+DATA_SET_ID                  = "SDU-C-SPICE-6-V1.0"
+KERNEL_TYPE_ID               = PCK
+PRODUCT_ID                   = "sdu_wild2_v01.tpc"
+PRODUCT_CREATION_TIME        = 2005-03-07T13:08:56
+PRODUCER_ID                  = "NAIF/JPL"
+MISSION_PHASE_NAME           = "WILD 2 ENCOUNTER"
+PRODUCT_VERSION_TYPE         = ACTUAL
+PLATFORM_OR_MOUNTING_NAME    = "N/A"
+START_TIME                   = "N/A"
+STOP_TIME                    = "N/A"
+SPACECRAFT_CLOCK_START_COUNT = "N/A"
+SPACECRAFT_CLOCK_STOP_COUNT  = "N/A"
+TARGET_NAME                  = "81P/WILD 2 (1978 A2)"
+INSTRUMENT_NAME              = "N/A"
+NAIF_INSTRUMENT_ID           = "N/A"
+SOURCE_PRODUCT_ID            = "N/A"
+NOTE                         = "See comments in the file for details"
+OBJECT                       = SPICE_KERNEL
+  INTERCHANGE_FORMAT         = ASCII
+  KERNEL_TYPE                = TARGET_CONSTANTS
+  DESCRIPTION                = "SPICE Planetary Constants Kernel (PCK) file
+containing size, shape, and orientation data for comet Wild 2. "
+END_OBJECT                   = SPICE_KERNEL
+\endlabel
+
+
+P_constants (PcK) SPICE kernel file for comet Wild 2
+===========================================================================
+
+     By: Boris Semenov (NAIF)    04-MAR-2005
+
+
+Organization
+--------------------------------------------------------
+
+     The sections of this file are as follows.
+
+     Introductory Information:
+
+         --   Version description
+
+         --   Disclaimer
+
+         --   Sources
+
+     Pck Data:
+
+         --   Orientation constants for Comet Wild 2
+
+         --   Radii for Comet Wild 2
+
+
+Version description
+--------------------------------------------------------
+
+     This file was created on March 4, 2005 for archiving as part of
+     the Stardust SPICE PDS archive.
+
+
+Disclaimer
+--------------------------------------------------------
+
+     This constants file may not contain the parameter values that you
+     prefer. Note that this file may be readily modified by you or
+     anyone else. NAIF suggests that you inspect this file visually
+     before proceeding with any critical or extended data processing.
+
+     NAIF requests that you update the `by line' and date if you modify
+     the file.
+
+
+Sources
+--------------------------------------------------------
+
+     The sources for the constants listed in this file are:
+
+        1) PDS Data set SDU-C-NAVCAM-5-WILD2-SHAPE-MODEL-V1.0.
+
+
+
+Orientation constants for Comet Wild 2
+--------------------------------------------------------
+
+     The NAIF integer code for Wild 2 is 1000107. See the NAIF_IDs
+     required reading for further information on NAIF integer codes.
+
+     The definition and orientation of the Wild 2 body-fixed frame
+     provided in [1] are:
+
+        DOCUMENT/MODEL_DESC.TXT:
+
+           A body-fixed coordinate system was established with the
+           shortest axis assumed to be the rotation pole, because it is
+           the most dynamically stable rotation axis.  The posigrade
+           pole was defined to agree with the corresponding poles from
+           Farnham and Schleicher (2004) [FARNHAM&SCHLEICH2004] and
+           Sekanina (2003) [SEKANINA2003].  The longest axis is used to
+           define the prime meridian. All angles are measured relative
+           to the Earth Mean Equator and Vernal Equinox of J2000 and
+           have an epoch of 2004 Jan 02 19:47 UTC.
+
+        DATA/WILD2_SHAPE.TAB:
+
+           Pole RA                     110.      3.     deg
+           Pole DEC                    -13.      3.     deg
+           Arg Prime Meridian          155.      3.     deg
+
+     Since rotation rate of the comet is not known, the angles are
+     provided in the keywords below 'as is', making comet's orientation
+     constant with respect to the the J2000 at all times.
+
+     \begindata
+
+        BODY1000107_POLE_RA    = (  110.0  0.0  0.0 )
+        BODY1000107_POLE_DEC   = (  -13.0  0.0  0.0 )
+        BODY1000107_PM         = (  155.0  0.0  0.0 )
+
+     \begintext
+
+
+Radii for Comet Wild 2
+--------------------------------------------------------
+
+     The Wild 2 shape provided in [1] is:
+
+        DOCUMENT/MODEL_DESC.TXT:
+
+           The axial dimensions determined from the visual fit of the
+           model to the limb and terminator were 1.65 x 2.00 x 2.75 km
+           +/-0.05 km (1 sigma). ... A body-fixed coordinate system was
+           established with the shortest axis assumed to be the
+           rotation pole, because it is the most dynamically stable
+           rotation axis. ...  The longest axis is used to define the
+           prime meridian.
+
+        DATA/WILD2_SHAPE.TAB:
+
+           major semi-axis               2.75    0.05   km
+           intermediate semi-axis        2.00    0.05   km
+           minor semi-axis               1.65    0.05   km
+
+     These radii are provided in the keyword below.
+
+     \begindata
+
+        BODY1000107_RADII     =   (  2.75    2.00   1.65  )
+
+     \begintext
