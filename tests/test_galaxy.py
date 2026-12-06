@@ -15,7 +15,7 @@ from universe.galaxy import (
 from universe.galaxy_volume import light_grid, projected_detail
 from universe.galaxy_geometry import galaxy_cloud, MILKY_WAY_RADIUS_PC
 from universe.light import magnitude_at_distance
-from universe.spatial_scenes import Exoplanet, SpatialScenes
+from universe.spatial_scenes import Exoplanet, SpatialScenes, significant
 from universe.solar_sky import SCENE_TO_GALACTIC, sky_position, stellar_colors
 from universe.stellar_motion import (
     KM_S_TO_PC_DAY, STELLAR_MOTION_FILE, galactic_velocity, integrate_nearby_orbits, milky_way_acceleration,
@@ -131,6 +131,14 @@ class GalaxyCatalogTests(unittest.TestCase):
         self.assertAlmostEqual(minimum, 1000. / 3.2**2)
         self.assertAlmostEqual(maximum, 1000. / .8**2)
         self.assertIsNone(Exoplanet("unknown", 2., None, 365., None, 0., None).orbital_irradiance(1000.))
+
+    def test_hud_flux_keeps_four_significant_figures_so_jitter_does_not_rewrite_it(self):
+        # KELT-9 b: ~4.7e7 W/m²; float jitter in the tracked distance must not change the text.
+        self.assertEqual(significant(46_672_810.65), significant(46_672_811.2))
+        self.assertEqual(significant(46_672_810.65), "46,670,000")
+        self.assertEqual(significant(5_722.63), "5,723")
+        self.assertEqual(significant(999.96), "1,000")
+        self.assertEqual(significant(0.4189), "0.4189")
 
     def test_hipparcos_proper_motion_updates_selectable_position_and_filtered_mesh(self):
         view = GalaxyView.__new__(GalaxyView)

@@ -12,6 +12,7 @@ from .camera_motion import (
     ScreenOrbit, approach_offset, blend_orientation, flight_progress, level_orientation, pullback_focus_fraction, scaled_flight_duration,
     keyboard_turn, track_arrival_target, wheel_zoom_multiplier,
 )
+from .galactic_center import SGR_A_HOST
 from .galaxy_geometry import MILKY_WAY_RADIUS_PC, MODEL_MIN_DISTANCE_PC, galaxy_cloud
 from .galaxy_volume import MILKY_WAY_PLATE
 from .light import (STELLAR_POINT_VERTEX, POINT_FRAGMENT, POINT_GEOMETRY, POINT_VERTEX,
@@ -272,6 +273,8 @@ class GalaxyView:
                                 origin=(-0.5, 0.5), scale=1.13, color=solar.rgb(230, 240, 255))
         self.details = solar.Text(parent=self.ui, position=(-0.86, 0.415), origin=(-0.5, 0.5),
                                   scale=0.77, color=solar.rgb(182, 210, 244))
+        self.details_live = solar.Text(parent=self.ui, position=(-0.86, 0.415), origin=(-0.5, 0.5),
+                                       scale=0.77, color=solar.rgb(182, 210, 244))
         self.scale_text = solar.Text(parent=self.ui, position=(-0.86, -0.447), origin=(-0.5, 0),
                                      scale=0.74, color=solar.rgb(182, 210, 244))
         self.legend = [
@@ -883,6 +886,11 @@ void main() {
         self.close_search()
 
     def open_catalogue_system(self, index):
+        if self.kinds[index] == CENTER and self.spatial.center_data is not False:
+            # Fly to Sgr A* on the map, then enter the S-star cluster in AU.
+            self.focus_selection("object", index, self.objects[index], 6.0)
+            self.pending_system = SGR_A_HOST, None
+            return True
         if self.kinds[index] != PLANET_SYSTEM:
             return False
         host = self.names[index]
@@ -1381,7 +1389,7 @@ void main() {
             self.root.setShaderInput("lightViewport", viewport)
             self.light_viewport = viewport
         edge = self.solar.window.aspect_ratio * 0.5
-        self.title.x = self.details.x = self.scale_text.x = -edge + 0.035
+        self.title.x = self.details.x = self.details_live.x = self.scale_text.x = -edge + 0.035
         if self.spatial.mode:
             self.catalogue_root.enabled = self.galaxy_geometry.enabled = False
             for label in (*self.legend, *self.names_on_map.values(), self.pick_marker):
@@ -1892,6 +1900,8 @@ void main() {
             self.controls.text = controls
         if getattr(self.details, "raw_text", None) != message:
             self.details.text = message
+        if getattr(self.details_live, "raw_text", None):
+            self.details_live.text = ""
         distance = self.rendered_map_pose[1] if self.rendered_map_pose else self.distance
         scale = f"카메라 거리 {distance:,.1f} pc"
         if self.stellar_epoch_myr:

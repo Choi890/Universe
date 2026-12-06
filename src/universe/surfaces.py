@@ -207,6 +207,10 @@ def load_reference_radii() -> dict[str, tuple[float, float, float]]:
     return {**PLUTO_MOON_RADII, **{key: radii[body_id] for key, body_id in NAIF_IDS.items() if body_id in radii}}
 
 
+PLUTO_REFERENCE_KM = 1188.3
+CHARON_REFERENCE_KM = 606.0
+
+
 @cache
 def load_radial_grid(key: str) -> np.ndarray | None:
     if key in {"ceres", "vesta"} and (path := SCIENCE_DIR / f"{key}_dawn_radius_km.npy").is_file():
@@ -243,6 +247,11 @@ def load_radial_grid(key: str) -> np.ndarray | None:
     if key == "titan" and (path := SCIENCE_DIR / "titan_cassini_elevation.npz").is_file():
         with np.load(path, allow_pickle=False) as data:
             return (2575.0 + data["elevation_m"] * .001) / 2575.15
+    if key in {"pluto", "charon"} and (path := SCIENCE_DIR / f"{key}_new_horizons_elevation.npz").is_file():
+        # New Horizons DEMs (Schenk et al. 2018) above the IAU reference sphere.
+        reference = PLUTO_REFERENCE_KM if key == "pluto" else CHARON_REFERENCE_KM
+        with np.load(path, allow_pickle=False) as data:
+            return (reference + data["elevation_m"].astype(np.float32) * .001) / reference
     if key == "moon" and (path := SCIENCE_DIR / "ldem_16_uint.tif").is_file():
         with Image.open(path) as image:
             return (np.asarray(image, dtype=np.float32) * .0005 + 1727.4) / 1737.4
@@ -284,7 +293,8 @@ def earth_geodetic_latitude(geocentric):
 @cache
 def radial_collision_grid(key):
     reference_km = {"moon": 1737.4, "mars": 3396.19, "mercury": 2440.53,
-                    "venus": 6051.8, "earth": EARTH_EQUATOR_KM, "titan": 2575.15}.get(key)
+                    "venus": 6051.8, "earth": EARTH_EQUATOR_KM, "titan": 2575.15,
+                    "pluto": PLUTO_REFERENCE_KM, "charon": CHARON_REFERENCE_KM}.get(key)
     if reference_km is None:
         return None
     grid = load_radial_grid(key)

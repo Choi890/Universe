@@ -16,6 +16,10 @@ from .camera_motion import (
     scaled_flight_duration, track_arrival_target, wheel_zoom_multiplier,
 )
 from .ephemeris import SOLAR_FLUX_AT_1_AU
+from .galactic_center import (
+    EARLY_TINT, LATE_TINT, SGR_A_HOST, eht_image_width_au, load_s_stars, orbital_speed_kms,
+    shadow_radius_au,
+)
 from .galaxy_geometry import galaxy_cloud
 from .galaxy_volume import EmissionPlate, MILKY_WAY_PLATE
 from .light import focal_pixels, galaxy_light, style_light_points
@@ -36,6 +40,8 @@ SCIENCE_DIR = Path(__file__).resolve().parents[2] / "assets" / "science"
 SYSTEMS_FILE = SCIENCE_DIR / "planet_systems.json"
 DEEP_FILE = SCIENCE_DIR / "deep_sky.npz"
 FLOWS_SOURCE = "https://doi.org/10.26093/cds/vizier.19440094"
+S_STARS_SOURCE = "https://doi.org/10.3847/1538-4357/aa5c41"
+AU_LIGHT_HOURS = 149_597_870.7 / 299_792.458 / 3600
 
 
 # Optical-band eclipse measurements, with one-sigma uncertainties.
@@ -44,6 +50,20 @@ OPTICAL_ALBEDOS = {
     "hd209458b": (0.096, 0.016, "CHEOPS"),  # Brandeker et al. 2022, 10.1051/0004-6361/202243082
     "kepler-7b": (0.350, 0.020, "Kepler"),  # Demory et al. 2013, 10.1088/2041-8205/776/2/L25
 }
+
+
+def significant(value, digits=4):
+    """Thousands-grouped value to a few significant figures.
+
+    Catalogue luminosities carry only a few significant figures; printing
+    more also lets float jitter in the camera-tracked distance rewrite the
+    HUD text, and so rebuild its glyphs, every frame.
+    """
+    if value == 0 or not math.isfinite(value):
+        return f"{value:,.0f}"
+    value = round(value, digits - 1 - math.floor(math.log10(abs(value))))
+    decimals = max(0, digits - 1 - math.floor(math.log10(abs(value))))
+    return f"{value:,.{decimals}f}"
 
 
 @dataclass(frozen=True)
@@ -223,6 +243,8 @@ class SpatialScenes:
         self.system_orbits_pinned = False
         self.system_pointer_start = None
         self.system_pointer_dragged = False
+        self.center_mode = False
+        self.center_data = None
         tables = json.loads(SYSTEMS_FILE.read_text(encoding="utf-8")) if SYSTEMS_FILE.is_file() else {}
         self.systems = {name.casefold(): (name, data) for name, data in tables.get("systems", {}).items()}
         self.planet_names = {
@@ -408,6 +430,8 @@ class SpatialScenes:
                                                               np.tile((152, 203, 249, 255), (len(positions), 1)), 4.0)
 
     def open_system(self, host):
+        if host == SGR_A_HOST:
+            return self.open_center()
         target = self.systems.get(host.casefold())
         if target is None:
             return False
@@ -418,6 +442,7 @@ class SpatialScenes:
         self.remember_map_orientation()
         self.close()
         self.mode, self.system.enabled = "system", True
+        self.center_mode = False
         self.begin_arrival(False)
         for child in tuple(self.system.children):
             destroy(child)
@@ -441,8 +466,10 @@ class SpatialScenes:
             self.system_flux_at_1_au = STEFAN_BOLTZMANN * temperature**4 * self.system_star_radius**2
             self.system_flux_source = "반지름·유효온도"
         if self.system_star_radius is not None:
+            # Globe meshes wind inward like the solar bodies': draw both faces,
+            # or the horizon culler removes the only faces left to see.
             self.solar.Entity(parent=self.system, model=self.solar.new_sphere_model(),
-                              scale=self.system_star_radius,
+                              scale=self.system_star_radius, double_sided=True,
                               color=self.solar.rgb(*tint), shader=self.solar.unlit_shader)
         self.system_objects = []
         self.orbit_lines = []
@@ -451,6 +478,7 @@ class SpatialScenes:
             body = self.solar.Entity(parent=self.system)
             if radius is not None:
                 body.model = self.solar.new_sphere_model()
+                body.double_sided = True
                 body.scale = radius * EARTH_RADIUS_AU
                 body.shader = self.view.exoplanet_shader
                 body.set_shader_input("stellar_tint", tuple(channel / max(tint) for channel in tint))
@@ -483,9 +511,77 @@ class SpatialScenes:
         self.distance = max(planet.apastron for planet in self.system_objects) * 2.5
         return True
 
+    def open_center(self):
+        """Enter the S-star cluster: published orbits around Sgr A*, to scale in AU."""
+        if self.center_data is None:
+            self.center_data = load_s_stars(self.convert) or False
+        if not self.center_data:
+            return False
+        from panda3d.core import ColorBlendAttrib, TransparencyAttrib
+        from ursina import Mesh, destroy
+
+        self.view.close_observation()
+        self.remember_map_orientation()
+        self.close()
+        self.mode, self.system.enabled = "system", True
+        self.center_mode = True
+        self.begin_arrival(False)
+        for child in tuple(self.system.children):
+            destroy(child)
+        mass, distance_pc, _, stars = self.center_data
+        self.system_host = SGR_A_HOST
+        self.system_star_radius = shadow_radius_au(mass)
+        self.system_flux_at_1_au = None
+        self.system_flux_source = ""
+        # The shadow: light that would reach us from inside it is captured.
+        self.solar.Entity(parent=self.system, model=self.solar.new_sphere_model(),
+                          scale=self.system_star_radius, color=self.solar.rgb(0, 0, 0),
+                          shader=self.solar.unlit_shader, double_sided=True)
+        texture = self.solar.load_texture("sgr_a_eht_ring")
+        if texture:
+            # EHT 2017 image at its measured angular size, added over the shadow.
+            ring = self.solar.Entity(parent=self.system, model="quad", texture=texture, billboard=True,
+                                     scale=eht_image_width_au(distance_pc), shader=self.solar.unlit_shader)
+            ring.setAttrib(ColorBlendAttrib.make(ColorBlendAttrib.M_add, ColorBlendAttrib.O_one,
+                                                 ColorBlendAttrib.O_one))
+            ring.setDepthTest(False)
+            ring.setDepthWrite(False)
+            ring.setBin("fixed", 5)
+        self.system_objects = []
+        self.orbit_lines = []
+        self.system_index, self.system_days, self.system_playing = 0, 0.0, False
+        # Point sizes are in pixels: keep the K-band brightness order legible at 4K.
+        pixel_scale = max(1.0, self.solar.window.size[1] / 1080)
+        for star in stars:
+            star.entity = body = self.solar.Entity(parent=self.system)
+            tint = EARLY_TINT if star.early else LATE_TINT
+            size = float(np.clip(11.0 - (star.k_mag - 10) * 1.1, 5.0, 11.0)) * pixel_scale
+            marker = self.star_points(body, star.name, np.zeros((1, 3)), [tint], size)
+            style_light_points(marker, self.view.point_shader, 0, 1.6, size, size)
+            self.system_objects.append(star)
+            orbit = Mesh(vertices=star.orbit_vertices(), mode="line", thickness=1)
+            line = self.solar.Entity(parent=self.system, model=orbit,
+                                     color=self.solar.rgb(*(channel * 2 // 5 for channel in tint[:3])),
+                                     shader=self.solar.unlit_shader)
+            line.setTransparency(TransparencyAttrib.M_alpha)
+            line.setDepthWrite(False)
+            self.orbit_lines.append(line)
+        self.yaw, self.pitch = 0.0, 35.0
+        self.drag.reset()
+        self.select_system_target(0)
+        return True
+
     def select_system_target(self, index):
         self.system_index = index
-        if index == 0:
+        if index == 0 and self.center_mode:
+            # Frame the inner cluster, the S2 class of orbits, not the outliers.
+            self.distance = float(np.median([star.apastron for star in self.system_objects])) * 1.6
+        elif index == 1 and self.center_mode:
+            self.distance = 4.0
+        elif index >= 2 and self.center_mode:
+            self.distance = self.system_objects[index - 2].periastron * 4.0
+        elif index == 0:
+
             self.distance = max(planet.apastron for planet in self.system_objects) * 2.5
         elif index == 1:
             self.distance = (self.system_star_radius * 5 if self.system_star_radius is not None
@@ -538,7 +634,9 @@ class SpatialScenes:
                 self.focus = np.zeros(3)
                 self.distance = 650.0
         elif key == "o":
-            if self.mode == "system":
+            if self.mode == "system" and self.center_mode:
+                webbrowser.open(S_STARS_SOURCE)
+            elif self.mode == "system":
                 webbrowser.open("https://exoplanetarchive.ipac.caltech.edu/overview/" + quote(self.system_host))
             elif 0 <= self.deep_index < len(GALAXIES):
                 webbrowser.open(GALAXIES[self.deep_index].source)
@@ -582,6 +680,95 @@ class SpatialScenes:
         elif key == "l" and self.mode == "system":
             self.system_orbits_pinned = not self.system_orbits_pinned
 
+    def system_text(self):
+        """Title, details and controls for an exoplanet system."""
+        title = self.system_host
+        if self.system_index == 1:
+            radius_text = (f"{self.system_star_radius / SOLAR_RADIUS_AU:g} 태양 반지름"
+                           if self.system_star_radius is not None else "자료 없음")
+            title += f" · 중심별 · 반지름 {radius_text}"
+        elif self.system_index >= 2:
+            planet = self.system_objects[self.system_index - 2]
+            radius_text = f"{planet.radius:g} 지구 반지름" if planet.radius is not None else "자료 없음"
+            title = f"{planet.name} · 반지름 {radius_text} · 장반경 {planet.axis:g} AU"
+            self.focus = np.array(tuple(planet.entity.position))
+        message = (f"NASA Exoplanet Archive · 행성 {len(self.system_objects)}개 · 공개 반지름과 궤도 크기\n"
+                   "공개 이심률 적용 · 값이 없는 궤도는 원으로 표시 · 방향·위상·표면 미확인")
+        orbit_hint = "L 궤도선 고정 해제" if self.system_orbits_pinned else "L 궤도선 고정"
+        controls = (f"클릭 천체 관찰 · {ORBIT_HINT} · PgUp/PgDn 이전·다음 천체 · Esc 지도\n"
+                    f"Space 예시 궤도 재생/정지 · {orbit_hint} · O 출처 · Tab 검색")
+        live = ""
+        if self.system_index >= 2:
+            message += "\n" + ("통과 시각 기반 위상 근사" if planet.transit_bjd is not None else "관측 위상 미적용 · 예시 궤도")
+            if planet.eccentricity is None:
+                message += "\n이심률 미확인 · 원형 근사"
+            else:
+                message += f"\n공개 이심률 {planet.eccentricity:g}"
+            if planet.inclination_degrees is not None:
+                message += f" · 공전면 기울기 {planet.inclination_degrees:g}°"
+            if planet.calculated_element == "axis":
+                message += "\n장반경 · 케플러 법칙으로 추정"
+            elif planet.calculated_element == "period":
+                message += f"\n공전 주기 {planet.period:g}일 · 케플러 법칙으로 추정"
+            albedo = planet.optical_albedo
+            if albedo is not None:
+                value, error, mission = albedo
+                message += f"\n{mission} 광학 기하 반사율 {value:.3f} ± {error:.3f} · 램버트 산란 근사"
+            elif planet.radius is not None:
+                message += "\n반사율 자료 미적용 · 관찰용 밝기"
+            else:
+                message += "\n파란 점은 궤도 모델상의 위치 표식"
+            if planet.earth_masses is not None:
+                message += f"\n질량 {planet.earth_masses:g} 지구 질량"
+            if (surface := planet.surface_physics) is not None:
+                gravity, escape_speed = surface
+                message += f" · 중력 {gravity:.2f} m/s² · 탈출속도 {escape_speed:.2f} km/s"
+            if (density := planet.bulk_density) is not None:
+                message += f"\n평균 밀도 추정 {density:.3g} g/cm³ · 구형 근사"
+            if (irradiance := planet.orbital_irradiance(self.system_flux_at_1_au)) is not None:
+                minimum, average, maximum = irradiance
+                message += f"\n궤도 평균 {significant(average)} W/m²"
+                if planet.eccentricity:
+                    message += f" · 원일점 {significant(minimum)} / 근일점 {significant(maximum)} W/m²"
+            if self.system_flux_at_1_au is not None and (distance_squared := float(self.focus @ self.focus)) > 0:
+                flux = self.system_flux_at_1_au / distance_squared
+                live = f"항성 복사량 추정 {significant(flux)} W/m² · {self.system_flux_source}"
+        return title, message, controls, live
+
+    def center_text(self):
+        """Title, details and controls for the S-star cluster around Sgr A*."""
+        mass, distance_pc, source, stars = self.center_data
+        live = ""
+        year = 2000.0 + (self.solar.start_jd + self.solar.sim_days + self.system_days - 2451545.0) / 365.25
+        title = f"궁수자리 A* · S성단 궤도 {len(stars)}개 · {year:.2f}년"
+        message = (f"{source} · 거리 {distance_pc / 1000:g} kpc · 질량 {mass / 1e6:.2f}백만 태양질량\n"
+                   "관측 위치·시선속도로 맞춘 케플러 궤도 · 파란 점 조기형(B형) · 주황 점 만기형 거성")
+        if self.system_index == 1:
+            schwarzschild = self.system_star_radius * 2 / math.sqrt(27)
+            title = f"궁수자리 A* · 초대질량 블랙홀 · {mass / 1e6:.2f}백만 태양질량"
+            message = (f"슈바르츠실트 반지름 {schwarzschild:.3f} AU · 그림자 반지름 {self.system_star_radius:.3f} AU "
+                       "(비회전 블랙홀)\nEHT 2017 관측 영상 · 고리 지름 51.8 µas를 실제 크기로 배치 · "
+                       "EHT Collaboration 2022")
+        elif self.system_index >= 2:
+            star = self.system_objects[self.system_index - 2]
+            separation = float(np.linalg.norm(tuple(star.entity.position)))
+            speed = orbital_speed_kms(star, separation, mass)
+            kind = "조기형 B형 주계열성" if star.early else "만기형 거성"
+            next_periapsis = star.periapsis_year + math.ceil((year - star.periapsis_year) / star.period_years) \
+                * star.period_years
+            title = (f"{star.name} · 장반경 {star.axis:,.0f} AU · 주기 {star.period_years:g}년 · "
+                     f"이심률 {star.eccentricity:g}")
+            message = (f"{kind} · K {star.k_mag:g}등급 · 근점 {star.periastron:,.0f} AU\n"
+                       f"공전면 기울기 {star.inclination:g}° · 승교점 {star.node:g}° · 근점 인수 {star.periapsis:g}°")
+            live = (f"블랙홀까지 {separation:,.0f} AU (빛으로 {separation * AU_LIGHT_HOURS:,.1f}시간)\n"
+                    f"궤도 속도 {speed:,.0f} km/s (광속의 {speed / 2997.92458:.2f}%) · "
+                    f"다음 근점 통과 {next_periapsis:.1f}년")
+        speed = "재생 중 · 1초에 1년" if self.system_playing else "현재 시점"
+        orbit_hint = "L 궤도선 고정 해제" if self.system_orbits_pinned else "L 궤도선 고정"
+        controls = (f"클릭 천체 관찰 · {ORBIT_HINT} · PgUp/PgDn 이전·다음 천체 · Esc 지도\n"
+                    f"Space 시간 재생/정지 ({speed}) · {orbit_hint} · O 출처 · Tab 검색")
+        return title, message, controls, live
+
     def update(self, dt):
         solar, view = self.solar, self.view
         if self.zoom_distance is not None:
@@ -595,6 +782,7 @@ class SpatialScenes:
             left_drag = mouse.left and (self.mode != "system" or self.system_pointer_dragged)
             if (left_drag or mouse.right) and not mouse.middle:
                 self.drag.drag(solar.mouse, solar.window)
+        live = ""
         if self.mode == "deep":
             title = "국부 우주 · 은하와 은하단"
             message = "선택한 은하의 관측 좌표와 공개 거리 · 은하 내부는 형태 기반 재구성"
@@ -625,7 +813,8 @@ class SpatialScenes:
                     node.show() if .08 < self.distance < 75 else node.hide()
             unit = "Mpc"
         else:
-            self.system_days += dt * 1.5 if self.system_playing else 0
+            rate = 365.25 if self.center_mode else 1.5
+            self.system_days += dt * rate if self.system_playing else 0
             self.focus = np.zeros(3)
             for planet in self.system_objects:
                 mean = planet.mean_anomaly(solar.start_jd + solar.sim_days, self.system_days)
@@ -636,56 +825,12 @@ class SpatialScenes:
                     if distance_squared > 0:
                         ratio = self.system_flux_at_1_au / (distance_squared * SOLAR_FLUX_AT_1_AU)
                         planet.entity.set_shader_input("irradiance_ratio", ratio)
-            title = self.system_host
-            if self.system_index == 1:
-                radius_text = (f"{self.system_star_radius / SOLAR_RADIUS_AU:g} 태양 반지름"
-                               if self.system_star_radius is not None else "자료 없음")
-                title += f" · 중심별 · 반지름 {radius_text}"
-            elif self.system_index >= 2:
-                planet = self.system_objects[self.system_index - 2]
-                radius_text = f"{planet.radius:g} 지구 반지름" if planet.radius is not None else "자료 없음"
-                title = f"{planet.name} · 반지름 {radius_text} · 장반경 {planet.axis:g} AU"
-                self.focus = np.array(tuple(planet.entity.position))
-            message = (f"NASA Exoplanet Archive · 행성 {len(self.system_objects)}개 · 공개 반지름과 궤도 크기\n"
-                       "공개 이심률 적용 · 값이 없는 궤도는 원으로 표시 · 방향·위상·표면 미확인")
-            orbit_hint = "L 궤도선 고정 해제" if self.system_orbits_pinned else "L 궤도선 고정"
-            controls = (f"클릭 천체 관찰 · {ORBIT_HINT} · PgUp/PgDn 이전·다음 천체 · Esc 지도\n"
-                        f"Space 예시 궤도 재생/정지 · {orbit_hint} · O 출처 · Tab 검색")
+            if self.center_mode:
+                title, message, controls, live = self.center_text()
+            else:
+                title, message, controls, live = self.system_text()
             if self.system_index >= 2:
-                message += "\n" + ("통과 시각 기반 위상 근사" if planet.transit_bjd is not None else "관측 위상 미적용 · 예시 궤도")
-                if planet.eccentricity is None:
-                    message += "\n이심률 미확인 · 원형 근사"
-                else:
-                    message += f"\n공개 이심률 {planet.eccentricity:g}"
-                if planet.inclination_degrees is not None:
-                    message += f" · 공전면 기울기 {planet.inclination_degrees:g}°"
-                if planet.calculated_element == "axis":
-                    message += "\n장반경 · 케플러 법칙으로 추정"
-                elif planet.calculated_element == "period":
-                    message += f"\n공전 주기 {planet.period:g}일 · 케플러 법칙으로 추정"
-                albedo = planet.optical_albedo
-                if albedo is not None:
-                    value, error, mission = albedo
-                    message += f"\n{mission} 광학 기하 반사율 {value:.3f} ± {error:.3f} · 램버트 산란 근사"
-                elif planet.radius is not None:
-                    message += "\n반사율 자료 미적용 · 관찰용 밝기"
-                else:
-                    message += "\n파란 점은 궤도 모델상의 위치 표식"
-                if planet.earth_masses is not None:
-                    message += f"\n질량 {planet.earth_masses:g} 지구 질량"
-                if (surface := planet.surface_physics) is not None:
-                    gravity, escape_speed = surface
-                    message += f" · 중력 {gravity:.2f} m/s² · 탈출속도 {escape_speed:.2f} km/s"
-                if (density := planet.bulk_density) is not None:
-                    message += f"\n평균 밀도 추정 {density:.3g} g/cm³ · 구형 근사"
-                if self.system_flux_at_1_au is not None and (distance_squared := float(self.focus @ self.focus)) > 0:
-                    flux = self.system_flux_at_1_au / distance_squared
-                    message += f"\n항성 복사량 추정 {flux:,.2f} W/m² · {self.system_flux_source}"
-                if (irradiance := planet.orbital_irradiance(self.system_flux_at_1_au)) is not None:
-                    minimum, average, maximum = irradiance
-                    message += f"\n궤도 평균 {average:,.2f} W/m²"
-                    if planet.eccentricity:
-                        message += f" · 원일점 {minimum:,.2f} / 근일점 {maximum:,.2f} W/m²"
+                self.focus = np.array(tuple(self.system_objects[self.system_index - 2].entity.position))
             unit = "AU"
         offset = view.orbit_offset(self.yaw, self.pitch) * self.distance
         self.drag.apply(self.camera, self.focus, offset)
@@ -749,7 +894,10 @@ class SpatialScenes:
                 label.y += .021
                 label.enabled = visible and .11 < distance < 80
         for entity, value in ((view.title, title), (view.details, message), (view.controls, controls),
-                              (view.scale_text, f"카메라 거리 {distance:.5g} {unit}")):
+                              (view.details_live, live), (view.scale_text, f"카메라 거리 {distance:.5g} {unit}")):
             if getattr(entity, "raw_text", None) != value:
                 entity.text = value
+        # Values that move with the orbit sit in their own short text under the
+        # details, so a playing orbit rebuilds one or two lines, not the whole panel.
+        view.details_live.y = view.details.y - view.details.height * view.details.scale_y
         view.scale_text.enabled = True

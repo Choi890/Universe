@@ -878,6 +878,7 @@ class SolarSystemScene:
         model = NodePath(node)
         if segments >= 512 and radial_grid is not None and key in {
             "ceres", "vesta", "enceladus", "titan", "earth", "moon", "mercury", "mars", "venus_radar",
+            "pluto", "charon",
         }:
             model.setPythonTag("terrain_radius", float(np.max(np.linalg.norm(vertices, axis=1))))
         return model
@@ -930,6 +931,7 @@ class SolarSystemScene:
                                                 float(lengths.min()), float(lengths.max())))
         if radial_grid is not None and key in {
             "ceres", "vesta", "enceladus", "titan", "earth", "moon", "mercury", "mars", "venus_radar",
+            "pluto", "charon",
         }:
             model.setPythonTag("terrain_radius", float(lengths.max()))
         return model
@@ -942,7 +944,7 @@ class SolarSystemScene:
         if key in {"earth", "mars", "moon", "mercury", "venus_radar"}:
             close = 1536
         else:
-            close = 1024 if key in {"enceladus", "titan", "ceres", "vesta"} else 512
+            close = 1024 if key in {"enceladus", "titan", "ceres", "vesta", "pluto", "charon"} else 512
         levels = ((close, 6, 0), (192, 24, 6), (64, 1e12, 24))
         thresholds = ((70, 90), (36, 48))
         if close > 512:

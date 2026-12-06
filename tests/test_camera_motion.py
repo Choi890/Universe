@@ -138,7 +138,7 @@ class ScreenOrbitTests(unittest.TestCase):
         scene.camera = OrbitCamera("spatial camera")
         scene.camera.lens = SimpleNamespace(getVfov=lambda: 60.0)
         scene.view = SimpleNamespace(
-            search_panel=SimpleNamespace(enabled=False), title=SimpleNamespace(), details=SimpleNamespace(),
+            search_panel=SimpleNamespace(enabled=False), title=SimpleNamespace(), details=SimpleNamespace(y=.415, height=.05, scale_y=.77), details_live=SimpleNamespace(),
             controls=SimpleNamespace(), scale_text=SimpleNamespace(),
             orbit_offset=lambda yaw, pitch: Vec3(0, 0, -1),
         )
