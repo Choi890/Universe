@@ -106,10 +106,8 @@ class Ephemeris:
         self._orientations_at_epoch: dict[str, np.ndarray | None] = {}
         self.orientations = set()
         self.pck_ids = {}
-        self.psyche_attitude = False
-        self.itokawa_attitude = False
-        self.ryugu_attitude = False
-        self.dart_attitude = False
+        self.psyche_attitude = self.itokawa_attitude = self.ryugu_attitude = False
+        self.dart_attitude = self.rosetta_attitude = False
         self.comet_encounter_attitudes = {}
         self.time_available = (directory / "naif0012.tls").is_file()
         if not self.time_available:
@@ -250,7 +248,7 @@ class Ephemeris:
             basis = spice.twovec(pole, 3, (1., 0., 0.), 1).T
             angle = 2 * np.pi * (et / (period * 86400.) % 1.)
             to_ecliptic = spice.pxform("J2000", "ECLIPJ2000", et) @ basis @ spice.rotate(-angle, 3)
-        elif key == "67p" and getattr(self, "rosetta_attitude", False):
+        elif key == "67p" and self.rosetta_attitude:
             try:
                 to_ecliptic = spice.pxform("67P/C-G_CK", "ECLIPJ2000", et)
             except SpiceNOFRAMECONNECT:

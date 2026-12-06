@@ -757,11 +757,8 @@ void main() {
             self.set_stellar_epoch(0 if key == "/" else self.stellar_epoch_myr + (1 if key == "." else -1))
         elif key == "end":
             self.go_to(key, animate=True)
-        elif self.scale_transfer_active and key in {
-            "scroll up", "scroll down", "left mouse down", "left mouse up",
-        }:
-            return
-        elif self.map_arrival is not None and key in {"scroll up", "scroll down"}:
+        elif (self.scale_transfer_active and key in {"scroll up", "scroll down", "left mouse down", "left mouse up"}
+              or self.map_arrival is not None and key in {"scroll up", "scroll down"}):
             return
         elif key in {"scroll up", "scroll down"}:
             self.zoom = float(np.clip(self.zoom * wheel_zoom_multiplier(key == "scroll up"), 0.7, MAX_MAP_DISTANCE_PC))
@@ -1324,9 +1321,7 @@ void main() {
             candidates += (("star", self.stars),)
         if self.dr4_starfield is not None and not self.dr4_starfield.isHidden():
             candidates += (("dr4", self.dr4_positions),)
-        if self.map_starfield is not None and not self.map_starfield.isHidden():
-            candidates += (("hip", self.hipparcos_positions),)
-        elif self.nearby_starfield is not None and not self.nearby_starfield.isHidden():
+        if any(field is not None and not field.isHidden() for field in (self.map_starfield, self.nearby_starfield)):
             candidates += (("hip", self.hipparcos_positions),)
         best = (0.025 ** 2, None)
         for label, objects in candidates:

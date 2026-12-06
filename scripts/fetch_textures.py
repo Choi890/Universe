@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import io
 import html
-from collections import deque
 from pathlib import Path
 import math
 import random
@@ -91,14 +90,6 @@ NASA_ASTEROID_IMAGE_URLS = {
 }
 
 
-ASTEROID_CUTOUT_THICKNESS = {
-    "vesta": 0.54,
-    "ida": 0.36,
-    "mathilde": 0.48,
-    "eros": 0.31,
-    "gaspra": 0.38,
-    "bennu": 0.50,
-}
 
 
 PALETTES = {
@@ -153,10 +144,6 @@ def smooth_noise(width: int, height: int, seed: int, scale: int = 5) -> np.ndarr
     return np.asarray(image, dtype=np.float32) / 255.0
 
 
-def save_rgb(path: Path, rgb: np.ndarray, quality: int = 94) -> None:
-    Image.fromarray(np.uint8(np.clip(rgb, 0, 255)), "RGB").save(path, quality=quality)
-
-
 def reference_mean_color(source: Path | None, fallback: tuple[int, int, int]) -> np.ndarray:
     if not source or not source.exists():
         return np.array(fallback, dtype=np.float32)
@@ -176,90 +163,6 @@ def grade_to_reference(rgb: np.ndarray, source: Path | None, strength: float = 0
     current = np.maximum(rgb.reshape(-1, 3).mean(axis=0), 1.0)
     ratio = np.clip(target / current, 0.45, 1.85)
     return rgb * (1.0 - strength) + rgb * ratio * strength
-
-
-def generate_venus_visible(path: Path, source: Path | None = None, width: int = 4096, height: int = 2048) -> None:
-    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
-    lat = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None]
-    noise = smooth_noise(width, height, 612, 13)
-    detail = smooth_noise(width, height, 613, 5)
-    streaks = 0.5 + 0.5 * np.sin((x * 9.5 + lat * 2.4 + noise * 0.85) * math.tau)
-    belts = 0.5 + 0.5 * np.sin((lat * 7.5 + detail * 0.42) * math.tau)
-    contrast = np.clip(0.58 * streaks + 0.34 * belts + 0.38 * detail, 0.0, 1.0)
-
-    base = np.array([222, 184, 113], dtype=np.float32)
-    bright = np.array([252, 226, 165], dtype=np.float32)
-    shadow = np.array([175, 126, 72], dtype=np.float32)
-    rgb = shadow + (bright - shadow) * contrast[:, :, None]
-    polar_haze = np.clip((np.abs(lat) - 0.58) / 0.35, 0.0, 1.0)
-    rgb = rgb * (1.0 - polar_haze[:, :, None] * 0.18) + base * polar_haze[:, :, None] * 0.18
-    rgb = grade_to_reference(rgb, source, 0.30)
-    save_rgb(path, rgb)
-
-
-def generate_saturn_visible(path: Path, source: Path | None = None, width: int = 4096, height: int = 2048) -> None:
-    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
-    lat = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None]
-    noise = smooth_noise(width, height, 711, 19)
-    detail = smooth_noise(width, height, 712, 7)
-    broad = np.sin((lat * 5.2 + noise * 0.20) * math.tau)
-    fine = np.sin((lat * 23.0 + x * 0.75 + detail * 0.35) * math.tau)
-    band = np.clip(0.50 + 0.20 * broad + 0.12 * fine + 0.18 * detail, 0.0, 1.0)
-
-    cream = np.array([221, 198, 145], dtype=np.float32)
-    gold = np.array([192, 158, 100], dtype=np.float32)
-    pale = np.array([244, 225, 176], dtype=np.float32)
-    rgb = gold + (pale - gold) * band[:, :, None]
-    equator = np.exp(-(lat / 0.28) ** 2)
-    rgb = rgb * (1.0 - equator[:, :, None] * 0.20) + cream * equator[:, :, None] * 0.20
-    polar = np.clip((np.abs(lat) - 0.68) / 0.32, 0.0, 1.0)
-    rgb *= 1.0 - polar[:, :, None] * 0.16
-    rgb = grade_to_reference(rgb, source, 0.28)
-    save_rgb(path, rgb)
-
-
-def generate_uranus_visible(path: Path, source: Path | None = None, width: int = 4096, height: int = 2048) -> None:
-    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
-    lat = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None]
-    noise = smooth_noise(width, height, 811, 21)
-    band = 0.5 + 0.5 * np.sin((lat * 7.0 + noise * 0.22 + x * 0.10) * math.tau)
-    polar = np.clip((np.abs(lat) - 0.45) / 0.55, 0.0, 1.0)
-    base = np.array([148, 211, 210], dtype=np.float32)
-    pale = np.array([188, 236, 230], dtype=np.float32)
-    shadow = np.array([102, 170, 180], dtype=np.float32)
-    rgb = shadow + (pale - shadow) * (0.56 + 0.16 * band + 0.22 * polar)[:, :, None]
-    rgb = grade_to_reference(rgb, source, 0.42)
-    save_rgb(path, rgb)
-
-
-def generate_neptune_visible(path: Path, source: Path | None = None, width: int = 4096, height: int = 2048) -> None:
-    x = np.linspace(0.0, 1.0, width, dtype=np.float32)[None, :]
-    lat = np.linspace(-1.0, 1.0, height, dtype=np.float32)[:, None]
-    noise = smooth_noise(width, height, 911, 17)
-    detail = smooth_noise(width, height, 912, 5)
-    bands = 0.5 + 0.5 * np.sin((lat * 10.0 + noise * 0.34 + x * 0.25) * math.tau)
-    base = np.array([74, 116, 178], dtype=np.float32)
-    deep = np.array([40, 76, 138], dtype=np.float32)
-    pale = np.array([128, 178, 220], dtype=np.float32)
-    rgb = deep + (pale - deep) * (0.48 + 0.22 * bands + 0.16 * detail)[:, :, None]
-
-    image = Image.fromarray(np.uint8(np.clip(rgb, 0, 255)), "RGB")
-    draw = ImageDraw.Draw(image, "RGBA")
-    rng = random.Random(922)
-    for _ in range(28):
-        lon = rng.random() * width
-        lat_px = int(height * rng.uniform(0.22, 0.78))
-        length = rng.randrange(120, 440)
-        thickness = rng.randrange(4, 16)
-        draw.ellipse((lon - length, lat_px - thickness, lon + length, lat_px + thickness), fill=(220, 235, 255, rng.randrange(22, 78)))
-    dark_x = int(width * 0.62)
-    dark_y = int(height * 0.58)
-    draw.ellipse((dark_x - 150, dark_y - 55, dark_x + 150, dark_y + 55), fill=(22, 45, 96, 95))
-    image = image.filter(ImageFilter.GaussianBlur(0.75))
-    if source and source.exists():
-        rgb = np.asarray(image, dtype=np.float32)
-        image = Image.fromarray(np.uint8(np.clip(grade_to_reference(rgb, source, 0.32), 0, 255)), "RGB")
-    image.save(path, quality=94)
 
 
 def generate_asteroid_texture(path: Path, source: Path | None = None, width: int = 1024, height: int = 512) -> None:
@@ -376,139 +279,6 @@ def fill_dark_space_background(rgb: np.ndarray) -> np.ndarray:
     dark = ~surface
     filled[dark] = median_surface
     return filled
-
-
-def asteroid_mask_from_rgb(rgb: np.ndarray) -> Image.Image:
-    luminance = rgb[:, :, 0] * 0.299 + rgb[:, :, 1] * 0.587 + rgb[:, :, 2] * 0.114
-    threshold = max(9.0, min(56.0, float(np.quantile(luminance, 0.90)) * 0.35))
-    mask = luminance > threshold
-    mask = center_connected_component(mask)
-    image = Image.fromarray(np.uint8(mask) * 255, "L")
-    image = image.filter(ImageFilter.MedianFilter(5))
-    image = image.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.MinFilter(5))
-    return image
-
-
-def center_connected_component(mask: np.ndarray) -> np.ndarray:
-    if not np.any(mask):
-        return mask
-    height, width = mask.shape
-    ys, xs = np.nonzero(mask)
-    center_x = width * 0.5
-    center_y = height * 0.5
-    seed_index = int(np.argmin((xs - center_x) ** 2 + (ys - center_y) ** 2))
-    seed = (int(ys[seed_index]), int(xs[seed_index]))
-
-    visited = np.zeros_like(mask, dtype=bool)
-    component = np.zeros_like(mask, dtype=bool)
-    queue: deque[tuple[int, int]] = deque([seed])
-    visited[seed] = True
-    while queue:
-        y, x = queue.popleft()
-        if not mask[y, x]:
-            continue
-        component[y, x] = True
-        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
-            if ny < 0 or ny >= height or nx < 0 or nx >= width or visited[ny, nx]:
-                continue
-            visited[ny, nx] = True
-            if mask[ny, nx]:
-                queue.append((ny, nx))
-    return component if np.any(component) else mask
-
-
-def expanded_bbox(bbox: tuple[int, int, int, int], size: tuple[int, int], padding_ratio: float = 0.08) -> tuple[int, int, int, int]:
-    left, top, right, bottom = bbox
-    width, height = size
-    padding = int(max(right - left, bottom - top) * padding_ratio)
-    return (
-        max(0, left - padding),
-        max(0, top - padding),
-        min(width, right + padding),
-        min(height, bottom + padding),
-    )
-
-
-def radial_shape_boundary(mask: Image.Image, samples: int = 192) -> tuple[list[list[float]], tuple[float, float]]:
-    data = np.asarray(mask, dtype=np.uint8) > 24
-    height, width = data.shape
-    y_indices, x_indices = np.indices((height, width), dtype=np.float32)
-    if not np.any(data):
-        boundary = []
-        for index in range(samples):
-            angle = math.tau * index / samples
-            x = math.cos(angle)
-            y = math.sin(angle)
-            boundary.append([x, y, 0.5 + x * 0.5, 0.5 - y * 0.5])
-        return boundary, (0.5, 0.5)
-
-    center_x = float(x_indices[data].mean())
-    center_y = float(y_indices[data].mean())
-    half_extent = max(width, height) * 0.5
-    max_radius = math.hypot(width, height)
-    step_count = max(80, int(max_radius * 1.4))
-    radii = np.linspace(0.0, max_radius, step_count, dtype=np.float32)
-    boundary = []
-
-    for index in range(samples):
-        angle = math.tau * index / samples
-        cos_a = math.cos(angle)
-        sin_a = math.sin(angle)
-        sample_x = np.rint(center_x + cos_a * radii).astype(np.int32)
-        sample_y = np.rint(center_y + sin_a * radii).astype(np.int32)
-        inside = (sample_x >= 0) & (sample_x < width) & (sample_y >= 0) & (sample_y < height)
-        hits = np.where(inside & data[np.clip(sample_y, 0, height - 1), np.clip(sample_x, 0, width - 1)])[0]
-        if hits.size:
-            hit_index = int(hits[-1])
-            x = float(sample_x[hit_index])
-            y = float(sample_y[hit_index])
-        else:
-            x = center_x + cos_a * half_extent * 0.62
-            y = center_y + sin_a * half_extent * 0.62
-        scene_x = (x - center_x) / half_extent
-        scene_y = -(y - center_y) / half_extent
-        u = max(0.0, min(1.0, x / max(1.0, width - 1.0)))
-        v = max(0.0, min(1.0, 1.0 - y / max(1.0, height - 1.0)))
-        boundary.append([scene_x, scene_y, u, v])
-
-    center_uv = (
-        max(0.0, min(1.0, center_x / max(1.0, width - 1.0))),
-        max(0.0, min(1.0, 1.0 - center_y / max(1.0, height - 1.0))),
-    )
-    return boundary, center_uv
-
-
-def generate_asteroid_cutout_and_shape(source: Path, cutout_path: Path, key: str, max_size: int = 1024) -> dict[str, object]:
-    image = Image.open(source).convert("RGBA")
-    rgb = np.asarray(image.convert("RGB"), dtype=np.float32)
-    mask = asteroid_mask_from_rgb(rgb)
-    bbox = mask.getbbox()
-    if not bbox:
-        bbox = (0, 0, image.width, image.height)
-    bbox = expanded_bbox(bbox, image.size)
-
-    image = image.crop(bbox)
-    mask = mask.crop(bbox)
-    scale = min(1.0, max_size / max(image.width, image.height))
-    if scale < 1.0:
-        size = (max(1, int(image.width * scale)), max(1, int(image.height * scale)))
-        image = image.resize(size, Image.Resampling.LANCZOS)
-        mask = mask.resize(size, Image.Resampling.LANCZOS)
-
-    alpha = mask.filter(ImageFilter.GaussianBlur(1.0))
-    alpha = Image.eval(alpha, lambda value: 0 if value < 18 else min(255, int((value - 18) * 1.18)))
-    cutout = image.convert("RGBA")
-    cutout.putalpha(alpha)
-    cutout.save(cutout_path)
-
-    boundary, center_uv = radial_shape_boundary(alpha)
-    return {
-        "boundary": boundary,
-        "center_uv": center_uv,
-        "thickness": ASTEROID_CUTOUT_THICKNESS.get(key, 0.42),
-        "source": source.name,
-        "cutout": cutout_path.name,
-    }
 
 
 def generate_reprojected_planet_texture(

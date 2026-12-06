@@ -794,7 +794,6 @@ DART_BODIES = (
     BodySpec("dimorphos", "Dimorphos", "asteroid", .093, 0., 0., (155, 155, 155)),
 )
 SOLAR_BODIES: tuple[BodySpec, ...] = (SUN, *PLANETS, *DWARF_BODIES, *ASTEROID_BODIES, *COMET_BODIES, *DART_BODIES)
-BODIES_BY_KEY = {body.key: body for body in SOLAR_BODIES}
 MOONS_BY_PARENT: dict[str, tuple[MoonSpec, ...]] = {}
 for moon in MOONS:
     MOONS_BY_PARENT.setdefault(moon.parent_key, ())

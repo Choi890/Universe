@@ -5,7 +5,7 @@ import math
 
 import numpy as np
 
-from .solar_data import AU_KM, J2000_JD, OrbitalElements, SimpleOrbit
+from .solar_data import J2000_JD, OrbitalElements, SimpleOrbit
 
 
 def julian_day(moment: datetime) -> float:
@@ -84,34 +84,33 @@ def elements_at(elements: OrbitalElements, jd: float) -> dict[str, float]:
     }
 
 
-def _rotate_orbital_plane(
-    x_prime: float,
-    y_prime: float,
-    inclination_degrees: float,
-    longitude_perihelion_degrees: float,
-    longitude_node_degrees: float,
-) -> np.ndarray:
-    inclination = math.radians(inclination_degrees)
-    longitude_node = math.radians(longitude_node_degrees)
-    argument_perihelion = math.radians(longitude_perihelion_degrees - longitude_node_degrees)
-
-    cos_omega = math.cos(argument_perihelion)
-    sin_omega = math.sin(argument_perihelion)
-    cos_node = math.cos(longitude_node)
-    sin_node = math.sin(longitude_node)
-    cos_i = math.cos(inclination)
-    sin_i = math.sin(inclination)
-
-    x_ecl = (
+def rotate_orbital_plane(x_prime, y_prime, inclination: float, longitude_node: float,
+                         argument_perihelion: float) -> np.ndarray:
+    """Rotate in-plane coordinates (scalars or arrays, angles in radians) into the ecliptic frame."""
+    cos_omega, sin_omega = math.cos(argument_perihelion), math.sin(argument_perihelion)
+    cos_node, sin_node = math.cos(longitude_node), math.sin(longitude_node)
+    cos_i, sin_i = math.cos(inclination), math.sin(inclination)
+    return np.stack([
         (cos_omega * cos_node - sin_omega * sin_node * cos_i) * x_prime
-        + (-sin_omega * cos_node - cos_omega * sin_node * cos_i) * y_prime
-    )
-    y_ecl = (
+        + (-sin_omega * cos_node - cos_omega * sin_node * cos_i) * y_prime,
         (cos_omega * sin_node + sin_omega * cos_node * cos_i) * x_prime
-        + (-sin_omega * sin_node + cos_omega * cos_node * cos_i) * y_prime
+        + (-sin_omega * sin_node + cos_omega * cos_node * cos_i) * y_prime,
+        sin_omega * sin_i * x_prime + cos_omega * sin_i * y_prime,
+    ], axis=-1).astype(float)
+
+
+def _ellipse(a: float, e: float, eccentric_anomaly):
+    return a * (np.cos(eccentric_anomaly) - e), a * math.sqrt(1.0 - e * e) * np.sin(eccentric_anomaly)
+
+
+def _elements_orbit(elements: OrbitalElements, jd: float, eccentric_anomaly) -> np.ndarray:
+    current = elements_at(elements, jd)
+    return rotate_orbital_plane(
+        *_ellipse(current["a"], current["e"], eccentric_anomaly),
+        math.radians(current["inclination"]),
+        math.radians(current["longitude_node"]),
+        math.radians(current["longitude_perihelion"] - current["longitude_node"]),
     )
-    z_ecl = sin_omega * sin_i * x_prime + cos_omega * sin_i * y_prime
-    return np.array([x_ecl, y_ecl, z_ecl], dtype=float)
 
 
 def heliocentric_position_au(elements: OrbitalElements, jd: float) -> np.ndarray:
@@ -119,7 +118,6 @@ def heliocentric_position_au(elements: OrbitalElements, jd: float) -> np.ndarray
     # 먼저 궤도면 안의 위치를 구하고, 이후 기울기/노드/근일점 경도를 반영해 3D 좌표로 회전한다.
     current = elements_at(elements, jd)
     centuries = current["centuries"]
-
     mean_anomaly = (
         current["mean_longitude"]
         - current["longitude_perihelion"]
@@ -127,74 +125,34 @@ def heliocentric_position_au(elements: OrbitalElements, jd: float) -> np.ndarray
         + elements.c * math.cos(math.radians(elements.f * centuries))
         + elements.s * math.sin(math.radians(elements.f * centuries))
     )
-    eccentric_anomaly = solve_kepler_radians(mean_anomaly, current["e"])
-    x_prime = current["a"] * (math.cos(eccentric_anomaly) - current["e"])
-    y_prime = current["a"] * math.sqrt(1.0 - current["e"] * current["e"]) * math.sin(eccentric_anomaly)
-
-    return _rotate_orbital_plane(
-        x_prime,
-        y_prime,
-        current["inclination"],
-        current["longitude_perihelion"],
-        current["longitude_node"],
-    )
+    return _elements_orbit(elements, jd, solve_kepler_radians(mean_anomaly, current["e"]))
 
 
 def orbital_path_au(elements: OrbitalElements, jd: float, samples: int = 256) -> np.ndarray:
-    current = elements_at(elements, jd)
-    path = []
+    return _elements_orbit(elements, jd, np.linspace(0.0, math.tau, samples))
 
-    for eccentric_anomaly in np.linspace(0.0, math.tau, samples, endpoint=True):
-        x_prime = current["a"] * (math.cos(eccentric_anomaly) - current["e"])
-        y_prime = current["a"] * math.sqrt(1.0 - current["e"] * current["e"]) * math.sin(
-            eccentric_anomaly
-        )
-        path.append(
-            _rotate_orbital_plane(
-                x_prime,
-                y_prime,
-                current["inclination"],
-                current["longitude_perihelion"],
-                current["longitude_node"],
-            )
-        )
 
-    return np.array(path, dtype=float)
+def _simple_orbit(orbit: SimpleOrbit, eccentric_anomaly) -> np.ndarray:
+    x_prime, y_prime = _ellipse(orbit.semi_major_axis_au, orbit.eccentricity, eccentric_anomaly)
+    inclination = math.radians(orbit.inclination_degrees)
+    return np.stack([x_prime, y_prime * math.cos(inclination), y_prime * math.sin(inclination)], axis=-1).astype(float)
 
 
 def simple_orbit_position_au(orbit: SimpleOrbit, elapsed_days: float) -> np.ndarray:
     mean_anomaly = orbit.phase_degrees + 360.0 * elapsed_days / orbit.orbital_period_days
-    eccentric_anomaly = solve_kepler_radians(mean_anomaly, orbit.eccentricity)
-    x_prime = orbit.semi_major_axis_au * (math.cos(eccentric_anomaly) - orbit.eccentricity)
-    y_prime = (
-        orbit.semi_major_axis_au
-        * math.sqrt(1.0 - orbit.eccentricity * orbit.eccentricity)
-        * math.sin(eccentric_anomaly)
-    )
-
-    inclination = math.radians(orbit.inclination_degrees)
-    return np.array(
-        [
-            x_prime,
-            y_prime * math.cos(inclination),
-            y_prime * math.sin(inclination),
-        ],
-        dtype=float,
-    )
+    return _simple_orbit(orbit, solve_kepler_radians(mean_anomaly, orbit.eccentricity))
 
 
 def simple_orbit_path_au(orbit: SimpleOrbit, samples: int = 256) -> np.ndarray:
-    path = []
-    inclination = math.radians(orbit.inclination_degrees)
-    for eccentric_anomaly in np.linspace(0.0, math.tau, samples, endpoint=True):
-        x_prime = orbit.semi_major_axis_au * (math.cos(eccentric_anomaly) - orbit.eccentricity)
-        y_prime = (
-            orbit.semi_major_axis_au
-            * math.sqrt(1.0 - orbit.eccentricity * orbit.eccentricity)
-            * math.sin(eccentric_anomaly)
-        )
-        path.append([x_prime, y_prime * math.cos(inclination), y_prime * math.sin(inclination)])
-    return np.array(path, dtype=float)
+    return _simple_orbit(orbit, np.linspace(0.0, math.tau, samples))
+
+
+def conic_orbit_au(semi_major_axis: float, eccentricity: float, inclination: float, longitude_node: float,
+                   argument_perihelion: float, true_anomaly) -> np.ndarray:
+    """Ecliptic position(s) for a true anomaly (scalar or array); all angles in radians."""
+    radius = semi_major_axis * (1.0 - eccentricity * eccentricity) / (1.0 + eccentricity * np.cos(true_anomaly))
+    return rotate_orbital_plane(radius * np.cos(true_anomaly), radius * np.sin(true_anomaly),
+                                inclination, longitude_node, argument_perihelion)
 
 
 def moon_position_km(
@@ -213,6 +171,3 @@ def moon_position_km(
     z = orbit_radius_km * math.sin(angle) * math.sin(inclination)
     return np.array([x, y, z], dtype=float)
 
-
-def au_to_km(position_au: np.ndarray) -> np.ndarray:
-    return position_au * AU_KM

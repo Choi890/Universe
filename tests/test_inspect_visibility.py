@@ -13,7 +13,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from universe.camera_motion import ScreenOrbit
-from universe.main import AsteroidRuntime, BodyRuntime, MinorOrbitLabel, MoonRuntime, SolarSystemScene
+from universe.main import BodyRuntime, MinorOrbitLabel, MoonRuntime, SolarSystemScene
 from universe.solar_data import BodySpec, MoonSpec, RingSpec
 
 
@@ -46,7 +46,6 @@ class InspectVisibilityTests(unittest.TestCase):
         }
         moon_spec = MoonSpec("moon", "Moon", "earth", 1.0, 1.0, 1.0, 1.0, (255, 255, 255))
         scene.moon_runtime = [MoonRuntime(moon_spec, SimpleNamespace(enabled=True), 1.0)]
-        scene.asteroids = [AsteroidRuntime(SimpleNamespace(enabled=True), 2.4, 0.0, 0.0, 100.0, (0, 0, 0))]
         scene.orbit_entities = [SimpleNamespace(enabled=True)]
         scene.ecliptic_entities = [SimpleNamespace(enabled=True)]
         scene.minor_orbit_labels = [MinorOrbitLabel(SimpleNamespace(enabled=True), 1.0, None)]
@@ -64,7 +63,6 @@ class InspectVisibilityTests(unittest.TestCase):
         self.assertTrue(scene.body_runtime["saturn"].ring_entities[0].enabled)
         self.assertTrue(scene.body_runtime["saturn"].label.enabled)
         self.assertTrue(scene.moon_runtime[0].entity.enabled)
-        self.assertTrue(scene.asteroids[0].entity.enabled)
         self.assertTrue(scene.orbit_entities[0].enabled)
         self.assertTrue(scene.ecliptic_entities[0].enabled)
         self.assertTrue(scene.minor_orbit_labels[0].entity.enabled)
@@ -104,7 +102,6 @@ class InspectVisibilityTests(unittest.TestCase):
         self.assertTrue(scene.body_runtime["saturn"].ring_entities[0].enabled)
         self.assertFalse(scene.body_runtime["earth"].label.enabled)
         self.assertFalse(scene.moon_runtime[0].entity.enabled)
-        self.assertTrue(scene.asteroids[0].entity.enabled)
         self.assertFalse(scene.orbit_entities[0].enabled)
         self.assertFalse(scene.ecliptic_entities[0].enabled)
         self.assertFalse(scene.minor_orbit_labels[0].entity.enabled)

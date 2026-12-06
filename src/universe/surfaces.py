@@ -81,13 +81,13 @@ def open_surface_dsk(path):
 
 @cache
 def read_body_fixed_plates(path):
-    with path.open(encoding="ascii") as source:
-        rows = [line.split() for line in source if line.startswith(("v ", "f "))]
-    vertices = np.array([row[1:] for row in rows if row[0] == "v"], dtype=np.float32)
-    plates = np.array(
-        [[corner.split("/", 1)[0] for corner in row[1:]] for row in rows if row[0] == "f"],
-        dtype=np.int32,
-    ) - 1
+    lines = path.read_text(encoding="ascii").splitlines()
+    v_rows = [line[2:] for line in lines if line.startswith("v ")]
+    f_rows = [line[2:] for line in lines if line.startswith("f ")]
+    # One bulk numpy conversion is far faster than splitting millions of tokens in Python.
+    vertices = np.fromstring(" ".join(v_rows), dtype=np.float32, sep=" ").reshape(len(v_rows), -1)
+    corners = re.sub(r"/\S*", "", " ".join(f_rows))
+    plates = np.fromstring(corners, dtype=np.int32, sep=" ").reshape(len(f_rows), -1) - 1
     return vertices, plates
 
 
@@ -179,7 +179,7 @@ def rosetta_direct_sunlight(surface_local_km, sun_local_direction):
 
     from .ephemeris import LOCAL_TO_IAU
 
-    handle, segment = open_surface_dsk(ROSETTA_HIGH_DSK)
+    handle, segment = open_surface_dsk(TERRAIN_DSKS["67p"][0])
     direction = LOCAL_TO_IAU @ sun_local_direction
     direction /= np.linalg.norm(direction)
     point = LOCAL_TO_IAU @ surface_local_km

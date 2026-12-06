@@ -27,6 +27,7 @@ from .ephemeris import (
 from .flight import propagate_probe
 from .galaxy import DATA_FILE as GALAXY_DATA_FILE, GalaxyView, NEBULA_FILE, NEBULA_NAMES_KO
 from .orbits import (
+    conic_orbit_au,
     heliocentric_position_au,
     julian_day,
     moon_position_km,
@@ -51,7 +52,6 @@ DISTANCE_UNITS_PER_AU = 95.0
 GALAXY_HANDOFF_AU = 300.0
 SOLAR_TO_GALAXY_AXES = SCENE_TO_GALACTIC[[0, 2, 1]]
 MOON_DISTANCE_BOOST = 95.0
-ASTEROID_COUNT = 0
 MINOR_ORBIT_COUNT = 92
 PICK_MIN_SCREEN_RADIUS = 0.045
 PICK_MAX_SCREEN_RADIUS = 0.18
@@ -155,7 +155,6 @@ TARGET_FPS = 144
 TARGET_ROWS = 9
 TARGET_ROW_HEIGHT = 0.047
 PLANET_SHORTCUTS = dict(zip("23456789", ("mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune")))
-NEPTUNE_ORBIT_AU = 30.1
 SYSTEM_VIEW_DISTANCE = 4700.0
 MAX_VIEW_DISTANCE = 9200.0
 TEXTURE_DIR = Path(__file__).resolve().parents[2] / "assets" / "textures"
@@ -459,14 +458,13 @@ class MoonRuntime:
     plate_path: Path | None = None
 
 
-@dataclass
-class AsteroidRuntime:
-    entity: Any
-    orbit_radius_au: float
-    angle: float
-    inclination: float
-    period_days: float
-    spin: tuple[float, float, float]
+# Best observed map first; body_texture falls back to the plain body key.
+BODY_TEXTURE_PREFERENCES = {
+    "sun": ("sun_hmi",), "mercury": ("mercury_mdis",), "pluto": ("pluto_new_horizons",), "mars": ("mars_viking",),
+    "moon": ("moon_lroc_8k", "moon_lroc"), "enceladus": ("enceladus_cassini",), "titan": ("titan_visible_haze",),
+    "triton": ("triton_voyager2",), "venus": ("venus_uvi",), "saturn": ("saturn_cassini", "saturn_opal"),
+    "earth": ("earth_blue_marble",), "io": ("io_usgs",), "ganymede": ("ganymede_usgs",),
+}
 
 
 @dataclass
@@ -480,55 +478,16 @@ def _load_ursina() -> dict[str, Any]:
     # Ursina와 Panda3D는 그래픽 런타임이 필요하므로 앱 실행 시점에만 import한다.
     # 이렇게 하면 테스트 코드가 궤도 계산 함수만 import할 때 3D 엔진 의존성 때문에 실패하지 않는다.
     try:
-        from ursina import (
-            AmbientLight,
-            DirectionalLight,
-            Entity,
-            Mesh,
-            PointLight,
-            Shader,
-            Sky,
-            Text,
-            Ursina,
-            Vec3,
-            camera,
-            color,
-            held_keys,
-            load_model,
-            load_texture,
-            mouse,
-            scene,
-            time,
-            window,
-        )
+        import ursina
         from ursina.shaders import unlit_shader
     except ModuleNotFoundError as exc:
         raise SystemExit(
             "Ursina is not installed. Run: python -m pip install -r requirements.txt"
         ) from exc
 
-    return {
-        "AmbientLight": AmbientLight,
-        "DirectionalLight": DirectionalLight,
-        "Entity": Entity,
-        "Mesh": Mesh,
-        "PointLight": PointLight,
-        "Shader": Shader,
-        "Sky": Sky,
-        "Text": Text,
-        "Ursina": Ursina,
-        "Vec3": Vec3,
-        "camera": camera,
-        "color": color,
-        "held_keys": held_keys,
-        "load_model": load_model,
-        "load_texture": load_texture,
-        "mouse": mouse,
-        "scene": scene,
-        "time": time,
-        "unlit_shader": unlit_shader,
-        "window": window,
-    }
+    names = ("AmbientLight Entity Mesh PointLight Shader Text Ursina Vec3 camera color held_keys load_model "
+             "load_texture mouse scene time window").split()
+    return {name: getattr(ursina, name) for name in names} | {"unlit_shader": unlit_shader}
 
 
 def visual_radius_for_body(body: BodySpec) -> float:
@@ -738,7 +697,6 @@ class SolarSystemScene:
 
         self.body_runtime: dict[str, BodyRuntime] = {}
         self.moon_runtime: list[MoonRuntime] = []
-        self.asteroids: list[AsteroidRuntime] = []
         self.orbit_entities: list[Any] = []
         self.calculated_orbits: list[Any] = []
         self.orbit_frame = self.Entity()
@@ -782,7 +740,6 @@ class SolarSystemScene:
             for runtime in self.probe_attractors
         ])
         self.probe_radii = np.array([runtime.spec.radius_km for runtime in self.probe_attractors])
-        self.create_asteroid_belt()
         self.create_ui()
         if GALAXY_DATA_FILE.is_file():
             # Build the catalogue and its scene graph before camera controls
@@ -818,7 +775,9 @@ class SolarSystemScene:
         return DISPLAY_NAMES_KO.get(body.key, body.name)
 
     def load_textures(self) -> dict[str, Any]:
-        from panda3d.core import SamplerState
+        from concurrent.futures import ThreadPoolExecutor
+
+        from panda3d.core import Filename, SamplerState, TexturePool
         from ursina import application
 
         textures: dict[str, Any] = {}
@@ -827,12 +786,15 @@ class SolarSystemScene:
         graphics = window.getGsg() if window else None
         max_texture_size = graphics.getMaxTextureDimension() if graphics else 0
         registered_maps = set(REGISTERED_MOON_MAPS.values())
-        paths = sorted(TEXTURE_DIR.glob("*.*"), key=lambda path: not (
-            path.stem in registered_maps and path.suffix.lower() == ".png"
-        ))
+        is_registered_png = lambda path: path.stem in registered_maps and path.suffix.lower() == ".png"
+        paths = sorted((path for path in TEXTURE_DIR.glob("*.*") if path.suffix.lower() in {".jpg", ".jpeg", ".png"}),
+                       key=lambda path: not is_registered_png(path))
+        # Panda3D releases the GIL while decoding images, so warming the TexturePool in parallel
+        # lets the sequential Ursina loads below become cache hits (same resolved filename).
+        with ThreadPoolExecutor() as pool:
+            list(pool.map(lambda path: TexturePool.loadTexture(Filename.fromOsSpecific(str(path.resolve()))),
+                          [path for path in paths if path.stem not in registered_maps or is_registered_png(path)]))
         for path in paths:
-            if path.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
-                continue
             if path.stem in registered_maps and path.stem in textures:
                 continue
             try:
@@ -988,9 +950,10 @@ class SolarSystemScene:
 
         a, b, c = plates.T
         face_normals = np.cross(vertices[b] - vertices[a], vertices[c] - vertices[a])
-        normals = np.zeros_like(vertices)
-        for corners in (a, b, c):
-            np.add.at(normals, corners, face_normals)
+        # bincount scatters the area-weighted face normals onto vertices much faster than np.add.at.
+        corners = plates.ravel()
+        normals = np.stack([np.bincount(corners, np.repeat(axis, 3), len(vertices)) for axis in face_normals.T],
+                           axis=1).astype(vertices.dtype)
         lengths = np.linalg.norm(normals, axis=1, keepdims=True)
         # The kernel includes duplicate boundary vertices that no plate references.
         np.divide(normals, lengths, out=normals, where=lengths > 0.)
@@ -1221,31 +1184,8 @@ class SolarSystemScene:
         return self.Mesh(vertices=vertices, triangles=triangles, normals=normals, uvs=uvs, static=True)
 
     def body_texture(self, key: str) -> Any | None:
-        if key == "sun":
-            return self.textures.get("sun_hmi") or self.textures.get(key)
-        if key == "mercury":
-            return self.textures.get("mercury_mdis") or self.textures.get(key)
-        if key == "pluto":
-            return self.textures.get("pluto_new_horizons") or self.textures.get(key)
-        if key == "mars":
-            return self.textures.get("mars_viking") or self.textures.get(key)
-        if key == "moon":
-            return self.textures.get("moon_lroc_8k") or self.textures.get("moon_lroc") or self.textures.get(key)
-        if key == "enceladus":
-            return self.textures.get("enceladus_cassini") or self.textures.get(key)
-        if key == "titan":
-            return self.textures.get("titan_visible_haze") or self.textures.get(key)
-        if key == "triton":
-            return self.textures.get("triton_voyager2") or self.textures.get(key)
-        if key == "venus":
-            return self.textures.get("venus_uvi") or self.textures.get(key)
-        if key == "saturn":
-            return self.textures.get("saturn_cassini") or self.textures.get("saturn_opal") or self.textures.get(key)
-        if key == "earth":
-            return self.textures.get("earth_blue_marble") or self.textures.get(key)
-        if key in {"io", "ganymede"}:
-            return self.textures.get(f"{key}_usgs") or self.textures.get(key)
-        return self.textures.get(f"{key}_opal") or self.textures.get(key)
+        preferred = BODY_TEXTURE_PREFERENCES.get(key, (f"{key}_opal",))
+        return next((self.textures[name] for name in (*preferred, key) if self.textures.get(name)), None)
 
     def create_weather_textures(self) -> tuple[dict[str, Any], Any]:
         from panda3d.core import SamplerState, Texture as PandaTexture
@@ -1997,60 +1937,6 @@ void main() {
                 )
             )
 
-    def minor_orbit_point_au(
-        self,
-        semi_major_axis: float,
-        eccentricity: float,
-        inclination: float,
-        longitude_node: float,
-        argument_perihelion: float,
-        true_anomaly: float,
-    ) -> np.ndarray:
-        radius = semi_major_axis * (1.0 - eccentricity * eccentricity) / (
-            1.0 + eccentricity * math.cos(true_anomaly)
-        )
-        x_prime = radius * math.cos(true_anomaly)
-        y_prime = radius * math.sin(true_anomaly)
-
-        cos_node = math.cos(longitude_node)
-        sin_node = math.sin(longitude_node)
-        cos_arg = math.cos(argument_perihelion)
-        sin_arg = math.sin(argument_perihelion)
-        cos_i = math.cos(inclination)
-        sin_i = math.sin(inclination)
-
-        x_ecl = (
-            (cos_node * cos_arg - sin_node * sin_arg * cos_i) * x_prime
-            + (-cos_node * sin_arg - sin_node * cos_arg * cos_i) * y_prime
-        )
-        y_ecl = (
-            (sin_node * cos_arg + cos_node * sin_arg * cos_i) * x_prime
-            + (-sin_node * sin_arg + cos_node * cos_arg * cos_i) * y_prime
-        )
-        z_ecl = sin_arg * sin_i * x_prime + cos_arg * sin_i * y_prime
-        return np.array([x_ecl, y_ecl, z_ecl], dtype=float)
-
-    def minor_orbit_path_au(
-        self,
-        semi_major_axis: float,
-        eccentricity: float,
-        inclination: float,
-        longitude_node: float,
-        argument_perihelion: float,
-        samples: int = 360,
-    ) -> list[np.ndarray]:
-        return [
-            self.minor_orbit_point_au(
-                semi_major_axis,
-                eccentricity,
-                inclination,
-                longitude_node,
-                argument_perihelion,
-                math.tau * index / (samples - 1),
-            )
-            for index in range(samples)
-        ]
-
     def random_minor_orbit(self, rng: random.Random, index: int) -> tuple[float, float, float, float, float]:
         if index < len(MINOR_ORBIT_LABELS):
             preset = MINOR_ORBIT_PRESETS[MINOR_ORBIT_LABELS[index]]
@@ -2099,7 +1985,7 @@ void main() {
             mesh = self.Mesh(
                 vertices=[
                     self.au_to_scene_vec(point)
-                    for point in self.minor_orbit_path_au(a, e, inclination, node, perihelion)
+                    for point in conic_orbit_au(a, e, inclination, node, perihelion, np.linspace(0.0, math.tau, 360))
                 ],
                 mode="line",
                 thickness=1,
@@ -2116,14 +2002,7 @@ void main() {
             if index >= len(MINOR_ORBIT_LABELS):
                 continue
 
-            label_point = self.minor_orbit_point_au(
-                a,
-                e,
-                inclination,
-                node,
-                perihelion,
-                rng.uniform(0.0, math.tau),
-            )
+            label_point = conic_orbit_au(a, e, inclination, node, perihelion, rng.uniform(0.0, math.tau))
             label_world_position = self.au_to_scene_vec(label_point)
             label = self.Text(
                 text=MINOR_ORBIT_LABELS[index],
@@ -2521,47 +2400,6 @@ void main() {
             )
             self.calculated_orbits.append(
                 self.Entity(parent=self.orbit_frame, model=track, color=orbit.color, shader=self.unlit_shader)
-            )
-
-    def create_asteroid_belt(self) -> None:
-        if ASTEROID_COUNT <= 0:
-            return
-        rng = random.Random(441)
-        asteroid_texture = self.textures.get("asteroid")
-        for _ in range(ASTEROID_COUNT):
-            orbit_radius_au = rng.uniform(2.08, 3.35)
-            angle = rng.uniform(0.0, math.tau)
-            inclination = math.radians(rng.uniform(-6.5, 6.5))
-            period_days = 365.256 * math.sqrt(orbit_radius_au**3)
-            scale = rng.uniform(0.025, 0.080)
-            entity = self.Entity(
-                model="sphere",
-                texture=asteroid_texture,
-                color=self.rgb(
-                    rng.randint(90, 150),
-                    rng.randint(82, 128),
-                    rng.randint(70, 105),
-                ) if not asteroid_texture else self.rgba(255, 255, 255, 255),
-                scale=(scale * rng.uniform(1.4, 2.6), scale * rng.uniform(0.9, 1.7), scale * rng.uniform(1.0, 2.2)),
-                rotation=(rng.randrange(360), rng.randrange(360), rng.randrange(360)),
-                shader=self.planet_shader if asteroid_texture else None,
-                double_sided=True,
-            )
-            if asteroid_texture:
-                self.configure_planet_material(entity, "asteroid")
-            self.asteroids.append(
-                AsteroidRuntime(
-                    entity,
-                    orbit_radius_au,
-                    angle,
-                    inclination,
-                    period_days,
-                    (
-                        rng.uniform(-18.0, 18.0),
-                        rng.uniform(-24.0, 24.0),
-                        rng.uniform(-16.0, 16.0),
-                    ),
-                )
             )
 
     def create_ui(self) -> None:
@@ -3212,8 +3050,6 @@ void main() {
         inspected = self.inspect_runtime if self.camera_mode == "inspect" else None
         for moon in self.moon_runtime:
             moon.entity.enabled = self.show_moons or (inspected is not None and inspected.entity is moon.entity)
-        for asteroid in self.asteroids:
-            asteroid.entity.enabled = True
         for entity in self.orbit_entities + self.ecliptic_entities:
             entity.enabled = self.show_orbits and not self.physical_scale
         for entity in getattr(self, "calculated_orbits", ()):
@@ -3249,7 +3085,6 @@ void main() {
                 self.exit_inspection()
         if probe_centers is not None:
             self.advance_probe(probe_centers, simulated_days_delta * SECONDS_PER_DAY)
-        self.update_asteroids(simulated_days_delta)
         if self.camera_mode == "free" and self.free_return_transition is not None:
             self.update_free_return(dt)
         elif not self.target_panel.enabled and not self.galaxy_departure_pending:
@@ -4040,21 +3875,6 @@ void main() {
             if previous is None or previous[1] != irradiance:
                 entity.set_shader_input("solar_irradiance", irradiance)
             self.lighting_inputs[entity] = observation_exposure, irradiance
-
-    def update_asteroids(self, simulated_days_delta: float) -> None:
-        spin_dt = simulated_days_delta / REALTIME_DAYS_PER_SECOND if simulated_days_delta else 0.0
-        for asteroid in self.asteroids:
-            if simulated_days_delta:
-                asteroid.angle += math.tau * simulated_days_delta / asteroid.period_days
-            x = math.cos(asteroid.angle) * asteroid.orbit_radius_au
-            z = math.sin(asteroid.angle) * asteroid.orbit_radius_au
-            y = z * math.sin(asteroid.inclination)
-            z *= math.cos(asteroid.inclination)
-            asteroid.entity.position = self.au_to_scene_vec(np.array([x, z, y], dtype=float))
-            if spin_dt:
-                asteroid.entity.rotation_x += asteroid.spin[0] * spin_dt
-                asteroid.entity.rotation_y += asteroid.spin[1] * spin_dt
-                asteroid.entity.rotation_z += asteroid.spin[2] * spin_dt
 
     def update_labels(self) -> None:
         if not self.show_labels or self.target_panel.enabled:
