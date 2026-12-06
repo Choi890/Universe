@@ -1,12 +1,12 @@
 # Universe - 3D Solar System
 
-Ursina/Panda3D로 만든 3D 태양계 관측 프로젝트입니다. JPL 궤도력과 NASA 탐사 관측 자료를 사용하며, 실제 크기와 거리를 동일한 배율로 적용한 태양계 지도에서 시작합니다.
+Ursina/Panda3D로 만든 3D 우주 관측 프로젝트입니다. JPL 궤도력과 NASA·ESA·JAXA 탐사 관측 자료를 사용하며, 실제 크기와 거리를 동일한 배율로 적용한 태양계 지도에서 시작해 우리은하, 성운, 외부 은하, 외계 행성계까지 이어서 볼 수 있습니다. 폴더와 모듈 구성은 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)에 정리했습니다.
 
 ## 구현 범위
 
 - Hipparcos 관측 카탈로그 기반 별 25,709개의 위치와 겉보기 밝기
 - 태양, 8개 행성, Ceres, Pluto
-- 주요 위성 15개
+- 자연위성 39개(달, 화성·목성·토성·천왕성·해왕성·명왕성의 위성)
 - JPL NAIF 기준 적도·극 반지름을 반영한 타원체와 화성·달의 레이저 고도 지형
 - NASA 임무 영상과 허블 관측 지도를 사용한 천체 표면
 - SDO/HMI 가시광 관측 기반 태양 광구, 위도별 차등 자전, 시간에 따라 변하는 입상 질감
@@ -15,16 +15,18 @@ Ursina/Panda3D로 만든 3D 태양계 관측 프로젝트입니다. JPL 궤도�
 - 태양 방향 기반 행성 조명, 야간면, 대기 림 셰이더
 - 금성의 구름 보기와 Magellan 레이더 지표 보기
 - 카시니 ISS 토성 RGB 지도와 허블 OPAL 목성·천왕성·해왕성 구름 지도
-- 목성 Cassini 전역 맵 기반 텍스처
 - 금성·지구·화성·목성·토성·천왕성·해왕성의 시간에 따라 움직이는 대기
-- Ceres, Bennu, Vesta, Eros, Gaspra, Ida, Mathilde의 관측 자료 기반 3D 모델
+- 소행성·카이퍼 벨트 천체 32개와 혜성 4개(67P, 빌트 2, 하틀리 2, 템펠 1)의 관측 형상 모델. 디디모스·디모르포스, 이토카와, 류구, 루테티아, 아로코트 등 탐사선 방문 천체 포함
 - 토성 고리의 D·C·B·A·F 구간과 카시니 간극, 목성·천왕성·해왕성의 관측 반지름 기반 고리
 - JPL DE440s·NAIF 위성 커널·Horizons 기반 태양, 행성, 위성 및 소행성의 위치
 - IAU 기준 회전축과 자전 위상, JPL 위치를 샘플링한 지도 궤적
 - 거리의 제곱에 반비례하는 일조량, 행성과 위성 사이의 본그림자와 반그림자
 - 궤도 관측 카메라와 6자유도 자유 비행 카메라
 - 기본값이 현실과 같은 1초=1초 시간 흐름
-- 필요할 때 조절 가능한 시간 배속 시뮬레이션
+- 필요할 때 조절 가능한 시간 배속 시뮬레이션(1/1024배~4096배)
+- Gaia·Hipparcos 카탈로그 기반 우리은하 3D 지도와 별의 시간에 따른 운동
+- 허블·웹·찬드라 공개 자료로 만든 성운과 초신성 잔해의 3D 가스 렌더링
+- 국부 우주의 은하·은하단 지도와 NASA Exoplanet Archive 기반 외계 행성계
 
 ## 설치
 
@@ -64,7 +66,9 @@ Windows에서는 `Universe.exe`를 엽니다. 실행 파일을 다시 빌드할 
 | 성운 | 은하 지도에서 `6`을 누르거나 `Tab`에서 `M42`, `M16`, `M57` 등을 검색합니다. 3D 모델이 있는 성운의 분홍색 점을 클릭하면 지도에서 가스 구름까지 이동합니다. 관찰 중에는 드래그 또는 방향키로 둘러볼 수 있습니다. `Page Up/Down`은 성운 선택, `O`는 공개 출처, `Esc`는 지도 복귀입니다. 게성운과 카시오페이아 A는 `G`로 NASA 공개 모델을 볼 수 있습니다. |
 | 외부 은하·은하단 | 은하 지도에서 `7`을 누릅니다. `Page Up/Down` 또는 `Tab` 검색으로 M31, M33, Virgo, Fornax 등을 엽니다. 여기서 `End`는 거대 구조, `Home`은 국부 우주입니다. |
 | 항성·외계행성계 | 은하 지도에서 `8`로 TRAPPIST-1을 엽니다. `Tab`으로 항성계나 행성 이름을 검색합니다. 지도에 좌표와 거리가 있는 항성계는 지도상의 위치를 거쳐 접근합니다. `Page Up/Down`으로 대상을 선택하고 `Space`로 궤도를 재생합니다. |
-| 자연위성 | 태양계에서 `U`를 누르면 달부터 트리톤까지 15개 위성의 근접 관찰 화면을 순서대로 엽니다. 포보스와 데이모스는 NASA/JPL의 불규칙한 3D 형상을 사용합니다. |
+| 자연위성 | 태양계에서 `U`를 누르면 달부터 히드라까지 39개 위성의 근접 관찰 화면을 순서대로 엽니다. 포보스, 데이모스, 토성의 작은 위성 등은 관측된 불규칙한 3D 형상을 사용합니다. |
+| 관측 시점 (`V`) | 관찰 중인 천체에 따라 다르게 동작합니다. 금성은 레이더 지표, 타이탄은 근적외선 지표를 전환합니다. 67P, 아로코트, 레아, 히페리온, 빌트 2·하틀리 2·템펠 1 혜성은 탐사선 근접 관측 시점으로 이동합니다. 디디모스·디모르포스는 Hera의 충돌구 사진을 표시합니다. |
+| 지형 구역 (`Y`) | 67P 관찰 중 SHAP7 지형 구역 색 표시를 켜고 끕니다. |
 
 표시와 시간 단축키
 
@@ -72,7 +76,8 @@ Windows에서는 `Universe.exe`를 엽니다. 실행 파일을 다시 빌드할 
 - `O`: 궤도선 표시 토글
 - `L`: 라벨 표시 토글
 - `M`: 위성 표시 토글
-- `P`: 일시정지
+- `P` 또는 `Space`: 일시정지
+- `H`: 태양계 지도에서 주요 성운 방향을 차례로 가리킴
 - `G`로 시간 배속을 1024배로 전환하면 대기 이동을 빠르게 볼 수 있습니다. 한 번 더 누르면 이전 배속으로 돌아갑니다.
 - `T`: 현재 실제 UTC 시각으로 다시 동기화하고 1배속으로 복귀
 - `[` / `]`: 시간 배속 감소/증가
@@ -119,6 +124,10 @@ SN 1006 초신성 잔해는 찬드라 X선 자료에 맞춘 전체 분출물 모
 - 외부 은하 6개의 나선형 또는 타원형 구조를 구경할 수 있습니다. 은하 내부의 빛 분포는 공개된 형태에 따른 재구성입니다. Cosmicflows-4의 은하·은하군 위치 38,053개와, 공개 거리로 배치한 처녀자리 81개 및 화로자리 41개 은하 표본을 사용합니다. [Cosmicflows-4](https://doi.org/10.26093/cds/vizier.19440094) · [처녀자리은하단](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJ/655/144) · [화로자리은하단](https://doi.org/10.1088/0004-637X/694/1/556)
 - NASA Exoplanet Archive에서 항성계 4,850곳과 행성 6,454개의 자료를 사용합니다. 831개는 공개된 항성 질량과 장반경 또는 공전 주기로 누락된 궤도 요소를 이체 케플러 법칙으로 추정합니다. 반지름이 없거나 한계값만 공개된 51개는 궤도만 표시합니다. 중심별의 반지름이 없는 항성계 307곳에서도 행성의 궤도를 탐색할 수 있습니다. 행성 4,818개는 관측자 시선 기준의 공개 궤도 경사각을 반영합니다. 화면에서는 궤도 교점의 방향을 공통 축에 맞춥니다. 839개는 같은 공개 해의 통과 시각·주기·이심률로 위상을 계산합니다. 경사각이 있는 경우 통과 시각에 하늘에 투영된 행성과 항성 중심의 거리가 최소가 되는 위치를 사용합니다. 경사각이 없으면 공전면을 옆에서 본다고 가정하며, 통과 시각 변동을 보고한 행성은 예시 위상을 사용합니다. 관측소에서의 도착 시각 정밀 재현에는 시계와 광행시간 보정이 추가로 필요합니다. 행성 표면은 일반화한 모델로 표시합니다. [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html)
 
+안드로메다은하는 ESA/Hubble의 DSS2 광학 모자이크를 공개 좌표, 시야각, 북쪽 방향에 맞춰 3D 원반의 빛 분포에 투영합니다. 측면 두께와 관측으로 깊이가 결정되지 않는 부분에는 재구성 모델을 사용합니다. 이미지 제공 ESA/Hubble & Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble). [관측 영상과 좌표](https://esahubble.org/images/heic1112f/)
+
+안드로메다 위성은하 M32(NGC 221)와 M110(NGC 205)은 SIMBAD ICRS 좌표, NASA Hubble 카탈로그 거리, NASA 관측 가이드의 광학 시직경을 사용합니다. 시선 깊이와 내부 빛 분포는 타원은하 모델입니다. M31의 DSS2 원본에는 두 위성은하의 투영 영상도 포함되어 있습니다. [NASA M32](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-32/) · [NASA M110](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/) · [NASA 관측 가이드](https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf#page=179)
+
 ## 실제 비율과 물리 모델
 
 외계행성의 낮과 밤은 항성 방향에 맞춰 표시합니다. 카탈로그가 광도 값을 제공한 항성계 4,545곳에서는 해당 값과 궤도상 거리로 입사 복사량을 추정합니다. 광도가 비어 있으면 반지름과 유효온도를 사용합니다. 화면 밝기에는 노출 보정과 공통 반사율을 적용합니다. [NASA Exoplanet Archive 복사량 계산](https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html)
@@ -127,7 +136,7 @@ SN 1006 초신성 잔해는 찬드라 X선 자료에 맞춘 전체 분출물 모
 
 - 행성 및 달의 장기 궤도력에는 DE440s를 사용합니다. 화성부터 해왕성까지의 행성 중심, 명왕성, 주요 위성 및 소행성의 추가 데이터는 2020년 1월 1일~2040년 1월 1일을 대상으로 준비했습니다. 베누는 Horizons의 위치·속도 표에서 보간합니다. 데이터 범위를 벗어나면 질량중심의 위치 또는 근사 궤도를 사용하며 관찰 화면에 자료 출처를 표시합니다. [JPL DE440](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440_and_de441.pdf) · [NAIF 위성 궤도력](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/) · [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html)
 - 태양의 평균 일조량은 1 AU에서 1,361 W/m²를 사용합니다. 화면에는 고정 노출과 화면용 밝기 변환을 적용합니다. 관찰 화면의 중력은 천체의 질량 또는 중력 상수와 기준 반지름으로 구한 표면값입니다. [IAU 2015 Resolution B3](https://www.iau.org/static/resolutions/IAU2015_English.pdf)
-- 탐사선 궤도는 궤도력에 따라 움직이는 천체의 뉴턴 중력을 수치 적분합니다. 표면 접촉에는 구형 반지름을 사용합니다. 대기 저항, 추력, 지형과의 접촉은 포함하지 않습니다.
+- 탐사선 궤도는 궤도력에 따라 움직이는 천체의 뉴턴 중력을 수치 적분합니다. 표면 접촉은 천체의 자세에 맞춰 회전한 관측 지형(DSK 형상 커널, 고도 격자, 형상 메시)을 사용하고, 지형 자료가 없는 천체는 기준 타원체를 사용합니다. 대기 저항과 추력은 포함하지 않습니다.
 - 태양계의 검은 하늘에 NASA SVS의 4K 은하좌표 전천도를 입힙니다. 가까운 별은 Hipparcos의 방향·시차·V 등급과 B−V 색지수를 사용하고, 밝기가 확인된 외계행성 모항성은 NASA Exoplanet Archive 자료도 사용합니다. 태양계 지도에서 `H`로 오리온·장미·게·고리·아령·나선·고양이 눈 성운 방향을 차례로 볼 수 있습니다. 성운은 공개 중심 좌표와 거리·폭에 배치하며 가스 깊이는 3D 재구성입니다. [NASA SVS 전천도 · ESA/Gaia/DPAC](https://svs.gsfc.nasa.gov/4851/) · [ESA Hipparcos](https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239) · [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html)
 
 데이터 기준:
@@ -176,44 +185,7 @@ SN 1006 초신성 잔해는 찬드라 X선 자료에 맞춘 전체 분출물 모
 
 관측 해상도와 탐사 범위에 따라 지형 및 외관의 상세도가 다릅니다. 소행성 형상은 실시간용 메시로 단순화했고 일부 위성은 기준 타원체로 표시합니다. 대기는 관측 당시의 지도를 바람장으로 이동시키며, 표면 반사 특성과 대기 산란에는 단순화한 조명 모델을 사용합니다. 천체 위치는 궤도력의 기하학적 위치이며 관찰자의 광행차와 광행시간을 생략합니다.
 
-## 대기와 태양의 시간 변화
-
-- 금성은 고체 표면과 별개로 구름층이 약 4.5일에 한 바퀴 도는 초회전을 적용합니다. 레이더 보기의 표면 무늬는 고체와 함께 회전합니다. 지구는 무역풍과 중위도 편서풍을 단순화해 구름층에 적용합니다. [NASA 금성 구름 관측](https://science.nasa.gov/photojournal/venus-from-mariner-10/) · [NOAA 지구 대기 순환](https://www.noaa.gov/jetstream/global/global-atmospheric-circulations)
-- 화성은 Mars24의 계절 계산을 바탕으로 얼음구름과 먼지의 농도를 바꿉니다. 거대행성 네 곳은 위도별 바람의 방향과 속도를 근사해 관측 지도의 구름 무늬를 이동시킵니다. 토성 구름층에는 태양 방향에 따라 고리 그림자가 드리워집니다. 관찰 모드에서는 선택한 천체 표면과 고리를 볼 수 있도록 카메라 노출을 조정합니다. [NASA Mars24](https://www.giss.nasa.gov/tools/mars24/help/algorithm.html) · [화성 얼음구름 관측](https://ntrs.nasa.gov/api/citations/20240003611/downloads/JGR%20Planets%20-%202023%20-%20Khayat.pdf) · [거대행성 제트 관측](https://ntrs.nasa.gov/api/citations/20220004467/downloads/Simon.giantplanet.STI%20Reprint.pdf?attachment=true)
-- 태양은 2026년 9월 13일 SDO/HMI 연속광 관측을 당시 보이던 면에 투영합니다. 관측되지 않은 면은 평균 밝기로 채우고, 위도별 자전 차이와 약 10분 단위로 변하는 입상 질감은 시뮬레이션으로 표현합니다. [SDO/HMI 자료](https://umbra.nascom.nasa.gov/index.html/images.html) · [NASA·ESA 태양 차등 자전](https://soho.nascom.nasa.gov/explore/lessons/diffrot9_12.html)
-
-날씨는 관측 지도를 단순화한 바람장으로 이동시키는 시각화입니다. 같은 구름 사진을 계속 늘이지 않도록 관측 지도를 부드럽게 섞으며, 날짜별 구름 위치나 실시간 기상 상태는 근사할 수 없습니다.
-
-## 관측 자산 다시 받기
-
-```powershell
-python -m pip install astropy netCDF4
-python scripts/fetch_nasa_surfaces.py
-python -m pip install jplephem
-python scripts/fetch_ephemeris.py
-python scripts/fetch_star_catalog.py
-python scripts/fetch_hipparcos_crossmatch.py
-python scripts/fetch_galaxy.py
-python scripts/fetch_star_motion.py
-python scripts/fetch_planet_systems.py
-python scripts/fetch_deep_sky.py
-python scripts/fetch_nebulae.py
-```
-
-창조의 기둥 체적 격자를 다시 생성하려면 SciPy가 설치된 Python에서 `python scripts/fetch_pillars.py`를 실행합니다.
-
-
-기존 기본 텍스처는 다음 명령으로 다시 받을 수 있습니다.
-
-```powershell
-python scripts/fetch_textures.py
-```
-
-## 테스트
-
-```powershell
-python -m unittest discover -s tests
-```
+### 위성과 혜성의 세부 자료
 
 미마스의 근접 관찰에는 NASA VTAD가 공개한 지형 메시와 모델의 표면 텍스처를 사용합니다. [NASA 미마스 3D 모델](https://science.nasa.gov/resource/mimas-3d-model/)
 
@@ -241,8 +213,52 @@ python -m unittest discover -s tests
 
 디오네와 테티스는 NASA PDS Gaskell Q64 지형(각 49,152개 삼각면)에 좌표가 등록된 표면 모자이크를 입힙니다. [디오네 형상](https://sbn.psi.edu/pds/resource/dioneshape.html) · [테티스 형상](https://sbn.psi.edu/pds/resource/tethysshape.html)
 
-안드로메다은하는 ESA/Hubble의 DSS2 광학 모자이크를 공개 좌표, 시야각, 북쪽 방향에 맞춰 3D 원반의 빛 분포에 투영합니다. 측면 두께와 관측으로 깊이가 결정되지 않는 부분에는 재구성 모델을 사용합니다. 이미지 제공 ESA/Hubble & Digitized Sky Survey 2. Acknowledgment: Davide De Martin (ESA/Hubble). [관측 영상과 좌표](https://esahubble.org/images/heic1112f/)
-
-안드로메다 위성은하 M32(NGC 221)와 M110(NGC 205)은 SIMBAD ICRS 좌표, NASA Hubble 카탈로그 거리, NASA 관측 가이드의 광학 시직경을 사용합니다. 시선 깊이와 내부 빛 분포는 타원은하 모델입니다. M31의 DSS2 원본에는 두 위성은하의 투영 영상도 포함되어 있습니다. [NASA M32](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-32/) · [NASA M110](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/) · [NASA 관측 가이드](https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf#page=179)
-
 혜성 67P/추류모프–게라시멘코는 로제타 관측 기반 NASA PDS 핵 형상과 JPL Horizons SPK(2020~2040)를 사용합니다. 가까이에서는 199,452개 면의 로제타 지형 메시를 사용하고, 멀리에서는 5,678개 면의 메시로 전환합니다. 탐사선 충돌은 고해상도 지형을 기준으로 계산합니다. 탐사선이 67P 표면에 닿으면 같은 지형 메시로 태양 중심 방향의 가림을 계산해 HUD에 표시합니다. 67P 관찰 중에는 고해상도 핵 메시를 태양 방향에서 1024×1024 깊이 맵으로 렌더링해 다른 지형이 가린 표면의 직사광을 줄입니다. 태양은 그림자 계산에서 평행광으로 근사합니다. 에로스, 포보스, 데이모스와 카시니 지형 메시가 있는 토성 위성에서도 같은 그림자 계산을 적용합니다. 세레스·베스타의 Dawn 고도 모델과 엔셀라두스의 고도 모델도 이 계산에 사용합니다. 달·수성·화성 및 금성 레이더 보기에서도 관측 지형으로 그림자를 계산합니다. 지구는 ETOPO 지형이 가리는 직사광을 지표와 해수면 반사에 적용합니다. 표면 밝기는 로제타 VIRTIS-M의 550 nm 평균 기하 반사율 6.2%와 두 구간 위상각 감광 계수를 적용합니다. SHAP7 구역과 대응되는 면에는 OSIRIS의 649 nm 관측 대비를 550 nm 전역 평균에 근사 적용합니다. Hapi는 16% 밝게, Apis와 Seth는 보고된 8–10% 감소의 중간값인 9% 어둡게 처리합니다. Apis 구역 코드는 공개 지도 Fig. 2의 경도 −163°, 위도 +4° 부근을 SHAP7 면과 대조해 확인했습니다. 나머지 표면은 전역 평균을 사용합니다. [67P 좌표 지도](https://www.hou.usra.edu/meetings/lpsc2020/pdf/1289.pdf#page=2) [OSIRIS 반사율 연구](https://doi.org/10.1051/0004-6361/201525901) 67P 관찰 화면에서 Y를 누르면 SHAP7 지형 구역을 표시색으로 구분합니다. 두 해상도의 메시 모두에 공개 구역도를 대응시켰고, 원본과 대응된 삼각형 중심 사이 거리가 35 m를 넘는 면은 회색으로 표시합니다. [Thomas 외의 SHAP7 구역도](https://doi.org/10.17632/2845znt54k.1) [VIRTIS-M 광도 연구](https://doi.org/10.1051/0004-6361/201526307) 핵을 선택하고 V를 누르면 2015년 8월 13일 관측 시점으로 이동하며, T는 현재 시각으로 돌아갑니다. 로제타 자세 커널의 범위 안에서는 관측 기반 자전을 적용하고, 범위 밖에서는 핵 자세를 고정합니다. 코마와 꼬리는 표시하지 않습니다. [로제타 SPICE 커널](https://naif.jpl.nasa.gov/pub/naif/ROSETTA/kernels/mk/ROS_OPS.TM) [NASA PDS 형상 자료](https://data.nasa.gov/dataset/shape-models-of-67p-churyumov-gerasimenko-v2-0-10b1a) · [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+
+## 대기와 태양의 시간 변화
+
+- 금성은 고체 표면과 별개로 구름층이 약 4.5일에 한 바퀴 도는 초회전을 적용합니다. 레이더 보기의 표면 무늬는 고체와 함께 회전합니다. 지구는 무역풍과 중위도 편서풍을 단순화해 구름층에 적용합니다. [NASA 금성 구름 관측](https://science.nasa.gov/photojournal/venus-from-mariner-10/) · [NOAA 지구 대기 순환](https://www.noaa.gov/jetstream/global/global-atmospheric-circulations)
+- 화성은 Mars24의 계절 계산을 바탕으로 얼음구름과 먼지의 농도를 바꿉니다. 거대행성 네 곳은 위도별 바람의 방향과 속도를 근사해 관측 지도의 구름 무늬를 이동시킵니다. 토성 구름층에는 태양 방향에 따라 고리 그림자가 드리워집니다. 관찰 모드에서는 선택한 천체 표면과 고리를 볼 수 있도록 카메라 노출을 조정합니다. [NASA Mars24](https://www.giss.nasa.gov/tools/mars24/help/algorithm.html) · [화성 얼음구름 관측](https://ntrs.nasa.gov/api/citations/20240003611/downloads/JGR%20Planets%20-%202023%20-%20Khayat.pdf) · [거대행성 제트 관측](https://ntrs.nasa.gov/api/citations/20220004467/downloads/Simon.giantplanet.STI%20Reprint.pdf?attachment=true)
+- 태양은 2026년 9월 13일 SDO/HMI 연속광 관측을 당시 보이던 면에 투영합니다. 관측되지 않은 면은 평균 밝기로 채우고, 위도별 자전 차이와 약 10분 단위로 변하는 입상 질감은 시뮬레이션으로 표현합니다. [SDO/HMI 자료](https://umbra.nascom.nasa.gov/index.html/images.html) · [NASA·ESA 태양 차등 자전](https://soho.nascom.nasa.gov/explore/lessons/diffrot9_12.html)
+
+날씨는 관측 지도를 단순화한 바람장으로 이동시키는 시각화입니다. 같은 구름 사진을 계속 늘이지 않도록 관측 지도를 부드럽게 섞으며, 날짜별 구름 위치나 실시간 기상 상태는 근사할 수 없습니다.
+
+## 관측 자산 다시 받기
+
+```powershell
+python -m pip install astropy netCDF4
+python scripts/fetch_nasa_surfaces.py
+python -m pip install jplephem
+python scripts/fetch_ephemeris.py
+python scripts/fetch_star_catalog.py
+python scripts/fetch_hipparcos_crossmatch.py
+python scripts/fetch_galaxy.py
+python scripts/fetch_star_motion.py
+python scripts/fetch_planet_systems.py
+python scripts/fetch_deep_sky.py
+python scripts/fetch_nebulae.py
+```
+
+그 밖의 자료는 다음 스크립트로 다시 받습니다.
+
+```powershell
+python scripts/fetch_textures.py
+python scripts/fetch_asteroid_models.py
+python scripts/fetch_solar_sky.py
+python scripts/fetch_solar_hosts.py
+python scripts/fetch_gaia_dr4.py
+```
+
+창조의 기둥 체적 격자를 다시 생성하려면 SciPy가 설치된 Python에서 `python scripts/fetch_pillars.py`를 실행합니다. 카시오페이아 A와 호문쿨루스 성운 볼륨은 `voxelize_cassiopeia.py`, `voxelize_homunculus.py`로 다시 만듭니다.
+
+지형 격자는 원본을 받은 뒤 `build_earth_surface.py`, `build_mercury_surface.py`, `build_venus_surface.py`, `build_titan_surface.py`, `build_enceladus_surface.py`, `build_dawn_surfaces.py`, `build_67p_regions.py`로 다시 만듭니다. 각 스크립트의 대상과 출처는 위의 관측 자료 설명과 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)에 있습니다.
+
+대용량 자산은 Git LFS로 관리합니다. 저장소를 처음 받은 뒤 `git lfs pull`로 실제 파일을 내려받습니다.
+
+## 테스트
+
+```powershell
+python -m unittest discover -s tests
+```
+
+`pytest`가 설치되어 있으면 `PYTHONPATH=src python -m pytest tests`로도 실행할 수 있습니다. 일부 테스트는 `assets`의 궤도력 커널과 형상 파일이 필요합니다.
