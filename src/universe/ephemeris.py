@@ -101,7 +101,8 @@ class Ephemeris:
     def __init__(self, directory: Path = ASSETS / "ephemeris"):
         self.ids = BODY_IDS.copy()
         self.coverage = {}
-        self._display_states: dict[str, tuple[float, float, np.ndarray, str]] = {}
+        # key -> (epoch, expires, state, source, acceleration or None, stagger phase)
+        self._display_states: dict[str, tuple] = {}
         self._orientation_epoch: float | None = None
         self._orientations_at_epoch: dict[str, np.ndarray | None] = {}
         self.orientations = set()
@@ -176,24 +177,38 @@ class Ephemeris:
         position, source = result
         return position / AU_KM, source
 
-    def display_position(self, key: str, et: float) -> tuple[np.ndarray, str] | None:
-        """Advance a display-only SPICE state for at most a quarter second."""
+    def display_position(self, key: str, et: float, interval: float = .25) -> tuple[np.ndarray, str] | None:
+        """Advance a display-only SPICE state for at most ``interval`` ET seconds.
+
+        Consecutive samples give an acceleration, so the state advances on a
+        parabola: over two minutes even Phobos stays within tens of metres.
+        """
         if key in DART_BINARY_IDS:
             return self.position(key, et)
         samples = self._display_states
         sample = samples.get(key)
         if sample is not None:
-            epoch, expires, state, source = sample
+            epoch, expires, state, source, acceleration, _ = sample
             if epoch <= et < expires:
-                return (state[:3] + state[3:] * (et - epoch)) / AU_KM, source
+                span = et - epoch
+                velocity = state[3:] if acceleration is None else state[3:] + .5 * span * acceleration
+                return (state[:3] + velocity * span) / AU_KM, source
 
         result = self._geometric_ephemeris(key, et, spice.spkezr)
         if result is None:
             samples.pop(key, None)
             return None
         state, source = result
-        # Stagger the first refresh so the catalogue does not refresh in one frame.
-        interval = .25 if sample is not None else .035 + .014 * (len(samples) % 16)
+        # Stagger refreshes so the catalogue does not refresh in one frame.
+        phase = sample[5] if sample is not None else .14 + .056 * (len(samples) % 16)
+        acceleration = None
+        if sample is not None and sample[3] == source and 0. < et - sample[0] <= 4. * interval:
+            acceleration = (state[3:] - sample[2][3:]) / (et - sample[0])
+        if acceleration is None:
+            # Refresh soon to measure an acceleration.
+            interval = phase * min(interval, .25)
+        elif sample[4] is None:
+            interval *= phase
         # Starting a new coverage interval can replace a barycenter lookup
         # with a body-center lookup. At the start itself the new source is
         # already in use, but the end still bounds forward interpolation.
@@ -201,7 +216,7 @@ class Ephemeris:
                       for start, end in self.coverage.get(code, ())
                       for edge in (start, end) if edge > et or edge == et == end)
         expires = min(et + interval, min(boundaries, default=float("inf")))
-        samples[key] = et, expires, state, source
+        samples[key] = et, expires, state, source, acceleration, phase
         return state[:3] / AU_KM, source
 
     def clear_display_positions(self) -> None:

@@ -60,6 +60,9 @@ class TerrainShadow:
                 self.mesh.removeNode()
             self.source = mesh
             self.mesh = mesh.copyTo(self.root)
+            # The sun sees patches the camera's horizon culler has hidden.
+            for patch in self.mesh.findAllMatches("**/+GeomNode"):
+                patch.show()
             self.radius = mesh.getPythonTag("terrain_radius")
             self.lens.setFilmSize(2.1 * self.radius, 2.1 * self.radius)
             self.lens.setNearFar(1.8 * self.radius, 4.2 * self.radius)

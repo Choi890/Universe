@@ -36,6 +36,8 @@ from .orbits import (
     simple_orbit_position_au,
 )
 from .solar_data import AU_KM, EARTH_RADIUS_KM, J2000_JD, MOONS, SOLAR_BODIES, BodySpec, MoonSpec
+from .light import focal_pixels
+from .performance import HORIZON_CULLER, ScenePipeline, install_frame_optimizations, set_live_input
 from .solar_sky import AU_PER_PC, SCENE_TO_GALACTIC, SolarSky
 from .surfaces import (KERBEROS_LOBE_AXES, KERBEROS_LOBE_CENTERS, MOON_MODEL_DIR, PLUTO_MOON_RADII, TERRAIN_DSKS,
                        dsk_surface_contact, earth_geodetic_latitude, globe_geometry, load_radial_grid, load_reference_radii,
@@ -152,6 +154,11 @@ float solar_visibility(vec3 point, vec3 to_sun) {
 """
 # Leave scheduling headroom above the 120 FPS playback target.
 TARGET_FPS = 144
+# Longest ET span a time-warped display position is extrapolated before an exact SPICE refresh.
+WARP_DISPLAY_SAMPLE_SECONDS = 120.0
+SPHERE_PATCH_QUADS = 128
+# Dynamic resolution keeps frames at or above this rate.
+TARGET_FPS_FLOOR = 120.0
 TARGET_ROWS = 9
 TARGET_ROW_HEIGHT = 0.047
 PLANET_SHORTCUTS = dict(zip("23456789", ("mercury", "venus", "earth", "mars", "jupiter", "saturn", "uranus", "neptune")))
@@ -611,8 +618,13 @@ def configure_panda_runtime_options() -> None:
 
         loadPrcFileData(
             "",
-            "sync-video false\nframebuffer-multisample true\nmultisamples 4\n"
-            "textures-power-2 none",
+            # The scene is anti-aliased with FXAA in ScenePipeline: at 4K, 4x MSAA
+            # multiplied the cost of every full-screen shader (sky, gas, planets).
+            "sync-video false\nframebuffer-multisample false\nmultisamples 0\n"
+            "textures-power-2 none\n"
+            # Cull and draw run on their own threads, overlapping the next
+            # frame's Python update (one frame of pipeline latency).
+            "threading-model Cull/Draw",
         )
         # Ursina enables automatic resizing in its window PRC file.
         ConfigVariableBool("textures-auto-power-2").setValue(False)
@@ -751,6 +763,9 @@ class SolarSystemScene:
         self.update_physical_effects()
         self.update_labels()
         self.update_ui()
+        from ursina import application
+
+        install_frame_optimizations(application.base)
 
     def rgb(self, r: int, g: int, b: int) -> Any:
         return self.color.rgb32(r, g, b)
@@ -841,6 +856,8 @@ class SolarSystemScene:
         data.modifyArray(0).modifyHandle().setData(packed.tobytes())
 
         topology = segments, rings
+        if segments >= 512:
+            return self.create_patched_sphere(name, data, vertices, topology, key, radial_grid)
         triangles = self.globe_triangles.get(topology)
         if triangles is None:
             row_width = segments + 1
@@ -863,6 +880,58 @@ class SolarSystemScene:
             "ceres", "vesta", "enceladus", "titan", "earth", "moon", "mercury", "mars", "venus_radar",
         }:
             model.setPythonTag("terrain_radius", float(np.max(np.linalg.norm(vertices, axis=1))))
+        return model
+
+    def create_patched_sphere(self, name, data, vertices, topology, key, radial_grid) -> Any:
+        """A dense globe split into patches that share one vertex buffer.
+
+        Panda culls each patch against the view frustum, and the horizon culler
+        hides patches on the far side, so a close-up only submits the visible cap
+        instead of millions of triangles.
+        """
+        from panda3d.core import Geom, GeomNode, GeomTriangles, NodePath, PandaNode
+
+        segments, rings = topology
+        row_width = segments + 1
+        patches = self.globe_triangles.get((topology, "patches"))
+        if patches is None:
+            patches = []
+            compact = len(vertices) <= 65535
+            for r0 in range(0, rings, SPHERE_PATCH_QUADS):
+                r1 = min(rings, r0 + SPHERE_PATCH_QUADS)
+                for c0 in range(0, segments, SPHERE_PATCH_QUADS):
+                    c1 = min(segments, c0 + SPHERE_PATCH_QUADS)
+                    a = (np.arange(r0, r1, dtype=np.uint32)[:, None] * row_width
+                         + np.arange(c0, c1, dtype=np.uint32)).ravel()
+                    b, c, d = a + 1, a + row_width, a + row_width + 1
+                    indices = np.column_stack((a, b, c, b, d, c)).astype("<u2" if compact else "<u4", copy=False)
+                    triangles = GeomTriangles(Geom.UHStatic)
+                    triangles.setIndexType(Geom.NTUint16 if compact else Geom.NTUint32)
+                    triangles.modifyVertices().modifyHandle().setData(indices.tobytes())
+                    patches.append((triangles, (r0, r1 + 1, c0, c1 + 1)))
+            self.globe_triangles[(topology, "patches")] = patches
+        grid = vertices.reshape(rings + 1, row_width, 3)
+        lengths = np.linalg.norm(grid, axis=-1)
+        directions = grid / np.maximum(lengths, 1e-12)[..., None]
+        model = NodePath(PandaNode(name))
+        centers, angles = [], []
+        for index, (triangles, (r0, r1, c0, c1)) in enumerate(patches):
+            block = directions[r0:r1, c0:c1].reshape(-1, 3)
+            center = block.mean(axis=0)
+            center /= max(np.linalg.norm(center), 1e-12)
+            centers.append(center)
+            angles.append(float(np.arccos(np.clip((block @ center).min(), -1.0, 1.0))))
+            geometry = Geom(data)
+            geometry.addPrimitive(triangles)
+            node = GeomNode(f"{name} patch {index}")
+            node.addGeom(geometry)
+            model.attachNewNode(node)
+        model.setPythonTag("horizon_patches", (np.array(centers), np.array(angles),
+                                                float(lengths.min()), float(lengths.max())))
+        if radial_grid is not None and key in {
+            "ceres", "vesta", "enceladus", "titan", "earth", "moon", "mercury", "mars", "venus_radar",
+        }:
+            model.setPythonTag("terrain_radius", float(lengths.max()))
         return model
 
     def new_sphere_model(self, key: str | None = None) -> Any:
@@ -888,9 +957,12 @@ class SolarSystemScene:
                     self.generic_sphere_meshes[segments] = mesh
                 # A private node preserves per-entity render state while the
                 # copied GeomNode shares Panda's immutable vertex/index data.
-                mesh.copyTo(globe)
+                mesh = mesh.copyTo(globe)
             else:
-                self.create_uv_sphere_mesh(segments, segments // 2, key, radial_grid=radial_grid).reparentTo(globe)
+                mesh = self.create_uv_sphere_mesh(segments, segments // 2, key, radial_grid=radial_grid)
+                mesh.reparentTo(globe)
+            if mesh.hasPythonTag("horizon_patches"):
+                HORIZON_CULLER.add(mesh)
             globe.node().addSwitch(far, near)
         return globe
 
@@ -1910,10 +1982,14 @@ void main() {
         self.camera.clip_plane_near = 0.02
         self.camera.ui_lens.setFilmSize(self.window.aspect_ratio, 1.0)
         self.camera.ui_display_region.setClearDepthActive(True)
-        # Float precision in Panda's generated cull frustum can reject the
-        # entire target at a solar-system far plane and a sub-kilometre near
-        # plane. GPU clipping still uses the actual projection.
-        self.camera.display_region.getCamera().node().setCullBounds(OmniBoundingVolume())
+        try:
+            # Frustum culling with float-safe bounds, FXAA and dynamic resolution.
+            self.scene_pipeline = ScenePipeline(application.base, TARGET_FPS_FLOOR)
+        except Exception:
+            # Without the pipeline, Panda's own lens bounds can reject a body the
+            # camera is sitting next to, so culling stays off as before.
+            self.scene_pipeline = None
+            application.base.cam.node().setCullBounds(OmniBoundingVolume())
         self.camera.fov = 68
         self.set_mouse_locked(False)
 
@@ -3078,7 +3154,6 @@ void main() {
         if probe_centers is not None or elapsed_since_sample >= 0.032:
             self.update_body_positions(
                 display_only=self.probe_velocity is None and self.probe_surface is None
-                and self.time_scale == REALTIME_DAYS_PER_SECOND
             )
             selected = self.current_selected_body()
             if selected is not None and selected.position_source == DART_POSITION_UNAVAILABLE:
@@ -3607,6 +3682,27 @@ void main() {
                 self.place_body_positions()
             self.set_near_plane(clearance)
 
+    def spin_visibility_test(self, inspected: BodyRuntime | None):
+        """Whether a body's rotation can be seen, so sub-pixel bodies skip SPICE attitude queries.
+
+        Rotation still updates every sample for the inspected body, a landed
+        probe's body and during probe flight, whose contact tests read it.
+        """
+        landed = self.probe_surface[0].entity if getattr(self, "probe_surface", None) else None
+        camera = getattr(self, "camera", None)
+        if getattr(self, "probe_velocity", None) is not None or camera is None or not hasattr(camera, "lens"):
+            return lambda entity, radius: True
+        focal = focal_pixels(camera, self.window)
+        selected = inspected.entity if inspected is not None else None
+
+        def visible(entity, radius):
+            if entity is selected or entity is landed:
+                return True
+            # Rotation is invisible below about half a pixel of apparent radius.
+            return radius * focal >= .5 * entity.getDistance(camera)
+
+        return visible
+
     def update_body_positions(self, *, display_only: bool = False) -> None:
         from panda3d.core import Mat3, Quat
 
@@ -3615,7 +3711,12 @@ void main() {
         et = self.start_et + self.sim_days * SECONDS_PER_DAY
         if not display_only:
             self.ephemeris.clear_display_positions()
-        position_at = self.ephemeris.display_position if display_only else self.ephemeris.position
+        if display_only:
+            # Time warp spreads SPICE refreshes over frames (curved extrapolation between them).
+            interval = .25 if self.time_scale == REALTIME_DAYS_PER_SECOND else WARP_DISPLAY_SAMPLE_SECONDS
+            position_at = lambda key, epoch: self.ephemeris.display_position(key, epoch, interval)
+        else:
+            position_at = self.ephemeris.position
 
         for runtime in self.body_runtime.values():
             body = runtime.spec
@@ -3645,9 +3746,12 @@ void main() {
             runtime.position_source = source
 
         inspected = self.current_selected_body()
+        spin_visible = self.spin_visibility_test(inspected)
         for runtime in self.body_runtime.values():
             body = runtime.spec
             if runtime.position_source == DART_POSITION_UNAVAILABLE:
+                continue
+            if not spin_visible(runtime.entity, runtime.visual_radius):
                 continue
             use_spice_orientation = (self.physical_scale or runtime.entity.measured_surface
                                      or (body.key == "venus" and self.venus_radar_visible))
@@ -3704,8 +3808,9 @@ void main() {
                 inspected.position_au = moon_runtime.position_au
                 inspected.position_source = "JPL SPICE" if result is not None else "근사 궤도"
             orientation = (self.ephemeris.orientation(moon.key, et)
-                           if self.physical_scale or moon_runtime.entity.measured_surface
-                           or (moon.key == "titan" and self.textures.get("titan_cassini_iss")) else None)
+                           if spin_visible(moon_runtime.entity, moon_runtime.visual_radius)
+                           and (self.physical_scale or moon_runtime.entity.measured_surface
+                                or (moon.key == "titan" and self.textures.get("titan_cassini_iss"))) else None)
             if orientation is not None:
                 quaternion = Quat()
                 quaternion.setFromMatrix(Mat3(*orientation.T.flatten()))
@@ -3801,7 +3906,7 @@ void main() {
             if previous is None:
                 entity.set_shader_input("sun_radius", sun.spec.radius_km * units_per_km)
             if value != previous:
-                entity.set_shader_input("eclipsing_body", value)
+                set_live_input(entity, "eclipsing_body", value)
                 self.eclipse_inputs[entity] = value
 
     def update_physical_effects(self) -> None:
@@ -3822,7 +3927,7 @@ void main() {
         elif getattr(self, "terrain_shadow", None) is not None:
             self.terrain_shadow.update(None)
         if camera_position != self.shader_camera_position:
-            self.scene.setShaderInput("camera_position", camera_position)
+            set_live_input(self.scene, "camera_position", camera_position)
             self.shader_camera_position = camera_position
         lighting_state = self.physical_scale, entity
         if lighting_state != self.lighting_state:
@@ -3835,22 +3940,22 @@ void main() {
         for key, circulation in CIRCULATIONS.items():
             runtime = self.body_runtime.get(key)
             if runtime:
-                runtime.entity.set_shader_input("cloud_clock", circulation.clock(self.sim_days))
+                set_live_input(runtime.entity, "cloud_clock", circulation.clock(self.sim_days))
 
         mars = self.body_runtime.get("mars")
         if mars:
             season = mars_season_longitude(self.start_jd + self.sim_days - J2000_JD)
             ice = 0.25 + 0.75 * max(0.0, math.cos(math.radians(season - 85.0))) ** 4
             dust = 0.22 + 0.78 * max(0.0, math.cos(math.radians(season - 270.0))) ** 3
-            mars.entity.set_shader_input("mars_season", (ice, dust))
+            set_live_input(mars.entity, "mars_season", (ice, dust))
 
-        sun.entity.set_shader_input("sun_time", self.sim_days)
-        sun.entity.set_shader_input("granule_age", (self.sim_days * 144.0) % 2048.0)
+        set_live_input(sun.entity, "sun_time", self.sim_days)
+        set_live_input(sun.entity, "granule_age", (self.sim_days * 144.0) % 2048.0)
 
     def update_solar_lighting(self, sun: BodyRuntime, earth: BodyRuntime, inspected: BodyRuntime | None) -> None:
         self.update_eclipse_inputs(sun)
         sun_position = sun.entity.position
-        self.scene.setShaderInput("sun_position", sun_position)
+        set_live_input(self.scene, "sun_position", sun_position)
         self.scene.setShaderInput("photometric_scale", int(self.physical_scale))
         exposure = 1.0
         exposed_entities = ()
@@ -3871,10 +3976,14 @@ void main() {
             observation_exposure = exposure if entity in exposed_entities else 1.0
             previous = self.lighting_inputs.get(entity)
             if previous is None or previous[0] != observation_exposure:
-                entity.set_shader_input("observation_exposure", observation_exposure)
-            if previous is None or previous[1] != irradiance:
-                entity.set_shader_input("solar_irradiance", irradiance)
-            self.lighting_inputs[entity] = observation_exposure, irradiance
+                set_live_input(entity, "observation_exposure", observation_exposure)
+            # Orbital motion changes irradiance by ~1e-9 per sample; skip uploads
+            # until the change could be seen (0.01%).
+            if previous is None or abs(previous[1] - irradiance) > 1e-4 * abs(irradiance):
+                set_live_input(entity, "solar_irradiance", irradiance)
+                self.lighting_inputs[entity] = observation_exposure, irradiance
+            else:
+                self.lighting_inputs[entity] = observation_exposure, previous[1]
 
     def update_labels(self) -> None:
         if not self.show_labels or self.target_panel.enabled:

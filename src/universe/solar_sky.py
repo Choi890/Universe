@@ -10,6 +10,7 @@ from .galaxy import DATA_FILE, ICRS_TO_GALACTIC, NEBULA_FILE, NEBULA_NAMES_KO, n
 from .galaxy import (GAIA_DR4_EPOCH_JD, GAIA_DR4_FILE, dr4_star_colors, homunculus_rotation,
                      spherical_cartesian, star_points, update_star_vertices)
 from .light import POINT_FRAGMENT, POINT_GEOMETRY, focal_pixels, style_light_points
+from .performance import set_live_input
 from .solar_data import J2000_JD
 from .stellar_motion import KM_S_TO_PC_DAY, icrs_velocity
 from .volumes import CAS_A_FILE, HOMUNCULUS_FILE, SN1006_FILE, GasVolume, planetary_nebula_rotation
@@ -293,7 +294,7 @@ class SolarSky:
         observer_position = tuple(float(value) for value in observer_pc)
         if observer_position != self.sky_observer:
             self.objects.position = tuple(-value * SKY_UNITS_PER_PC for value in observer_position)
-            self.objects.setShaderInput("observerPc", observer_position)
+            set_live_input(self.objects, "observerPc", observer_position)
             self.sky_observer = observer_position
         if not self.nebulae:
             return
