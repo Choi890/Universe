@@ -1,143 +1,131 @@
-﻿# Universe 프로젝트 구조 설명
+﻿# Universe 프로젝트 구조
 
-## 프로젝트 한줄 설명
+## 한눈에 보기
 
-Python과 웹 자산을 사용하는 3D 우주/태양계 시각화 프로젝트입니다. 행성/위성/소행성 텍스처와 glTF 모델을 로드해 궤도와 천체를 시각적으로 보여줍니다.
+Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. 실제 크기와 거리 비율로 만든 태양계 지도에서 시작해, 우리은하 지도, 가까운 은하, 외계 행성계, 성운 3D 모델까지 이어서 둘러볼 수 있습니다. 천체 위치는 JPL SPICE 궤도력 커널로 계산하고, 표면과 지형은 NASA·ESA·JAXA 탐사선 관측 자료로 만듭니다.
 
-## 기본 작동 흐름
+## 실행 흐름
 
-- run.py 또는 src/universe/main.py가 로컬 실행 진입점을 제공합니다.
-- src/universe/orbits.py와 solar_data.py가 천체 데이터와 궤도 계산을 담당합니다.
-- assets의 텍스처와 소행성 glTF 모델이 실제 3D 장면 렌더링 재료로 사용되고 tests가 궤도/표시 로직을 검증합니다.
+1. `run.py`(또는 `Universe.exe` 런처)가 `src`를 import 경로에 넣고 `universe.main.run()`을 호출합니다.
+2. `main.run()`이 Ursina 창을 만들고 `SolarSystemScene`을 생성합니다. 이 단계에서 다음을 준비합니다.
+   - 텍스처: 병렬로 디코딩해 둔 뒤 등록합니다.
+   - 천체 메시: 관측 지형과 형상 모델을 불러옵니다.
+   - 궤도선과 UI를 만듭니다.
+   - 우리은하 장면(`GalaxyView`)을 미리 만들어 둡니다.
+3. 매 프레임 `SolarSystemScene.update()`가 다음을 갱신합니다.
+   - 현재 시각의 천체 위치(`ephemeris.py`, `orbits.py`)
+   - 자전과 조명
+   - 카메라
+   - 화면 정보
+4. 우리은하로 넘어가면 `galaxy.py`가 화면을 맡습니다. 가까운 은하와 외계 행성계는 `spatial_scenes.py`가, 성운 볼륨은 `volumes.py`가 맡습니다.
 
-## 문서 기준
-
-- 아래 목록은 `git ls-files`로 확인되는 Git 추적 파일을 기준으로 작성했습니다.
-- `.git`, `node_modules`, `build`, `.gradle`, 임시 업로드/출력물처럼 Git이 관리하지 않는 폴더는 제외했습니다.
-- 폴더 표는 코드와 자산이 어떤 책임으로 나뉘는지, 파일 표는 각 파일이 실제로 무엇을 담당하는지 설명합니다.
-
-## 폴더별 설명 (16개)
-
-| 폴더 | 설명 |
-| --- | --- |
-| `.` | 프로젝트 루트입니다. 실행/빌드 설정, README, 전체 구조 문서, 최상위 진입 파일이 모여 있습니다. |
-| `.vscode` | VS Code에서 이 프로젝트를 열 때 사용하는 편집기 설정을 보관합니다. |
-| `assets` | 프로젝트 실행 화면이나 렌더링에 필요한 이미지, 3D 모델, 텍스처 자산의 상위 폴더입니다. |
-| `assets/models` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/bennu` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/eros` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/gaspra` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/ida` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/mathilde` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/models/asteroids/vesta` | 3D 장면에 로드할 glTF 모델과 모델별 바이너리/텍스처 파일을 보관합니다. |
-| `assets/textures` | 행성, 위성, 소행성 표면에 입힐 이미지 텍스처를 보관합니다. |
-| `scripts` | 외부 자산을 내려받거나 프로젝트 데이터를 준비하는 보조 스크립트를 보관합니다. |
-| `src` | Python 패키지 소스 루트입니다. 실제 import 가능한 패키지 코드를 이 아래에 배치합니다. |
-| `src/universe` | Universe Python 패키지입니다. 실행 로직, 궤도 계산, 태양계 데이터 정의가 들어 있습니다. |
-| `tests` | 자동 테스트 폴더입니다. Python 단위 테스트나 Playwright 브라우저 테스트가 들어 있습니다. |
-
-## 파일별 설명 (93개)
+## 루트 파일
 
 | 파일 | 설명 |
 | --- | --- |
-| `.gitignore` | Git에 올리지 않을 빌드 산출물, 캐시, 개인 환경 파일을 지정하는 설정 파일입니다. 저장소에는 필요한 소스/자산만 남기도록 도와줍니다. |
-| `.vscode/settings.json` | VS Code에서 이 프로젝트를 열 때 적용할 편집기/작업공간 설정을 저장하는 JSON 파일입니다. |
-| `assets/models/asteroids/bennu/Bennu.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/bennu/Bennu.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/bennu/Bennu_normal.png` | 소행성 표면의 굴곡과 조명을 표현하기 위한 노멀맵 텍스처입니다. |
-| `assets/models/asteroids/bennu/bennu_patch.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/bennu/bennu_patch_norm.png` | 소행성 표면의 굴곡과 조명을 표현하기 위한 노멀맵 텍스처입니다. |
-| `assets/models/asteroids/bennu/bennu_whole.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/eros/433_eros.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/eros/433_eros.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/eros/eros_diff.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/eros/eros_norm.png` | 소행성 표면의 굴곡과 조명을 표현하기 위한 노멀맵 텍스처입니다. |
-| `assets/models/asteroids/eyes_asteroid_models.json` | 소행성 모델 목록, 출처, 로딩 정보를 정리한 JSON 메타데이터 파일입니다. |
-| `assets/models/asteroids/gaspra/gaspra.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/gaspra/gaspra.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/gaspra/gaspra_albedo.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/ida/asteroid_02_diff.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/ida/asteroid2_normals.png` | 소행성 표면의 굴곡과 조명을 표현하기 위한 노멀맵 텍스처입니다. |
-| `assets/models/asteroids/ida/generic_asteroid_2.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/ida/generic_asteroid_2.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/mathilde/asteroid_03_diff.jpg` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/mathilde/asteroid3_normals.png` | 소행성 표면의 굴곡과 조명을 표현하기 위한 노멀맵 텍스처입니다. |
-| `assets/models/asteroids/mathilde/generic_asteroid_3.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/mathilde/generic_asteroid_3.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/vesta/4_vesta.bin` | glTF 모델이 참조하는 바이너리 버퍼입니다. 실제 3D 정점/인덱스 데이터가 들어 있습니다. |
-| `assets/models/asteroids/vesta/4_vesta.gltf` | 소행성 3D 모델의 glTF 장면 파일입니다. 메시, 머티리얼, 텍스처 참조를 정의합니다. |
-| `assets/models/asteroids/vesta/vesta_04.png` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/models/asteroids/vesta/vesta_n.png` | 소행성 3D 모델 표면에 입히는 컬러/디퓨즈 텍스처 이미지입니다. |
-| `assets/textures/asteroid.jpg` | Universe 3D 장면에서 asteroid 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/asteroid_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/bennu.jpg` | Universe 3D 장면에서 bennu 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/bennu_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/callisto.jpg` | Universe 3D 장면에서 callisto 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/ceres.jpg` | Universe 3D 장면에서 ceres 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/deimos.jpg` | Universe 3D 장면에서 deimos 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/earth.jpg` | Universe 3D 장면에서 earth 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/earth_clouds.png` | 행성 대기와 구름층을 별도 레이어로 표현하기 위한 텍스처 이미지입니다. |
-| `assets/textures/earth_clouds_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/earth_night.jpg` | 지구 야간 조명처럼 밤쪽 표면 효과를 표현하기 위한 텍스처 이미지입니다. |
-| `assets/textures/earth_night_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/enceladus.jpg` | Universe 3D 장면에서 enceladus 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/eros.jpg` | Universe 3D 장면에서 eros 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/eros_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/europa.jpg` | Universe 3D 장면에서 europa 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/ganymede.jpg` | Universe 3D 장면에서 ganymede 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/gaspra.jpg` | Universe 3D 장면에서 gaspra 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/gaspra_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/iapetus.jpg` | Universe 3D 장면에서 iapetus 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/ida.jpg` | Universe 3D 장면에서 ida 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/ida_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/io.jpg` | Universe 3D 장면에서 io 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/jupiter.jpg` | Universe 3D 장면에서 jupiter 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/jupiter_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/mars.jpg` | Universe 3D 장면에서 mars 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/mathilde.jpg` | Universe 3D 장면에서 mathilde 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/mathilde_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/mercury.jpg` | Universe 3D 장면에서 mercury 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/miranda.jpg` | Universe 3D 장면에서 miranda 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/moon.jpg` | Universe 3D 장면에서 moon 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/neptune.jpg` | Universe 3D 장면에서 neptune 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/neptune_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/oberon.jpg` | Universe 3D 장면에서 oberon 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/phobos.jpg` | Universe 3D 장면에서 phobos 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/pluto.jpg` | Universe 3D 장면에서 pluto 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/rhea.jpg` | Universe 3D 장면에서 rhea 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/saturn.jpg` | Universe 3D 장면에서 saturn 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/saturn_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/sun.jpg` | Universe 3D 장면에서 sun 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/sun_glow.png` | 태양 또는 밝은 천체의 발광 효과를 표현하는 보조 텍스처입니다. |
-| `assets/textures/sun_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/titan.jpg` | Universe 3D 장면에서 titan 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/titania.jpg` | Universe 3D 장면에서 titania 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/triton.jpg` | Universe 3D 장면에서 triton 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/uranus.jpg` | Universe 3D 장면에서 uranus 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/uranus_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/venus.jpg` | Universe 3D 장면에서 venus 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/venus_clouds.png` | 행성 대기와 구름층을 별도 레이어로 표현하기 위한 텍스처 이미지입니다. |
-| `assets/textures/venus_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `assets/textures/vesta.jpg` | Universe 3D 장면에서 vesta 천체 표면에 입히는 텍스처 이미지입니다. |
-| `assets/textures/vesta_source.jpg` | 천체 텍스처의 원본 또는 출처 확인용 이미지입니다. 실제 표시용 텍스처와 비교하거나 재가공할 때 사용합니다. |
-| `PROJECT_STRUCTURE.md` | 프로젝트의 모든 주요 폴더와 Git 추적 파일을 한글로 설명하는 구조 문서입니다. 처음 보는 사람이 경로별 역할을 빠르게 파악하기 위해 추가했습니다. |
-| `pyproject.toml` | Python 프로젝트 메타데이터, 빌드/테스트 도구 옵션, 패키지 설정을 정의합니다. |
-| `README.md` | 프로젝트 개요, 실행 방법, 주요 기능을 설명하는 기본 안내 문서입니다. |
-| `requirements.txt` | Python 실행에 필요한 기본 패키지 목록입니다. `pip install -r requirements.txt`로 설치합니다. |
-| `run.py` | Universe 프로젝트를 로컬에서 실행하는 Python 진입 스크립트입니다. 앱 서버 또는 시각화 실행 흐름을 시작합니다. |
-| `scripts/fetch_asteroid_models.py` | 소행성 3D 모델 자산을 외부에서 내려받거나 로컬 assets 구조에 맞게 준비하는 보조 스크립트입니다. |
-| `scripts/fetch_textures.py` | 행성/위성/소행성 텍스처 이미지를 내려받거나 assets/textures 폴더에 맞게 정리하는 보조 스크립트입니다. |
-| `src/universe/__init__.py` | 해당 폴더를 Python 패키지로 인식시키는 초기화 파일입니다. 필요하면 패키지 공개 API를 이곳에서 정리합니다. |
-| `src/universe/main.py` | Universe 패키지의 주요 실행 로직입니다. 앱 초기화와 우주 시각화 구동 흐름을 담당합니다. |
-| `src/universe/orbits.py` | 천체의 궤도 계산, 위치 갱신, 표시 가능한 궤도 데이터 생성을 담당하는 Universe 핵심 모듈입니다. |
-| `src/universe/solar_data.py` | 태양계 천체 이름, 반지름, 거리, 텍스처 경로 같은 시각화용 기본 데이터를 정의합니다. |
-| `tests/test_inspect_visibility.py` | Universe 시각화에서 천체나 검사 대상이 화면에 표시 가능한 상태인지 검증하는 테스트입니다. |
-| `tests/test_orbits.py` | Universe의 궤도 계산 함수가 기대한 값과 구조를 반환하는지 확인하는 테스트입니다. |
+| `run.py` | 설치 없이 소스에서 바로 실행하는 진입 스크립트입니다. |
+| `Universe.exe` | `scripts/UniverseLauncher.cs`로 빌드한 Windows 런처입니다. 시스템 Python으로 `run.py`를 실행합니다. |
+| `pyproject.toml` | 패키지 메타데이터입니다. `universe-sim` 실행 명령도 여기서 정의합니다. |
+| `requirements.txt` | 실행에 필요한 패키지 목록입니다(numpy, pillow, panda3d, panda3d-gltf, ursina, spiceypy). |
+| `README.md` | 기능 소개, 설치 방법, 조작법을 담은 안내 문서입니다. |
+| `PROJECT_STRUCTURE.md` | 지금 보고 있는 구조 문서입니다. |
+| `.gitattributes` | 대용량 자산(`.bam`, `.glb`, `.bds`, `.bsp`, `.tif` 등)을 Git LFS로 관리하도록 지정합니다. |
+| `.gitignore` | 캐시, 빌드 산출물, 검증용 스크린샷(`*-verification.png`)을 Git에서 제외합니다. |
+| `.vscode/settings.json` | VS Code의 Python 환경 설정입니다. |
 
-## 읽는 방법
+## `src/universe` — 시뮬레이터 패키지
 
-- 먼저 폴더별 설명에서 큰 기능 묶음을 확인한 다음, 파일별 설명에서 실제 구현 파일을 찾으면 됩니다.
-- Android 프로젝트는 `app/src/main/java` 아래 Kotlin 파일이 핵심 코드이고, `app/src/main/res`와 `app/src/main/assets`는 화면/모델/오디오 자산입니다.
-- 웹 프로젝트는 `index.html`, `styles.css`, `script.js` 또는 `app.js`가 화면 구조, 스타일, 동작을 나눠 담당합니다.
-- Python 프로젝트는 루트의 실행 스크립트와 `src`, `backend`, `scripts`, `tests` 폴더를 함께 보면 처리 흐름을 이해할 수 있습니다.
+| 파일 | 설명 |
+| --- | --- |
+| `main.py` | 앱의 중심입니다. `SolarSystemScene` 하나가 텍스처 로딩, 천체·위성·소천체 생성, 셰이더, 카메라 모드(궤도·근접 관측·자유 비행), 입력, UI, 탐사선 비행을 모두 맡습니다. 이 파일 끝의 `run()`이 앱을 시작합니다. 줄 수가 가장 많습니다. |
+| `solar_data.py` | 천체 정의 데이터입니다. 행성·위성·소행성·혜성의 반지름, 궤도 요소, 고리, 색을 `BodySpec`, `MoonSpec`, `OrbitalElements`, `SimpleOrbit`, `RingSpec` 형태로 담습니다. |
+| `orbits.py` | Julian day 계산, 케플러 방정식 풀이, 궤도 요소로 위치와 궤도선 계산을 맡습니다. 궤도면 회전은 `rotate_orbital_plane` 하나로 모든 계산이 함께 씁니다. |
+| `ephemeris.py` | 로컬 JPL SPICE 커널로 태양 중심 위치와 천체 자세(회전)를 계산합니다. 커널이 다루는 기간 밖에서는 근사 궤도로 넘어갑니다. |
+| `surfaces.py` | 천체 형상을 다룹니다: 기준 타원체, 관측 반지름 격자로 만드는 구면 지형, OBJ·DSK 형상 모델 읽기, 지표면 충돌과 직사광선 판정. |
+| `terrain_shadow.py` | 관측 지형 그림자를 위해 태양 방향에서 깊이를 렌더링합니다. |
+| `atmospheres.py` | 행성 구름 꼭대기의 바람 분포를 근사해 대기를 움직입니다. |
+| `light.py` | 별빛을 화면에 그리는 방식(점확산 함수)과 밝기 샘플을 계산합니다. |
+| `flight.py` | 뉴턴 중력으로 무질량 탐사선의 비행 궤적을 계산합니다. |
+| `camera_motion.py` | 화면에 보이는 축을 기준으로 카메라를 회전하고 이동합니다. |
+| `solar_sky.py` | 태양계 모든 카메라 모드에서 함께 쓰는 관측 기반 별하늘 배경입니다. |
+| `galaxy.py` | 공개 카탈로그로 만든 우리은하 3D 지도입니다(`GalaxyView`). 별, 성운, 외계 행성 호스트를 탐색하고, 태양계와 은하 축척 사이를 오가는 전환도 맡습니다. |
+| `galaxy_geometry.py` | 은하 구조(나선팔, 원반 등)의 점 밀도를 절차적으로 생성합니다. |
+| `galaxy_volume.py` | 개별 별로 보이지 않는 은하 빛을 연속적인 3D 광도장으로 표현합니다. |
+| `stellar_motion.py` | Gaia EDR3 근접 별 카탈로그의 공간 운동으로 시간에 따른 별 위치를 계산합니다. |
+| `spatial_scenes.py` | 가까운 은하의 좌표와, 들어가서 관측할 수 있는 외계 행성계 3D 장면을 다룹니다. |
+| `volumes.py` | 공개 성운 관측 자료로 만든 구조 모델을 레이 마칭(ray marching)으로 렌더링합니다. |
+| `__init__.py` | 패키지 초기화 파일입니다. |
+
+## `scripts` — 자산 준비 스크립트
+
+앱 실행에는 필요하지 않습니다. `assets`의 자료를 처음부터 다시 받거나 다시 만들 때 사용합니다.
+
+| 종류 | 파일 | 설명 |
+| --- | --- | --- |
+| 내려받기 | `fetch_ephemeris.py` | JPL SPICE 커널(행성·위성·탐사선 궤도, 자세 커널)을 받습니다. |
+| | `fetch_textures.py` | 행성 텍스처를 받거나, 원본 영상을 재투영해 텍스처를 만듭니다. 태양·구름·야간광 텍스처도 만듭니다. |
+| | `fetch_nasa_surfaces.py` | 관측 표면에 쓰는 NASA 원본 자료(지도, DSK, 형상 OBJ)를 받습니다. |
+| | `fetch_asteroid_models.py` | NASA Eyes의 소행성 glTF 모델을 받습니다. |
+| | `fetch_galaxy.py` | 공개 카탈로그를 모아 우리은하 지도 데이터를 만듭니다. |
+| | `fetch_star_catalog.py` | Hipparcos에서 V ≤ 7.5인 밝은 별을 받습니다. |
+| | `fetch_hipparcos_crossmatch.py` | Gaia DR3와 Hipparcos-2 식별자 대응표를 받습니다. |
+| | `fetch_star_motion.py` | 설치된 별 카탈로그에 GCNS 고유운동을 결합합니다. |
+| | `fetch_gaia_dr4.py` | Gaia DR4 위치 측정(astrometry) 표본을 받습니다. |
+| | `fetch_deep_sky.py` | Cosmicflows-4, Virgo·Fornax 은하단 거리 자료를 받습니다. |
+| | `fetch_planet_systems.py` | NASA Exoplanet Archive에서 외계 행성 측정값을 받습니다. |
+| | `fetch_solar_hosts.py` | 외계 행성 호스트 별의 등급과 하늘 좌표를 받습니다. |
+| | `fetch_solar_sky.py` | NASA SVS의 은하 좌표 별빛 지도를 태양계 배경용으로 준비합니다. |
+| | `fetch_nebulae.py` | 허블·웹 망원경의 성운 관측 자료를 받습니다. |
+| | `fetch_pillars.py` | 창조의 기둥 STL을 볼륨 데이터로 변환합니다. |
+| 지형 생성 | `build_earth_surface.py` | NOAA ETOPO 2022로 지구 고도 격자를 만듭니다. |
+| | `build_mercury_surface.py` | MESSENGER 고도 자료로 수성 지형을 만듭니다. |
+| | `build_venus_surface.py` | Magellan 고도계 자료로 금성 지형을 만듭니다. |
+| | `build_titan_surface.py` | Cassini GTDR 고도 자료로 타이탄 지형을 만듭니다. |
+| | `build_enceladus_surface.py` | Cassini 반지름 격자와 지도로 엔셀라두스 지형을 만듭니다. |
+| | `build_dawn_surfaces.py` | Dawn 형상 커널과 지도로 세레스·베스타 지형을 만듭니다. |
+| | `build_67p_regions.py` | 67P 혜성의 SHAP7 지역 구분을 Rosetta DSK 메시에 맞춥니다. |
+| | `build_pds_plate_mesh.py` | PDS OBJ 형상을 Panda3D 메시로 변환합니다. |
+| 볼륨 변환 | `voxelize_cassiopeia.py` | Chandra의 카시오페이아 A 자료를 발광 볼륨으로 변환합니다. |
+| | `voxelize_homunculus.py` | 호문쿨루스 성운과 SN 1006 STL을 표시용 볼륨으로 변환합니다. |
+| 런처 | `UniverseLauncher.cs`, `build_launcher.ps1` | `Universe.exe` 런처의 C# 소스와 빌드 스크립트입니다. .NET Framework 4 `csc.exe`로 빌드합니다. |
+
+## `assets` — 실행에 쓰는 자료
+
+대부분 Git LFS로 관리합니다. 처음 받을 때 `git lfs pull`이 필요합니다.
+
+| 폴더 | 내용 |
+| --- | --- |
+| `assets/textures` | 행성·위성·소천체 표면 지도(jpg/png, 약 130개)입니다. 파일 이름(stem)이 텍스처 키로 쓰입니다. 예를 들어 `mars_viking`은 `mars`보다 먼저 선택됩니다. |
+| `assets/textures/nebulae` | 성운 관측 영상(허블·웹·찬드라 등, 약 160개)입니다. |
+| `assets/models/asteroids` | 소행성 형상 모델입니다: NASA Eyes glTF, PDS 형상 OBJ, 미리 변환한 `.bam`. `eyes_asteroid_models.json`에 모델 회전과 크기 정보가 있습니다. |
+| `assets/models/moons` | 작은 위성 형상 모델(포보스, 데이모스, 토성 소위성 등)입니다. |
+| `assets/models/comets` | 혜성 형상 모델입니다(67P, 하틀리 2, 템펠 1, 빌트 2). |
+| `assets/models/ceres` | 세레스 glTF 모델입니다. |
+| `assets/models/nebulae` | 성운·초신성 잔해 3D 모델입니다(카시오페이아 A, 게 성운 등). |
+| `assets/science` | 과학 원자료와 변환 결과입니다: DSK 형상 커널(`.bds`), 고도·반지름 격자(`.npz`, `.npy`, `.tif`), 별·은하 카탈로그(`.npz`, `.tsv`), 성운 볼륨. |
+| `assets/science/ephemeris` | SPICE 커널입니다(`.bsp` 궤도, `.bc` 자세, `.tpc` 상수, `.tls` 윤초). |
+| `assets/science/akatsuki` | 금성 구름 관측 자료입니다(Akatsuki UVI, netCDF). |
+| `assets/science/opal` | 목성 관측 지도입니다(허블 OPAL). |
+| `assets/science/viking` | 화성 표면 지도 타일입니다(Viking). |
+
+## `tests` — 자동 테스트
+
+다음 명령으로 실행합니다.
+
+```bash
+PYTHONPATH=src python -m pytest tests
+```
+
+일부 테스트는 `assets`의 커널과 형상 파일이 있어야 합니다.
+
+| 파일 | 검증 내용 |
+| --- | --- |
+| `test_orbits.py` | Julian day, 케플러 방정식 풀이, 행성과 소행성 위치, 지리 좌표의 낮과 밤 판정 |
+| `test_ephemeris.py` | SPICE 위치가 천체 중심을 가리키는지, 커널 기간 경계에서 출처가 바뀌는지, 회전 커널을 어떤 기간에 쓰는지 |
+| `test_surfaces.py` | 관측 지형 격자의 기준과 해상도, 형상 메시 |
+| `test_flight.py` | 탐사선이 회전한 실제 지형과 충돌하고 접촉하는지 |
+| `test_atmospheres.py` | 대기 바람 방향과 주기, 화성 계절 계산 |
+| `test_camera_motion.py` | 카메라 회전, 목표 접근, 축척 전환 중 카메라 자세 유지 |
+| `test_inspect_visibility.py` | 관측 모드별 천체·궤도·라벨 표시와 마우스 선택 |
+| `test_galaxy.py` | 은하 카탈로그 검색, 외계 행성 선택, 궤도선 샘플링 |
+| `test_nebulae.py` | 성운 모델 열기, 전환, 미리보기 카메라 복원 |
