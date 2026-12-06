@@ -17,7 +17,8 @@ Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. �
    - 자전과 조명
    - 카메라
    - 화면 정보
-4. 우리은하로 넘어가면 `galaxy.py`가 화면을 맡습니다. 가까운 은하와 외계 행성계는 `spatial_scenes.py`가, 성운 볼륨은 `volumes.py`가 맡습니다.
+4. 우리은하로 넘어가면 `galaxy.py`가 화면을 맡습니다. 가까운 은하, 외계 행성계, 궁수자리 A* 주위 S성단은 `spatial_scenes.py`가, 성운 볼륨은 `volumes.py`가 맡습니다.
+5. 모든 화면은 `performance.py`의 `ScenePipeline`을 거쳐 그립니다. 장면을 별도 버퍼에 렌더링한 뒤 FXAA로 가장자리를 다듬고, 프레임 시간에 맞춰 렌더링 해상도를 조절합니다.
 
 ## 루트 파일
 
@@ -52,7 +53,10 @@ Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. �
 | `galaxy_geometry.py` | 은하 구조(나선팔, 원반 등)의 점 밀도를 절차적으로 생성합니다. |
 | `galaxy_volume.py` | 개별 별로 보이지 않는 은하 빛을 연속적인 3D 광도장으로 표현합니다. |
 | `stellar_motion.py` | Gaia EDR3 근접 별 카탈로그의 공간 운동으로 시간에 따른 별 위치를 계산합니다. |
-| `spatial_scenes.py` | 가까운 은하의 좌표와, 들어가서 관측할 수 있는 외계 행성계 3D 장면을 다룹니다. |
+| `spatial_scenes.py` | 가까운 은하의 좌표와, 들어가서 관측할 수 있는 외계 행성계와 S성단 3D 장면을 다룹니다. 재생 중 매 프레임 바뀌는 값(복사량, 별까지 거리, 궤도 속도)은 별도 줄에 두어 나머지 HUD 글자를 다시 만들지 않습니다. |
+| `galactic_center.py` | 궁수자리 A* 주위 S성단입니다. 발표된 궤도 요소로 케플러 궤도를 계산하고, 블랙홀 질량으로 그림자 반지름을, 같은 거리에서 EHT 고리의 실제 크기를 구합니다. |
+| `performance.py` | 렌더링 파이프라인(`ScenePipeline`: 오프스크린 버퍼, FXAA, 동적 해상도, 프레임 속도 제한)과 화면 밖·지평선 너머 지형 패치를 숨기는 `HorizonCuller` 등 프레임 최적화를 맡습니다. 궤도선 셰이더에 창 크기와 렌더링 배율도 전달합니다. |
+| `lines.py` | 계단 없는 궤도선 셰이더입니다. 지오메트리 셰이더가 선분을 화면 공간의 띠로 넓히고, 프래그먼트 셰이더가 가장자리를 한 픽셀에 걸쳐 흐리게 합니다. `smooth_line()`으로 선 엔티티에 적용합니다. |
 | `volumes.py` | 공개 성운 관측 자료로 만든 구조 모델을 레이 마칭(ray marching)으로 렌더링합니다. |
 | `__init__.py` | 패키지 초기화 파일입니다. |
 
@@ -76,6 +80,7 @@ Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. �
 | | `fetch_solar_hosts.py` | 외계 행성 호스트 별의 등급과 하늘 좌표를 받습니다. |
 | | `fetch_solar_sky.py` | NASA SVS의 은하 좌표 별빛 지도를 태양계 배경용으로 준비합니다. |
 | | `fetch_nebulae.py` | 허블·웹 망원경의 성운 관측 자료를 받습니다. |
+| | `fetch_galactic_center.py` | VizieR에서 S성단 궤도 요소(Gillessen et al. 2017, J/ApJ/837/30)를 받아 `s_stars.json`을 만들고, EHT 공개 영상의 고리 바깥을 어둡게 처리한 텍스처를 만듭니다. |
 | | `fetch_pillars.py` | 창조의 기둥 STL을 볼륨 데이터로 변환합니다. |
 | 지형 생성 | `build_earth_surface.py` | NOAA ETOPO 2022로 지구 고도 격자를 만듭니다. |
 | | `build_mercury_surface.py` | MESSENGER 고도 자료로 수성 지형을 만듭니다. |
@@ -83,6 +88,7 @@ Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. �
 | | `build_titan_surface.py` | Cassini GTDR 고도 자료로 타이탄 지형을 만듭니다. |
 | | `build_enceladus_surface.py` | Cassini 반지름 격자와 지도로 엔셀라두스 지형을 만듭니다. |
 | | `build_dawn_surfaces.py` | Dawn 형상 커널과 지도로 세레스·베스타 지형을 만듭니다. |
+| | `build_pluto_charon_surfaces.py` | USGS New Horizons 고도 모델로 명왕성·카론 지형을 만듭니다. |
 | | `build_67p_regions.py` | 67P 혜성의 SHAP7 지역 구분을 Rosetta DSK 메시에 맞춥니다. |
 | | `build_pds_plate_mesh.py` | PDS OBJ 형상을 Panda3D 메시로 변환합니다. |
 | 볼륨 변환 | `voxelize_cassiopeia.py` | Chandra의 카시오페이아 A 자료를 발광 볼륨으로 변환합니다. |
@@ -102,7 +108,7 @@ Python과 Ursina/Panda3D로 만든 3D 우주 관측 시뮬레이터입니다. �
 | `assets/models/comets` | 혜성 형상 모델입니다(67P, 하틀리 2, 템펠 1, 빌트 2). |
 | `assets/models/ceres` | 세레스 glTF 모델입니다. |
 | `assets/models/nebulae` | 성운·초신성 잔해 3D 모델입니다(카시오페이아 A, 게 성운 등). |
-| `assets/science` | 과학 원자료와 변환 결과입니다: DSK 형상 커널(`.bds`), 고도·반지름 격자(`.npz`, `.npy`, `.tif`), 별·은하 카탈로그(`.npz`, `.tsv`), 성운 볼륨. |
+| `assets/science` | 과학 원자료와 변환 결과입니다: DSK 형상 커널(`.bds`), 고도·반지름 격자(`.npz`, `.npy`, `.tif`), 별·은하 카탈로그(`.npz`, `.tsv`), S성단 궤도 요소(`s_stars.json`), 성운 볼륨. |
 | `assets/science/ephemeris` | SPICE 커널입니다(`.bsp` 궤도, `.bc` 자세, `.tpc` 상수, `.tls` 윤초). |
 | `assets/science/akatsuki` | 금성 구름 관측 자료입니다(Akatsuki UVI, netCDF). |
 | `assets/science/opal` | 목성 관측 지도입니다(허블 OPAL). |
@@ -127,5 +133,5 @@ PYTHONPATH=src python -m pytest tests
 | `test_atmospheres.py` | 대기 바람 방향과 주기, 화성 계절 계산 |
 | `test_camera_motion.py` | 카메라 회전, 목표 접근, 축척 전환 중 카메라 자세 유지 |
 | `test_inspect_visibility.py` | 관측 모드별 천체·궤도·라벨 표시와 마우스 선택 |
-| `test_galaxy.py` | 은하 카탈로그 검색, 외계 행성 선택, 궤도선 샘플링 |
+| `test_galaxy.py` | 은하 카탈로그 검색, 외계 행성 선택, 궤도선 샘플링, HUD 수치의 유효숫자 표시 |
 | `test_nebulae.py` | 성운 모델 열기, 전환, 미리보기 카메라 복원 |

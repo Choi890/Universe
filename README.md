@@ -27,6 +27,9 @@ Ursina/Panda3D로 만든 3D 우주 관측 프로젝트입니다. JPL 궤도력�
 - Gaia·Hipparcos 카탈로그 기반 우리은하 3D 지도와 별의 시간에 따른 운동
 - 허블·웹·찬드라 공개 자료로 만든 성운과 초신성 잔해의 3D 가스 렌더링
 - 국부 우주의 은하·은하단 지도와 NASA Exoplanet Archive 기반 외계 행성계
+- 궁수자리 A* 주위 S성단 39개 별의 관측 궤도와 EHT 블랙홀 영상을 실제 크기로 배치한 은하 중심 장면
+- New Horizons 고도 자료로 만든 명왕성·카론 지형
+- 창 해상도에 맞춰 두께를 유지하는 계단 없는(안티에일리어싱) 궤도선
 
 ## 설치
 
@@ -65,6 +68,7 @@ Windows에서는 `Universe.exe`를 엽니다. 실행 파일을 다시 빌드할 
 | 우리은하 | `B`로 우리은하를 열고 `End`로 원반을 정면에서 봅니다. 드래그 또는 방향키로 회전하고 `WASD`나 휠 버튼 드래그로 지도 중심을 옮깁니다. `2`는 태양 근방, `3`은 은하 전체, `4`는 궁수자리 A*, `5`는 항성계 표식, `Tab`은 이름·Gaia ID 검색, `1`은 태양계입니다. |
 | 성운 | 은하 지도에서 `6`을 누르거나 `Tab`에서 `M42`, `M16`, `M57` 등을 검색합니다. 3D 모델이 있는 성운의 분홍색 점을 클릭하면 지도에서 가스 구름까지 이동합니다. 관찰 중에는 드래그 또는 방향키로 둘러볼 수 있습니다. `Page Up/Down`은 성운 선택, `O`는 공개 출처, `Esc`는 지도 복귀입니다. 게성운과 카시오페이아 A는 `G`로 NASA 공개 모델을 볼 수 있습니다. |
 | 외부 은하·은하단 | 은하 지도에서 `7`을 누릅니다. `Page Up/Down` 또는 `Tab` 검색으로 M31, M33, Virgo, Fornax 등을 엽니다. 여기서 `End`는 거대 구조, `Home`은 국부 우주입니다. |
+| 은하 중심 S성단 | 은하 지도에서 `4`로 궁수자리 A*를 선택한 뒤 `Enter`를 누르면 S성단으로 들어갑니다. 거리 단위는 AU로 바뀝니다. `Space`는 1초에 1년 속도로 궤도를 재생하고, `Page Up/Down`으로 블랙홀과 각 별을 차례로 선택하며, `O`는 출처를 엽니다. |
 | 항성·외계행성계 | 은하 지도에서 `8`로 TRAPPIST-1을 엽니다. `Tab`으로 항성계나 행성 이름을 검색합니다. 지도에 좌표와 거리가 있는 항성계는 지도상의 위치를 거쳐 접근합니다. `Page Up/Down`으로 대상을 선택하고 `Space`로 궤도를 재생합니다. |
 | 자연위성 | 태양계에서 `U`를 누르면 달부터 히드라까지 39개 위성의 근접 관찰 화면을 순서대로 엽니다. 포보스, 데이모스, 토성의 작은 위성 등은 관측된 불규칙한 3D 형상을 사용합니다. |
 | 관측 시점 (`V`) | 관찰 중인 천체에 따라 다르게 동작합니다. 금성은 레이더 지표, 타이탄은 근적외선 지표를 전환합니다. 67P, 아로코트, 레아, 히페리온, 빌트 2·하틀리 2·템펠 1 혜성은 탐사선 근접 관측 시점으로 이동합니다. 디디모스·디모르포스는 Hera의 충돌구 사진을 표시합니다. |
@@ -96,6 +100,8 @@ Windows에서는 `Universe.exe`를 엽니다. 실행 파일을 다시 빌드할 
 | 펄서 | ATNF PSRCAT 2.9.0의 좌표와 30 kpc 이내 채택 거리를 반영한 4,371개. 자전 주기와 분산량이 있으면 상세 화면에 표시. 거리에는 시차, 문헌값, 거리 한계, 분산량 기반 YMW16 추정값이 포함됨 | [CSIRO ATNF 카탈로그](https://doi.org/10.25919/qkn0-vm25) |
 | 백색왜성 후보 | 가이아 근방 별 중 카탈로그 확률 75% 이상. `J`로 후보만 표시하며, 상세 화면에는 공개된 순수 수소 대기 모형의 유효온도·질량 추정값과 오차를 표시 | [Gaia EDR3 백색왜성 카탈로그](https://doi.org/10.1093/mnras/stab2672) |
 | 궁수자리 A* | GRAVITY 거리 8,277 ± 9 pc와 EHT ICRS 방향. EHT의 1.3 mm 관측 자료 | [ESO GRAVITY 논문](https://www.eso.org/public/archives/releases/sciencepapers/eso2119/eso2119b.pdf) · [ESO/EHT 관측 영상](https://www.eso.org/public/images/eso2208-eht-mwa/) |
+
+궁수자리 A*를 열면 S성단 화면으로 들어갑니다. Gillessen et al. (2017)이 별의 위치와 시선속도를 맞춰 발표한 39개 별의 케플러 궤도 요소(장반경, 이심률, 기울기, 승교점, 근점 인수, 근점 통과 시각)를 그대로 사용하며, 같은 논문의 거리 8.32 kpc와 블랙홀 질량 428만 태양질량을 적용합니다. 장반경은 각초 단위 관측값을 이 거리로 AU로 바꿉니다. 블랙홀 그림자의 반지름은 이 질량의 비회전 블랙홀 값입니다. 중심에는 EHT 2017 관측 영상을 놓되 고리 지름 51.8 µas를 같은 거리에서 환산한 실제 크기로 배치합니다. 상세 화면에는 선택한 별의 블랙홀까지 거리, 궤도 속도, 다음 근점 통과 연도를 실시간으로 표시합니다. [Gillessen et al. (2017), VizieR J/ApJ/837/30](https://doi.org/10.3847/1538-4357/aa5c41) · [EHT Collaboration (2022)](https://doi.org/10.3847/2041-8213/ac6674) · [ESO/EHT 관측 영상](https://www.eso.org/public/images/eso2208-eht-mwa/)
 
 별과 성단의 위치는 카탈로그의 기준 시점과 거리 오차를 따릅니다. 우리은하의 3D 밀도는 공개된 나선팔 적합식과 은하 중심 좌표를 사용합니다. 먼지 띠와 빛의 세부는 ESO가 공개한 R. Hurt의 외부 시점 재구성을 원반에 적용한 것입니다. 삼각형자리은하의 색과 세부 구조에는 ESO VST/OmegaCAM의 실제 관측 모자이크를 사용하며, 시선 방향 깊이는 3D 모델에서 추정합니다. [Reid et al. (2019), 표 2](https://doi.org/10.3847/1538-4357/ab4a11) · [우리은하 재구성 · NASA/JPL-Caltech/ESO/R. Hurt](https://www.eso.org/public/images/eso1339g/) · [삼각형자리은하 관측 · ESO](https://www.eso.org/public/images/eso1424a/)
 
@@ -137,6 +143,7 @@ SN 1006 초신성 잔해는 찬드라 X선 자료에 맞춘 전체 분출물 모
 - 행성 및 달의 장기 궤도력에는 DE440s를 사용합니다. 화성부터 해왕성까지의 행성 중심, 명왕성, 주요 위성 및 소행성의 추가 데이터는 2020년 1월 1일~2040년 1월 1일을 대상으로 준비했습니다. 베누는 Horizons의 위치·속도 표에서 보간합니다. 데이터 범위를 벗어나면 질량중심의 위치 또는 근사 궤도를 사용하며 관찰 화면에 자료 출처를 표시합니다. [JPL DE440](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440_and_de441.pdf) · [NAIF 위성 궤도력](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/satellites/) · [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/manual.html)
 - 태양의 평균 일조량은 1 AU에서 1,361 W/m²를 사용합니다. 화면에는 고정 노출과 화면용 밝기 변환을 적용합니다. 관찰 화면의 중력은 천체의 질량 또는 중력 상수와 기준 반지름으로 구한 표면값입니다. [IAU 2015 Resolution B3](https://www.iau.org/static/resolutions/IAU2015_English.pdf)
 - 탐사선 궤도는 궤도력에 따라 움직이는 천체의 뉴턴 중력을 수치 적분합니다. 표면 접촉은 천체의 자세에 맞춰 회전한 관측 지형(DSK 형상 커널, 고도 격자, 형상 메시)을 사용하고, 지형 자료가 없는 천체는 기준 타원체를 사용합니다. 대기 저항과 추력은 포함하지 않습니다.
+- 궤도선은 선분마다 화면 공간의 띠로 넓혀 그리고 가장자리를 한 픽셀에 걸쳐 흐리게 처리해 계단 현상을 없앱니다. 선 두께는 1080p 기준 픽셀로 정하고 창 높이에 비례해 키우므로 4K에서도 같은 굵기로 보이며, 동적 해상도로 렌더링 배율이 바뀌어도 유지됩니다. 렌더링은 OpenGL 지오메트리 셰이더를 사용합니다.
 - 태양계의 검은 하늘에 NASA SVS의 4K 은하좌표 전천도를 입힙니다. 가까운 별은 Hipparcos의 방향·시차·V 등급과 B−V 색지수를 사용하고, 밝기가 확인된 외계행성 모항성은 NASA Exoplanet Archive 자료도 사용합니다. 태양계 지도에서 `H`로 오리온·장미·게·고리·아령·나선·고양이 눈 성운 방향을 차례로 볼 수 있습니다. 성운은 공개 중심 좌표와 거리·폭에 배치하며 가스 깊이는 3D 재구성입니다. [NASA SVS 전천도 · ESA/Gaia/DPAC](https://svs.gsfc.nasa.gov/4851/) · [ESA Hipparcos](https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239) · [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html)
 
 데이터 기준:
@@ -161,6 +168,7 @@ SN 1006 초신성 잔해는 찬드라 X선 자료에 맞춘 전체 분출물 모
 
 - 8개 행성과 주요 위성의 기준 형상은 [JPL NAIF pck00011](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc)의 반지름으로 구성합니다.
 - 엔셀라두스 표면은 카시니 입체 사진에서 산출한 JPL 형상 커널을 2,048 × 1,024 반지름 격자로 변환하고 USGS의 110 m급 관측 모자이크를 입힙니다. `python scripts/build_enceladus_surface.py`로 자료를 다시 만들 수 있습니다. [JPL 형상 커널](https://naif.jpl.nasa.gov/pub/naif/CASSINI/misc/enceladus_park2023/) · [USGS 카시니 모자이크](https://astrogeology.usgs.gov/search/map/enceladus_cassini_global_mosaic_110m)
+- 명왕성과 카론의 지형은 USGS가 공개한 New Horizons 전역 고도 모델(300 m/픽셀, Schenk et al. 2018)을 명왕성 4096×2048, 카론 2048×1024 격자로 줄여 사용합니다. 탐사선이 보지 못한 남반구는 기준 반지름(명왕성 1,188.3 km, 카론 606.0 km)으로 채우고 관측 지형과 부드럽게 잇습니다. `python scripts/build_pluto_charon_surfaces.py`로 다시 만들 수 있으며, 원본 GeoTIFF를 이미 받았다면 명왕성, 카론 순서로 경로를 인자로 넘깁니다. [USGS 명왕성 고도 모델](https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif) · [USGS 카론 고도 모델](https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif)
 - 트리톤 표면 지도는 USGS의 보이저 2 GeoTIFF를 원본 크기로 JPEG 변환한 것입니다. 원본의 미관측 영역 채움을 유지합니다. [USGS 보이저 2 모자이크](https://astrogeology.usgs.gov/search/map/triton_voyager_2_global_color_mosaic_600m)
 - 수성의 지형과 탐사선 충돌은 메신저 MDIS 고도 자료를 16픽셀/도로 평균한 격자를 사용합니다. `python scripts/build_mercury_surface.py`로 다시 만들 수 있습니다. [USGS 메신저 고도 자료](https://astrogeology.usgs.gov/search/map/mercury_messenger_global_dem_665m)
 - 금성의 `V` 레이더 보기와 탐사선 충돌에는 마젤란 전역 고도 격자를 사용합니다. 관측값이 없는 곳의 표면에는 기준 반지름 6,051.8 km를 적용합니다. `python scripts/build_venus_surface.py`로 자료를 다시 만들 수 있습니다. [USGS 마젤란 고도 자료](https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m)
@@ -237,6 +245,7 @@ python scripts/fetch_star_motion.py
 python scripts/fetch_planet_systems.py
 python scripts/fetch_deep_sky.py
 python scripts/fetch_nebulae.py
+python scripts/fetch_galactic_center.py
 ```
 
 그 밖의 자료는 다음 스크립트로 다시 받습니다.
@@ -251,7 +260,7 @@ python scripts/fetch_gaia_dr4.py
 
 창조의 기둥 체적 격자를 다시 생성하려면 SciPy가 설치된 Python에서 `python scripts/fetch_pillars.py`를 실행합니다. 카시오페이아 A와 호문쿨루스 성운 볼륨은 `voxelize_cassiopeia.py`, `voxelize_homunculus.py`로 다시 만듭니다.
 
-지형 격자는 원본을 받은 뒤 `build_earth_surface.py`, `build_mercury_surface.py`, `build_venus_surface.py`, `build_titan_surface.py`, `build_enceladus_surface.py`, `build_dawn_surfaces.py`, `build_67p_regions.py`로 다시 만듭니다. 각 스크립트의 대상과 출처는 위의 관측 자료 설명과 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)에 있습니다.
+지형 격자는 원본을 받은 뒤 `build_earth_surface.py`, `build_mercury_surface.py`, `build_venus_surface.py`, `build_titan_surface.py`, `build_enceladus_surface.py`, `build_dawn_surfaces.py`, `build_pluto_charon_surfaces.py`, `build_67p_regions.py`로 다시 만듭니다. 각 스크립트의 대상과 출처는 위의 관측 자료 설명과 [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)에 있습니다.
 
 대용량 자산은 Git LFS로 관리합니다. 저장소를 처음 받은 뒤 `git lfs pull`로 실제 파일을 내려받습니다.
 
