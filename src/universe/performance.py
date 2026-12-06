@@ -7,6 +7,8 @@ from panda3d.core import (BoundingHexahedron, ClockObject, LPoint2, LPoint3, LVe
                           PTA_LVecBase3f, PTA_LVecBase4f, SamplerState, Shader, Texture)
 from direct.filter.FilterManager import FilterManager
 
+from .lines import set_line_viewport
+
 
 QUAD_VERTEX = """
 #version 140
@@ -106,6 +108,7 @@ class ScenePipeline:
         self.slow = self.fast = 0
         self.blocked_until = [0.0] * len(self.LEVELS)
         self.lens_key = None
+        self.line_key = None
         self.frame_start = self.render_start = 0.0
         self.clock = ClockObject.getGlobalClock()
         self.color = Texture("scene color")
@@ -136,8 +139,16 @@ class ScenePipeline:
         self.frame_start = self.clock.getRealTime()
         return task.cont
 
+    def update_line_viewport(self):
+        win = self.base.win
+        key = (win.getXSize(), win.getYSize(), self.scale)
+        if key != self.line_key:
+            set_line_viewport(self.base.render, key[:2], self.scale)
+            self.line_key = key
+
     def _before_render(self, task):
         self.update_cull_bounds()
+        self.update_line_viewport()
         HORIZON_CULLER.update(self.base.cam)
         self.render_start = self.clock.getRealTime()
         return task.cont

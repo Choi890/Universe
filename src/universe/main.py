@@ -37,6 +37,7 @@ from .orbits import (
 )
 from .solar_data import AU_KM, EARTH_RADIUS_KM, J2000_JD, MOONS, SOLAR_BODIES, BodySpec, MoonSpec
 from .light import focal_pixels
+from .lines import set_line_viewport, smooth_line
 from .performance import HORIZON_CULLER, ScenePipeline, install_frame_optimizations, set_live_input
 from .solar_sky import AU_PER_PC, SCENE_TO_GALACTIC, SolarSky
 from .surfaces import (KERBEROS_LOBE_AXES, KERBEROS_LOBE_CENTERS, MOON_MODEL_DIR, PLUTO_MOON_RADII, TERRAIN_DSKS,
@@ -393,16 +394,16 @@ DISPLAY_NAMES_KO = {
 }
 
 ORBIT_LINE_COLORS = {
-    "mercury": (178, 181, 186, 116),
-    "venus": (228, 201, 132, 118),
-    "earth": (122, 176, 238, 128),
-    "mars": (224, 129, 88, 116),
-    "jupiter": (225, 198, 142, 126),
-    "saturn": (230, 212, 153, 128),
-    "uranus": (142, 220, 225, 116),
-    "neptune": (118, 154, 230, 118),
-    "ceres": (166, 160, 150, 82),
-    "pluto": (154, 165, 188, 78),
+    "mercury": (178, 181, 186, 188),
+    "venus": (228, 201, 132, 190),
+    "earth": (122, 176, 238, 200),
+    "mars": (224, 129, 88, 188),
+    "jupiter": (225, 198, 142, 196),
+    "saturn": (230, 212, 153, 198),
+    "uranus": (142, 220, 225, 188),
+    "neptune": (118, 154, 230, 190),
+    "ceres": (166, 160, 150, 132),
+    "pluto": (154, 165, 188, 128),
 }
 
 MINOR_ORBIT_LABELS = (
@@ -1992,6 +1993,7 @@ void main() {
             # camera is sitting next to, so culling stays off as before.
             self.scene_pipeline = None
             application.base.cam.node().setCullBounds(OmniBoundingVolume())
+            set_line_viewport(application.base.render, self.window.size)
         self.camera.fov = 68
         self.set_mouse_locked(False)
 
@@ -2006,14 +2008,15 @@ void main() {
                 angle = math.tau * index / 240
                 vertices.append(self.Vec3(math.cos(angle) * radius, 0, math.sin(angle) * radius))
             mesh = self.Mesh(vertices=vertices, mode="line", thickness=1)
-            self.ecliptic_entities.append(
+            self.ecliptic_entities.append(smooth_line(
                 self.Entity(
                     parent=self.orbit_frame,
                     model=mesh,
                     color=self.rgba(72, 88, 118, alpha),
                     shader=self.unlit_shader,
-                )
-            )
+                ),
+                self.orbit_line_width(1.0),
+            ))
 
     def random_minor_orbit(self, rng: random.Random, index: int) -> tuple[float, float, float, float, float]:
         if index < len(MINOR_ORBIT_LABELS):
@@ -2068,14 +2071,15 @@ void main() {
                 mode="line",
                 thickness=1,
             )
-            self.orbit_entities.append(
+            self.orbit_entities.append(smooth_line(
                 self.Entity(
                     parent=self.orbit_frame,
                     model=mesh,
                     color=line_color,
                     shader=self.unlit_shader,
-                )
-            )
+                ),
+                self.orbit_line_width(0.8),
+            ))
 
             if index >= len(MINOR_ORBIT_LABELS):
                 continue
@@ -2436,6 +2440,10 @@ void main() {
             )
         return ring_entities
 
+    def orbit_line_width(self, pixels: float) -> float:
+        """Line width in window pixels, scaled so orbits keep their 1080p weight at 4K."""
+        return pixels * self.window.size[1] / 1080
+
     def create_orbit_path(self, body: BodySpec) -> None:
         if body.orbital_elements:
             points = orbital_path_au(body.orbital_elements, self.start_jd, 420)
@@ -2446,14 +2454,14 @@ void main() {
 
         r, g, b, alpha = ORBIT_LINE_COLORS.get(
             body.key,
-            (154, 152, 145, 74)
+            (154, 152, 145, 112)
             if body.kind == "asteroid"
-            else (118, 137, 168, 76 if body.kind == "planet" else 48),
+            else (118, 137, 168, 124 if body.kind == "planet" else 84),
         )
         mesh = self.Mesh(
             vertices=[self.au_to_scene_vec(point) for point in points],
             mode="line",
-            thickness=2 if body.kind == "planet" else 1,
+            thickness=1,
         )
         orbit = self.Entity(
             parent=self.orbit_frame,
@@ -2461,6 +2469,7 @@ void main() {
             color=self.rgba(r, g, b, alpha),
             shader=self.unlit_shader,
         )
+        smooth_line(orbit, self.orbit_line_width(1.6 if body.kind == "planet" else 1.0))
         self.orbit_entities.append(orbit)
         # This map guide uses a fixed orbital period around the initial epoch.
         if body.orbital_elements:
@@ -2474,11 +2483,12 @@ void main() {
             track = self.Mesh(
                 vertices=[self.au_to_scene_vec(position[0]) for position in positions],
                 mode="line",
-                thickness=2 if body.kind == "planet" else 1,
+                thickness=1,
             )
-            self.calculated_orbits.append(
-                self.Entity(parent=self.orbit_frame, model=track, color=orbit.color, shader=self.unlit_shader)
-            )
+            self.calculated_orbits.append(smooth_line(
+                self.Entity(parent=self.orbit_frame, model=track, color=orbit.color, shader=self.unlit_shader),
+                self.orbit_line_width(1.6 if body.kind == "planet" else 1.0),
+            ))
 
     def create_ui(self) -> None:
         self.title_text = self.Text(

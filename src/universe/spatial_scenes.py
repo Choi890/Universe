@@ -23,6 +23,7 @@ from .galactic_center import (
 from .galaxy_geometry import galaxy_cloud
 from .galaxy_volume import EmissionPlate, MILKY_WAY_PLATE
 from .light import focal_pixels, galaxy_light, style_light_points
+from .lines import smooth_line
 from .orbits import solve_kepler_radians
 
 
@@ -503,8 +504,7 @@ class SpatialScenes:
             line = self.solar.Entity(parent=self.system, model=orbit,
                                      color=self.solar.rgb(71, 98, 132),
                                      shader=self.solar.unlit_shader)
-            line.setTransparency(TransparencyAttrib.M_alpha)
-            line.setDepthWrite(False)
+            smooth_line(line, 1.2 * max(1.0, self.solar.window.size[1] / 1080))
             self.orbit_lines.append(line)
         self.yaw, self.pitch = 0.0, 67.0
         self.drag.reset()
@@ -563,8 +563,7 @@ class SpatialScenes:
             line = self.solar.Entity(parent=self.system, model=orbit,
                                      color=self.solar.rgb(*(channel * 2 // 5 for channel in tint[:3])),
                                      shader=self.solar.unlit_shader)
-            line.setTransparency(TransparencyAttrib.M_alpha)
-            line.setDepthWrite(False)
+            smooth_line(line, 1.2 * max(1.0, self.solar.window.size[1] / 1080))
             self.orbit_lines.append(line)
         self.yaw, self.pitch = 0.0, 35.0
         self.drag.reset()
